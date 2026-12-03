@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "studio.dixon" "\0"
-            VALUE "FileDescription", "kotpodrukoy" "\0"
+            VALUE "FileDescription", "Кот под рукой" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "kotpodrukoy" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 studio.dixon. All rights reserved." "\0"
             VALUE "OriginalFilename", "kotpodrukoy.exe" "\0"
-            VALUE "ProductName", "kotpodrukoy" "\0"
+            VALUE "ProductName", "Кот под рукой" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END
