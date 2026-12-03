@@ -5,10 +5,12 @@ import 'brand.dart';
 import 'catalog.dart';
 import 'method_details.dart';
 import 'native_docs.dart';
+import 'profile.dart';
 import 'reading_theme.dart';
 
 enum _Section {
   reference('Справочник', Icons.menu_book_outlined),
+  favorites('Избранное', Icons.bookmark_outline),
   offline('Офлайн', Icons.download_done_outlined);
 
   const _Section(this.label, this.icon);
@@ -21,14 +23,12 @@ class ReferenceScreen extends StatefulWidget {
   const ReferenceScreen({
     super.key,
     required this.catalog,
-    required this.readingTheme,
-    required this.onThemeChanged,
+    required this.profile,
     required this.openDocs,
   });
 
   final Catalog catalog;
-  final ReadingTheme readingTheme;
-  final ValueChanged<ReadingTheme> onThemeChanged;
+  final ProfileController profile;
   final DocumentationOpener openDocs;
 
   @override
@@ -43,7 +43,8 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
   String? _type = 'str';
   String? _selection;
 
-  ReadingColors get _palette => ReadingColors.of(widget.readingTheme);
+  ReadingTheme get _readingTheme => widget.profile.value.theme;
+  ReadingColors get _palette => ReadingColors.of(_readingTheme);
 
   @override
   void dispose() {
@@ -69,7 +70,7 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
   });
 
   void _focusSearch() {
-    if (_section == _Section.offline) {
+    if (_section != _Section.reference) {
       setState(() => _section = _Section.reference);
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) _searchFocus.requestFocus();
@@ -114,6 +115,7 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
               method: method,
               palette: _palette,
               openDocs: () => _showOfficial(method),
+              trailing: _bookmark(method),
             ),
           ),
         ),
@@ -123,10 +125,14 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final browsing = _section == _Section.reference;
     final matches = widget.catalog.search(
-      query: _query.text,
-      language: _language,
-      type: _type,
+      query: browsing ? _query.text : '',
+      language: browsing ? _language : null,
+      type: browsing ? _type : null,
+      favorites: _section == _Section.favorites
+          ? widget.profile.value.favorites
+          : null,
     );
     final selection = matches
         .where((method) => method.id == _selection)
@@ -178,6 +184,7 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
                           method: selection,
                           palette: _palette,
                           openDocs: () => _showOfficial(selection),
+                          trailing: _bookmark(selection),
                         ),
                 ),
               ),
@@ -256,9 +263,10 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
           if (wide) const SizedBox(width: 14),
           PopupMenuButton<ReadingTheme>(
             tooltip: 'Тема оформления',
-            initialValue: widget.readingTheme,
-            icon: Icon(widget.readingTheme.icon, color: _palette.accent),
-            onSelected: widget.onThemeChanged,
+            initialValue: _readingTheme,
+            icon: Icon(_readingTheme.icon, color: _palette.accent),
+            onSelected: (theme) =>
+                _save(() => widget.profile.changeTheme(theme)),
             itemBuilder: (context) => [
               for (final theme in ReadingTheme.values)
                 PopupMenuItem(
@@ -488,7 +496,10 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
     required bool wide,
     MethodCard? selection,
   }) {
-    final title = _query.text.trim().isNotEmpty
+    final favorites = _section == _Section.favorites;
+    final title = favorites
+        ? 'Избранное'
+        : _query.text.trim().isNotEmpty
         ? 'Результаты'
         : _type == null
         ? 'Методы'
@@ -522,9 +533,20 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
             ],
           ),
         ),
+        if (favorites) _transferActions(),
         Expanded(
           child: matches.isEmpty
-              ? const Center(child: Text('Методы по этим условиям не найдены'))
+              ? Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Text(
+                      favorites
+                          ? 'Сохрани метод значком закладки в карточке'
+                          : 'Методы по этим условиям не найдены',
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                )
               : ListView.separated(
                   key: ValueKey((_language, _type, _query.text)),
                   padding: const EdgeInsets.fromLTRB(16, 1, 16, 16),
@@ -538,7 +560,9 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
                       palette: _palette,
                       selected: method.id == selection?.id,
                       showClass:
-                          _type == null || method.language == Language.java,
+                          favorites ||
+                          _type == null ||
+                          method.language == Language.java,
                       onOpen: () => _openMethod(method, wide: wide),
                       onDocs: () => _showOfficial(method),
                     );
@@ -547,6 +571,107 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
         ),
       ],
     );
+  }
+
+  void _notice(String message) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  Future<void> _save(Future<void> Function() action, {String? message}) async {
+    try {
+      await action();
+      if (message != null) _notice(message);
+    } on Exception {
+      _notice('Не удалось сохранить изменения');
+    } on StateError {
+      _notice('Не удалось сохранить изменения');
+    }
+  }
+
+  Widget _bookmark(MethodCard method) => ValueListenableBuilder(
+    valueListenable: widget.profile,
+    builder: (context, profile, child) {
+      final selected = profile.favorites.contains(method.id);
+      return IconButton(
+        key: const ValueKey('bookmark-method'),
+        tooltip: selected ? 'Убрать из избранного' : 'Добавить в избранное',
+        isSelected: selected,
+        onPressed: () => _save(() => widget.profile.toggleFavorite(method.id)),
+        icon: const Icon(Icons.bookmark_outline),
+        selectedIcon: const Icon(Icons.bookmark),
+      );
+    },
+  );
+
+  Widget _transferActions() => Padding(
+    padding: const EdgeInsets.fromLTRB(14, 0, 14, 8),
+    child: Wrap(
+      spacing: 4,
+      children: [
+        TextButton.icon(
+          onPressed: () async {
+            try {
+              await Clipboard.setData(
+                ClipboardData(text: widget.profile.value.exportFavorites()),
+              );
+              _notice('Код переноса скопирован');
+            } on PlatformException {
+              _notice('Не удалось скопировать код переноса');
+            }
+          },
+          icon: const Icon(Icons.copy, size: 17),
+          label: const Text('Скопировать для переноса'),
+        ),
+        TextButton.icon(
+          onPressed: _importFavorites,
+          icon: const Icon(Icons.input, size: 17),
+          label: const Text('Импортировать'),
+        ),
+      ],
+    ),
+  );
+
+  Future<void> _importFavorites() async {
+    var code = '';
+    final result = await showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Перенос избранного'),
+        scrollable: true,
+        content: TextField(
+          minLines: 3,
+          maxLines: 6,
+          onChanged: (value) => code = value,
+          decoration: const InputDecoration(
+            border: OutlineInputBorder(),
+            labelText: 'Код с другого устройства',
+            alignLabelWithHint: true,
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Отмена'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, code),
+            child: const Text('Добавить'),
+          ),
+        ],
+      ),
+    );
+    if (result == null || !mounted) return;
+    try {
+      final ids = LibraryProfile.importFavorites(result, widget.catalog);
+      await _save(
+        () => widget.profile.mergeFavorites(ids),
+        message: 'Избранное обновлено',
+      );
+    } on FormatException catch (error) {
+      _notice(error.message);
+    }
   }
 
   Widget _offline() => ListView(

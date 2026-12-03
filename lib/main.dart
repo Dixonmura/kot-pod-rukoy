@@ -3,61 +3,95 @@ import 'package:material_ui/material_ui.dart';
 
 import 'catalog.dart';
 import 'native_docs.dart';
+import 'profile.dart';
 import 'reading_theme.dart';
 import 'reference_screen.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(App(catalog: Catalog.load(), openDocs: openDocumentation));
+  final device = DeviceProfile();
+  LibraryProfile initialProfile;
+  try {
+    initialProfile = await device.read();
+  } on Exception {
+    initialProfile = LibraryProfile();
+  }
+  runApp(
+    App(
+      catalog: Catalog.load(),
+      openDocs: openDocumentation,
+      initialProfile: initialProfile,
+      saveProfile: device.write,
+    ),
+  );
 }
 
 class App extends StatefulWidget {
-  const App({super.key, required this.catalog, required this.openDocs});
+  const App({
+    super.key,
+    required this.catalog,
+    required this.openDocs,
+    this.initialProfile,
+    this.saveProfile,
+  });
 
   final Future<Catalog> catalog;
   final DocumentationOpener openDocs;
+  final LibraryProfile? initialProfile;
+  final Future<void> Function(LibraryProfile)? saveProfile;
 
   @override
   State<App> createState() => _AppState();
 }
 
 class _AppState extends State<App> {
-  ReadingTheme readingTheme = ReadingTheme.day;
+  late final _profile = ProfileController(
+    widget.initialProfile ?? LibraryProfile(),
+    save: widget.saveProfile,
+  );
 
   @override
-  Widget build(BuildContext context) {
-    final palette = ReadingColors.of(readingTheme);
-    return MaterialApp(
-      title: 'Кот под рукой',
-      theme: palette.materialTheme(),
-      debugShowCheckedModeBanner: false,
-      home: AnnotatedRegion<SystemUiOverlayStyle>(
-        value: palette.brightness == Brightness.dark
-            ? SystemUiOverlayStyle.light
-            : SystemUiOverlayStyle.dark,
-        child: FutureBuilder<Catalog>(
-          future: widget.catalog,
-          builder: (context, snapshot) {
-            if (snapshot.hasError) {
-              return const Scaffold(
-                body: Center(child: Text('Не удалось открыть справочник')),
-              );
-            }
-            final catalog = snapshot.data;
-            if (catalog == null) {
-              return const Scaffold(
-                body: Center(child: CircularProgressIndicator()),
-              );
-            }
-            return ReferenceScreen(
-              catalog: catalog,
-              readingTheme: readingTheme,
-              onThemeChanged: (theme) => setState(() => readingTheme = theme),
-              openDocs: widget.openDocs,
-            );
-          },
-        ),
-      ),
-    );
+  void dispose() {
+    _profile.dispose();
+    super.dispose();
   }
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder(
+    valueListenable: _profile,
+    builder: (context, profile, child) {
+      final palette = ReadingColors.of(profile.theme);
+      return MaterialApp(
+        title: 'Кот под рукой',
+        theme: palette.materialTheme(),
+        debugShowCheckedModeBanner: false,
+        home: AnnotatedRegion<SystemUiOverlayStyle>(
+          value: palette.brightness == Brightness.dark
+              ? SystemUiOverlayStyle.light
+              : SystemUiOverlayStyle.dark,
+          child: FutureBuilder<Catalog>(
+            future: widget.catalog,
+            builder: (context, snapshot) {
+              if (snapshot.hasError) {
+                return const Scaffold(
+                  body: Center(child: Text('Не удалось открыть справочник')),
+                );
+              }
+              final catalog = snapshot.data;
+              if (catalog == null) {
+                return const Scaffold(
+                  body: Center(child: CircularProgressIndicator()),
+                );
+              }
+              return ReferenceScreen(
+                catalog: catalog,
+                profile: _profile,
+                openDocs: widget.openDocs,
+              );
+            },
+          ),
+        ),
+      );
+    },
+  );
 }

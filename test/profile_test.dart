@@ -1,0 +1,80 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:kotpodrukoy/catalog.dart';
+import 'package:kotpodrukoy/profile.dart';
+import 'package:kotpodrukoy/reading_theme.dart';
+
+void main() {
+  final catalog = Catalog.fromPacks(
+    Language.values.map((language) => File(language.asset).readAsStringSync()),
+  );
+
+  test('favorite code survives transfer between devices', () async {
+    final sender = LibraryProfile(favorites: ['py.str.split', 'py.str.strip']);
+    final receiver = ProfileController(
+      LibraryProfile(favorites: ['py.str.strip', 'py.str.join']),
+    );
+    addTearDown(receiver.dispose);
+    await receiver.mergeFavorites(
+      LibraryProfile.importFavorites(sender.exportFavorites(), catalog),
+    );
+    expect(receiver.value.favorites, {
+      'py.str.split',
+      'py.str.strip',
+      'py.str.join',
+    });
+  });
+
+  test('invalid transfer stays separate from the saved profile', () {
+    for (final code in [
+      'example',
+      '{"format":"kot-pod-rukoy-favorites","version":2,"ids":[]}',
+      '{"format":"kot-pod-rukoy-favorites","version":1,"ids":["missing"]}',
+    ]) {
+      expect(
+        () => LibraryProfile.importFavorites(code, catalog),
+        throwsFormatException,
+      );
+    }
+  });
+
+  test('saves consecutive clicks without losing either change', () async {
+    final written = <LibraryProfile>[];
+    final controller = ProfileController(
+      LibraryProfile(),
+      save: (profile) async => written.add(profile),
+    );
+    addTearDown(controller.dispose);
+    await Future.wait([
+      controller.toggleFavorite('py.str.split'),
+      controller.changeTheme(ReadingTheme.evening),
+    ]);
+    expect(written, hasLength(2));
+    final restored = LibraryProfile.fromStorage(written.last.toStorage());
+    expect(restored.favorites, {'py.str.split'});
+    expect(restored.theme, ReadingTheme.evening);
+  });
+
+  test(
+    'failed save keeps the previous value and a later retry succeeds',
+    () async {
+      var fails = true;
+      final controller = ProfileController(
+        LibraryProfile(),
+        save: (_) async {
+          if (fails) throw StateError('disk error');
+        },
+      );
+      addTearDown(controller.dispose);
+      await expectLater(
+        controller.toggleFavorite('py.str.split'),
+        throwsStateError,
+      );
+      expect(controller.value.favorites, isEmpty);
+      fails = false;
+      await controller.toggleFavorite('py.str.split');
+      expect(controller.value.favorites, {'py.str.split'});
+    },
+  );
+}
