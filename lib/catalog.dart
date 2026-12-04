@@ -10,6 +10,11 @@ enum Language {
 
   final String label;
   final String asset;
+
+  Uri get archive => Uri.parse(switch (this) {
+    Language.python => 'https://docs.python.org/3.12/download.html',
+    Language.java => 'https://www.oracle.com/java/technologies/javase-jdk21-doc-downloads.html',
+  });
 }
 
 class MethodCard {

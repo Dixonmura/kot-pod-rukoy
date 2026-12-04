@@ -7,8 +7,11 @@ typedef DocumentationOpener = Future<bool> Function(Uri uri);
 const _platform = MethodChannel('studio.dixon.kotpodrukoy/system');
 
 Future<bool> openDocumentation(Uri uri) async {
-  if (uri.scheme != 'https' ||
-      !{'docs.python.org', 'docs.oracle.com'}.contains(uri.host)) {
+  final trustedHost = {'docs.python.org', 'docs.oracle.com'}.contains(uri.host);
+  final oracleArchive =
+      uri.host == 'www.oracle.com' &&
+      uri.path == '/java/technologies/javase-jdk21-doc-downloads.html';
+  if (uri.scheme != 'https' || (!trustedHost && !oracleArchive)) {
     return false;
   }
   if (Platform.isAndroid) {

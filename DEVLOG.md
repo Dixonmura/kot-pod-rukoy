@@ -23,3 +23,9 @@
 Темы отмечают текущий выбор в меню. Контраст основных пар текста и фона во всех трёх палитрах проверен по порогу 4,5:1. Анализатор и пятнадцать тестов Flutter прошли.
 
 [Рекомендации Flutter по адаптивной навигации](https://docs.flutter.dev/ui/adaptive-responsive/general) · [Управление с клавиатуры в Windows](https://learn.microsoft.com/en-us/windows/apps/design/input/keyboard-interactions) · [Контраст WCAG 2.2](https://www.w3.org/TR/WCAG22/#contrast-minimum)
+
+## 2026-12-04 · Ссылки на полные архивы
+
+Раздел «Офлайн» показывает число локальных карточек и ведёт на официальную страницу загрузки соответствующей версии. Python 3.12 и Java 21 сверены с сайтами издателей. Анализатор и 16 тестов Flutter прошли, включая выбор правильной ссылки для обоих языков.
+
+[Архив Python 3.12](https://docs.python.org/3.12/download.html) · [Архив Java 21](https://www.oracle.com/java/technologies/javase-jdk21-doc-downloads.html)

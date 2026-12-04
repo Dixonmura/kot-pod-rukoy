@@ -16,7 +16,7 @@ class MainActivity : FlutterActivity() {
                     result.notImplemented()
                 } else {
                     val uri = (call.arguments as? String)?.let(Uri::parse)
-                    if (uri?.scheme == "https" && uri.host in setOf("docs.python.org", "docs.oracle.com")) {
+                    if (uri != null && isOfficialLink(uri)) {
                         try {
                             startActivity(Intent(Intent.ACTION_VIEW, uri))
                             result.success(true)
@@ -30,5 +30,12 @@ class MainActivity : FlutterActivity() {
                     }
                 }
             }
+    }
+
+    private fun isOfficialLink(uri: Uri): Boolean {
+        val documentation = uri.host in setOf("docs.python.org", "docs.oracle.com")
+        val oracleArchive = uri.host == "www.oracle.com" &&
+            uri.path == "/java/technologies/javase-jdk21-doc-downloads.html"
+        return uri.scheme == "https" && (documentation || oracleArchive)
     }
 }

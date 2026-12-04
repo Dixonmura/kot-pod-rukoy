@@ -125,4 +125,32 @@ void main() {
     expect(tester.widget<TextField>(search).controller?.text, 'String.split');
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('offline catalogue opens the archive for the selected version', (
+    tester,
+  ) async {
+    final links = <Uri>[];
+    await tester.pumpWidget(
+      App(
+        catalog: Future.value(catalog),
+        openDocs: (uri) async {
+          links.add(uri);
+          return true;
+        },
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Офлайн'));
+    await tester.pumpAndSettle();
+
+    for (final language in Language.values) {
+      final openArchive = find.byKey(ValueKey('archive-${language.name}'));
+      await tester.ensureVisible(openArchive);
+      await tester.tap(openArchive);
+    }
+    expect(links.map((uri) => uri.toString()), [
+      'https://docs.python.org/3.12/download.html',
+      'https://www.oracle.com/java/technologies/javase-jdk21-doc-downloads.html',
+    ]);
+  });
 }

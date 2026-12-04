@@ -118,10 +118,10 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
     }
   }
 
-  Future<void> _showOfficial(MethodCard method) async {
+  Future<void> _openLink(Uri uri) async {
     var opened = false;
     try {
-      opened = await widget.openDocs(method.documentation);
+      opened = await widget.openDocs(uri);
     } on Exception {
       opened = false;
     }
@@ -131,9 +131,8 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
         content: const Text('Не удалось открыть браузер'),
         action: SnackBarAction(
           label: 'Копировать ссылку',
-          onPressed: () => Clipboard.setData(
-            ClipboardData(text: method.documentation.toString()),
-          ),
+          onPressed: () =>
+              Clipboard.setData(ClipboardData(text: uri.toString())),
         ),
       ),
     );
@@ -152,7 +151,7 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
             child: MethodDetails(
               method: method,
               palette: _palette,
-              openDocs: () => _showOfficial(method),
+              openDocs: () => _openLink(method.documentation),
               trailing: _bookmark(method),
             ),
           ),
@@ -236,7 +235,7 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
                       : MethodDetails(
                           method: selection,
                           palette: _palette,
-                          openDocs: () => _showOfficial(selection),
+                          openDocs: () => _openLink(selection.documentation),
                           trailing: _bookmark(selection),
                         ),
                 ),
@@ -629,7 +628,7 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
                           _type == null ||
                           method.language == Language.java,
                       onOpen: () => _openMethod(method, wide: wide),
-                      onDocs: () => _showOfficial(method),
+                      onDocs: () => _openLink(method.documentation),
                     );
                   },
                 ),
@@ -777,20 +776,36 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
       const SizedBox(height: 8),
       Text(
         'Карточки, поиск и примеры доступны на этом устройстве. '
-        'Для перехода к первоисточнику откроется браузер.',
+        'Полное руководство можно скачать на сайте издателя.',
         style: TextStyle(color: _palette.muted, height: 1.45),
       ),
       const SizedBox(height: 16),
       for (final language in Language.values)
         Card(
           color: _palette.surface,
-          child: ListTile(
-            leading: Icon(Icons.offline_pin_outlined, color: _palette.accent),
-            title: Text(language.label),
-            subtitle: Text(
-              'Карточек: ${widget.catalog.forLanguage(language).length}',
-            ),
-            trailing: const Icon(Icons.check, semanticLabel: 'Доступно'),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ListTile(
+                leading: Icon(
+                  Icons.offline_pin_outlined,
+                  color: _palette.accent,
+                ),
+                title: Text(language.label),
+                subtitle: Text(
+                  'Доступно офлайн · ${widget.catalog.forLanguage(language).length} карточек',
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(10, 0, 10, 8),
+                child: TextButton.icon(
+                  key: ValueKey('archive-${language.name}'),
+                  onPressed: () => _openLink(language.archive),
+                  icon: const Icon(Icons.open_in_new, size: 16),
+                  label: const Text('Архив на сайте'),
+                ),
+              ),
+            ],
           ),
         ),
     ],
