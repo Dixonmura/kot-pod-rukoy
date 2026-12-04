@@ -59,9 +59,11 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
   }
 
   void _selectLanguage(Language? language) => setState(() {
-    _language = language;
-    _type = null;
-    _selection = null;
+    if (_language != language || language == null) {
+      _language = language;
+      _type = null;
+      _selection = null;
+    }
   });
 
   void _selectType(String? type) => setState(() {
@@ -73,10 +75,46 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
     if (_section != _Section.reference) {
       setState(() => _section = _Section.reference);
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) _searchFocus.requestFocus();
+        if (mounted) _selectQuery();
       });
     } else {
-      _searchFocus.requestFocus();
+      _selectQuery();
+    }
+  }
+
+  void _selectQuery() {
+    _searchFocus.requestFocus();
+    _query.selection = TextSelection(
+      baseOffset: 0,
+      extentOffset: _query.text.length,
+    );
+  }
+
+  void _clearSearch() => setState(() {
+    _query.clear();
+    _selection = null;
+  });
+
+  void _submitSearch({required bool wide}) {
+    final query = _query.text.trim();
+    if (query.isEmpty) return;
+    final matches = widget.catalog.search(
+      query: query,
+      language: _language,
+      type: _type,
+    );
+    final name = query.toLowerCase().replaceFirst(RegExp(r'\(\)$'), '');
+    final exact = matches
+        .where(
+          (method) =>
+              method.qualifiedName.toLowerCase() == name ||
+              method.name.toLowerCase() == name,
+        )
+        .toList();
+    if (matches.length == 1) {
+      _openMethod(matches.single, wide: wide);
+    } else if (exact.length == 1) {
+      _openMethod(exact.single, wide: wide);
     }
   }
 
@@ -143,12 +181,27 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
             _focusSearch,
       },
       child: Focus(
+        autofocus: true,
+        onKeyEvent: (_, event) {
+          if (event is KeyDownEvent &&
+              event.logicalKey == LogicalKeyboardKey.escape &&
+              _searchFocus.hasFocus &&
+              _query.text.isNotEmpty) {
+            _clearSearch();
+            return KeyEventResult.handled;
+          }
+          return KeyEventResult.ignored;
+        },
         child: Scaffold(
           body: SafeArea(
             child: LayoutBuilder(
               builder: (context, constraints) => constraints.maxWidth >= 1050
                   ? _wide(matches, selection ?? matches.firstOrNull)
-                  : _compact(matches, constraints.maxHeight),
+                  : _compact(
+                      matches,
+                      constraints.maxHeight,
+                      useRail: constraints.maxWidth >= 600,
+                    ),
             ),
           ),
         ),
@@ -195,11 +248,15 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
     ],
   );
 
-  Widget _compact(List<MethodCard> matches, double height) {
+  Widget _compact(
+    List<MethodCard> matches,
+    double height, {
+    required bool useRail,
+  }) {
     final keyboard = MediaQuery.viewInsetsOf(context).bottom > 0;
-    return Column(
+    final content = Column(
       children: [
-        if (!keyboard || height > 505) _header(wide: false),
+        if (height > 280 && (!keyboard || height > 505)) _header(wide: false),
         if (_section == _Section.reference)
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 10, 16, 1),
@@ -220,7 +277,7 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
               ? _offline()
               : _results(matches, wide: false),
         ),
-        if (!keyboard)
+        if (!useRail && !keyboard && height > 230)
           NavigationBar(
             height: 67,
             selectedIndex: _section.index,
@@ -233,6 +290,29 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
                 ),
             ],
           ),
+      ],
+    );
+    if (!useRail) return content;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        NavigationRail(
+          minWidth: 96,
+          scrollable: true,
+          backgroundColor: _palette.surface,
+          labelType: NavigationRailLabelType.all,
+          selectedIndex: _section.index,
+          onDestinationSelected: _selectSection,
+          destinations: [
+            for (final section in _Section.values)
+              NavigationRailDestination(
+                icon: Icon(section.icon),
+                label: Text(section.label),
+              ),
+          ],
+        ),
+        VerticalDivider(width: 1, color: _palette.border),
+        Expanded(child: content),
       ],
     );
   }
@@ -269,13 +349,10 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
                 _save(() => widget.profile.changeTheme(theme)),
             itemBuilder: (context) => [
               for (final theme in ReadingTheme.values)
-                PopupMenuItem(
+                CheckedPopupMenuItem(
                   value: theme,
-                  child: ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: Icon(theme.icon),
-                    title: Text(theme.label),
-                  ),
+                  checked: theme == _readingTheme,
+                  child: Text(theme.label),
                 ),
             ],
           ),
@@ -299,6 +376,7 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
     controller: _query,
     focusNode: _searchFocus,
     onChanged: (_) => setState(() => _selection = null),
+    onSubmitted: (_) => _submitSearch(wide: wide),
     textInputAction: TextInputAction.search,
     decoration: InputDecoration(
       filled: true,
@@ -309,10 +387,7 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
       suffixIcon: _query.text.isNotEmpty
           ? IconButton(
               tooltip: 'Очистить поиск',
-              onPressed: () => setState(() {
-                _query.clear();
-                _selection = null;
-              }),
+              onPressed: _clearSearch,
               icon: const Icon(Icons.close, size: 18),
             )
           : wide
@@ -536,17 +611,7 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
         if (favorites) _transferActions(),
         Expanded(
           child: matches.isEmpty
-              ? Center(
-                  child: Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Text(
-                      favorites
-                          ? 'Сохрани метод значком закладки в карточке'
-                          : 'Методы по этим условиям не найдены',
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                )
+              ? _emptyResults(favorites: favorites)
               : ListView.separated(
                   key: ValueKey((_language, _type, _query.text)),
                   padding: const EdgeInsets.fromLTRB(16, 1, 16, 16),
@@ -572,6 +637,30 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
       ],
     );
   }
+
+  Widget _emptyResults({required bool favorites}) => Center(
+    child: SingleChildScrollView(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            favorites
+                ? 'Сохрани метод значком закладки в карточке'
+                : 'Методы по этим условиям не найдены',
+            textAlign: TextAlign.center,
+          ),
+          if (!favorites &&
+              _query.text.trim().isNotEmpty &&
+              (_language != null || _type != null))
+            TextButton(
+              onPressed: () => _selectLanguage(null),
+              child: const Text('Искать по всем языкам и классам'),
+            ),
+        ],
+      ),
+    ),
+  );
 
   void _notice(String message) {
     if (!mounted) return;

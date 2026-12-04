@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kotpodrukoy/catalog.dart';
 import 'package:kotpodrukoy/main.dart';
@@ -61,6 +62,67 @@ void main() {
       find.textContaining('конечные пустые элементы сохраняются'),
       findsOneWidget,
     );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Ctrl+K works before a click and exact submit opens the method', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(1280, 760));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(
+      App(catalog: Future.value(catalog), openDocs: (_) async => true),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyK);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+    await tester.pump();
+    expect(
+      tester
+          .widget<EditableText>(find.byType(EditableText).first)
+          .focusNode
+          .hasFocus,
+      isTrue,
+    );
+
+    await tester.enterText(
+      find.byKey(const ValueKey('catalog-search')),
+      'str.strip()',
+    );
+    await tester.testTextInput.receiveAction(TextInputAction.search);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('chars задаёт набор'), findsOneWidget);
+  });
+
+  testWidgets('navigation rail preserves a query across window sizes', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(390, 810));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(
+      App(catalog: Future.value(catalog), openDocs: (_) async => true),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(NavigationBar), findsOneWidget);
+
+    final search = find.byKey(const ValueKey('catalog-search'));
+    await tester.enterText(search, 'String.split');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Искать по всем языкам и классам'));
+    await tester.pumpAndSettle();
+    expect(find.text('String.split'), findsWidgets);
+
+    await tester.binding.setSurfaceSize(const Size(820, 760));
+    await tester.pumpAndSettle();
+    expect(find.byType(NavigationRail), findsOneWidget);
+    expect(tester.widget<TextField>(search).controller?.text, 'String.split');
+
+    await tester.binding.setSurfaceSize(const Size(1280, 760));
+    await tester.pumpAndSettle();
+    expect(find.byType(NavigationRail), findsNothing);
+    expect(tester.widget<TextField>(search).controller?.text, 'String.split');
     expect(tester.takeException(), isNull);
   });
 }
