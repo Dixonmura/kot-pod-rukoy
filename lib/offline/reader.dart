@@ -239,8 +239,11 @@ String _cssColor(Color color) =>
     }
   }
   if (location.fragment.isNotEmpty) {
-    final anchor = parsed.getElementById(location.fragment);
-    if (anchor != null && body.contains(anchor)) {
+    final anchor = body
+        .querySelectorAll('[id]')
+        .where((element) => element.id == location.fragment)
+        .firstOrNull;
+    if (anchor != null) {
       final preview = _section(anchor);
       if (preview != null) return (body: preview, focused: true);
     }

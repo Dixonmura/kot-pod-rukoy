@@ -5,6 +5,7 @@ import 'package:archive/archive.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kotpodrukoy/downloads.dart';
 import 'package:kotpodrukoy/offline/library.dart';
+import 'package:kotpodrukoy/offline/reader.dart';
 import 'package:kotpodrukoy/offline/search.dart';
 import 'package:kotpodrukoy/offline/sources.dart';
 import 'package:kotpodrukoy/offline/storage.dart';
@@ -23,7 +24,9 @@ void main() {
     add('python/index.html', utf8.encode('<title>Python docs</title>'));
     add(
       'python/library/stdtypes.html',
-      utf8.encode('<p id="str.split">Split</p>'),
+      utf8.encode(
+        '<main><p>Page title</p><dl><dt id="str.split">Split</dt><dd>Split a string.</dd></dl></main>',
+      ),
     );
     add('python/objects.inv', [
       ...utf8.encode(
@@ -51,6 +54,9 @@ void main() {
     final result = searchDocumentation({installed: entries}, 'split()').single;
     expect(result.entry.title, 'str.split');
     expect(result.entry.location.fragment, 'str.split');
+    final focused = prepareArticle(installed, result.entry.location);
+    expect(focused.focused, isTrue);
+    expect(focused.body, contains('Split a string.'));
 
     await expectLater(
       library.importZip(pythonDocs, Stream.value([1, 2, 3])),
@@ -135,6 +141,15 @@ void main() {
                   .readAsStringSync(),
               contains('id="${hits.first.entry.location.fragment}"'),
             );
+          }
+          if (source.id == 'java') {
+            final link = Uri.parse(
+              'https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#strip()',
+            );
+            final location = methodInLibrary(installed, link)!;
+            final focused = prepareArticle(installed, location);
+            expect(focused.focused, isTrue);
+            expect(focused.body, contains('id="strip()"'));
           }
           final required = await archive.length() + installed.bytes;
           expect(required, lessThan(source.freeMiB * mib));

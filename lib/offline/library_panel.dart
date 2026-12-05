@@ -217,7 +217,7 @@ class _LibraryCard extends StatelessWidget {
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 3),
                           child: Text(
-                            '≈ ${source.freeMiB} МиБ свободно',
+                            'Нужно ≈ ${source.freeMiB} МиБ',
                             style: Theme.of(context).textTheme.labelSmall,
                           ),
                         ),

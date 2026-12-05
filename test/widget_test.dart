@@ -213,7 +213,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Офлайн'));
     await tester.pumpAndSettle();
-    expect(find.text('≈ 180 МиБ свободно'), findsOneWidget);
+    expect(find.text('Нужно ≈ 180 МиБ'), findsOneWidget);
     final download = find.byKey(const ValueKey('download-python'));
     await tester.tap(download);
     await tester.pumpAndSettle();
