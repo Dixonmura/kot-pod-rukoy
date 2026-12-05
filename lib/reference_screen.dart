@@ -14,6 +14,7 @@ import 'offline/search_screen.dart';
 import 'offline/sources.dart';
 import 'profile.dart';
 import 'reading_theme.dart';
+import 'search_layout.dart';
 import 'settings_screen.dart';
 
 enum _TransferAction { export, import }
@@ -50,6 +51,7 @@ class ReferenceScreen extends StatefulWidget {
 class _ReferenceScreenState extends State<ReferenceScreen> {
   final _query = TextEditingController();
   final _searchFocus = FocusNode();
+  bool _searchOpen = false;
   _Section _section = _Section.reference;
   Language? _language = Language.python;
   String? _type = 'str';
@@ -64,6 +66,11 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
   _previousSearch;
   List<MethodCard> _visibleMethods = const [];
 
+  SearchLayout get _layout => widget.profile.value.searchLayout;
+  bool get _inlineSearch =>
+      _layout == SearchLayout.standard ||
+      (_layout == SearchLayout.onDemand && _searchOpen);
+
   ReadingColors get _palette =>
       ReadingColors.of(widget.profile.value.theme, widget.profile.value.accent);
 
@@ -76,6 +83,7 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
 
   void _openSettings() {
     _searchFocus.unfocus();
+    if (_searchOpen) setState(() => _searchOpen = false);
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (routeContext) => SettingsScreen(
@@ -92,7 +100,10 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
 
   void _selectSection(int index) {
     _searchFocus.unfocus();
-    setState(() => _section = _Section.values[index]);
+    setState(() {
+      _searchOpen = false;
+      _section = _Section.values[index];
+    });
   }
 
   void _selectLanguage(Language? language) => setState(() {
@@ -109,14 +120,23 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
   });
 
   void _focusSearch() {
-    if (_section != _Section.reference) {
-      setState(() => _section = _Section.reference);
+    if (_section != _Section.reference ||
+        (_layout != SearchLayout.standard && !_searchOpen)) {
+      setState(() {
+        _section = _Section.reference;
+        _searchOpen = _layout != SearchLayout.standard;
+      });
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) _selectQuery();
       });
     } else {
       _selectQuery();
     }
+  }
+
+  void _hideSearch() {
+    _searchFocus.unfocus();
+    setState(() => _searchOpen = false);
   }
 
   void _selectQuery() {
@@ -181,7 +201,11 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
       return;
     }
     _selection = method.id;
-    _searchFocus.unfocus();
+    if (_searchOpen) {
+      _hideSearch();
+    } else {
+      _searchFocus.unfocus();
+    }
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (context) => Scaffold(
@@ -238,24 +262,34 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
         autofocus: true,
         onKeyEvent: (_, event) {
           if (event is KeyDownEvent &&
-              event.logicalKey == LogicalKeyboardKey.escape &&
-              _searchFocus.hasFocus &&
-              _query.text.isNotEmpty) {
-            _clearSearch();
-            return KeyEventResult.handled;
+              event.logicalKey == LogicalKeyboardKey.escape) {
+            if (_searchOpen && _layout != SearchLayout.standard) {
+              _hideSearch();
+              return KeyEventResult.handled;
+            }
+            if (_searchFocus.hasFocus && _query.text.isNotEmpty) {
+              _clearSearch();
+              return KeyEventResult.handled;
+            }
           }
           return KeyEventResult.ignored;
         },
-        child: Scaffold(
-          body: SafeArea(
-            child: LayoutBuilder(
-              builder: (context, constraints) => constraints.maxWidth >= 1050
-                  ? _wide(matches, selection ?? matches.firstOrNull)
-                  : _compact(
-                      matches,
-                      constraints.maxHeight,
-                      useRail: constraints.maxWidth >= 600,
-                    ),
+        child: PopScope(
+          canPop: !_searchOpen || _layout == SearchLayout.standard,
+          onPopInvokedWithResult: (didPop, _) {
+            if (!didPop && _searchOpen) _hideSearch();
+          },
+          child: Scaffold(
+            body: SafeArea(
+              child: LayoutBuilder(
+                builder: (context, constraints) => constraints.maxWidth >= 1050
+                    ? _wide(matches, selection ?? matches.firstOrNull)
+                    : _compact(
+                        matches,
+                        constraints.maxHeight,
+                        useRail: constraints.maxWidth >= 600,
+                      ),
+              ),
             ),
           ),
         ),
@@ -317,9 +351,9 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
             padding: const EdgeInsets.fromLTRB(16, 10, 16, 1),
             child: Column(
               children: [
-                _searchBox(wide: false),
+                if (_inlineSearch) _activeSearch(wide: false),
                 if (height > 325) ...[
-                  const SizedBox(height: 8),
+                  if (_inlineSearch) const SizedBox(height: 8),
                   _languagePicker(),
                   const SizedBox(height: 7),
                   _classPicker(),
@@ -332,6 +366,8 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
               ? _offline()
               : _results(matches, wide: false),
         ),
+        if (_section == _Section.reference && _layout == SearchLayout.bottom)
+          _bottomSearch(wide: false),
         if (!useRail && !keyboard && height > 230)
           NavigationBar(
             height: 67,
@@ -386,16 +422,25 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
             Expanded(child: _title()),
           if (wide)
             Expanded(
-              child: _section == _Section.reference
+              child: _section == _Section.reference && _inlineSearch
                   ? Center(
                       child: ConstrainedBox(
                         constraints: const BoxConstraints(maxWidth: 535),
-                        child: _searchBox(wide: true),
+                        child: _activeSearch(wide: true),
                       ),
                     )
                   : const SizedBox.shrink(),
             ),
           if (wide) const SizedBox(width: 14),
+          if (_layout == SearchLayout.onDemand &&
+              !_searchOpen &&
+              _section == _Section.reference)
+            IconButton(
+              key: const ValueKey('activate-catalog-search'),
+              tooltip: 'Открыть поиск',
+              onPressed: _focusSearch,
+              icon: Icon(Icons.search, color: _palette.accent),
+            ),
           IconButton(
             tooltip: 'Настройки',
             onPressed: _openSettings,
@@ -413,6 +458,44 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
       letterSpacing: -0.55,
       fontWeight: FontWeight.w700,
       color: _palette.ink,
+    ),
+  );
+
+  Widget _activeSearch({required bool wide}) => _layout == SearchLayout.standard
+      ? _searchBox(wide: wide)
+      : Row(
+          children: [
+            Expanded(child: _searchBox(wide: wide)),
+            IconButton(
+              tooltip: 'Свернуть поиск',
+              onPressed: _hideSearch,
+              icon: const Icon(Icons.keyboard_arrow_down),
+            ),
+          ],
+        );
+
+  Widget _bottomSearch({required bool wide}) => Padding(
+    padding: const EdgeInsets.fromLTRB(16, 5, 16, 8),
+    child: Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 490),
+        child: _searchOpen
+            ? _activeSearch(wide: wide)
+            : OutlinedButton.icon(
+                key: const ValueKey('activate-catalog-search'),
+                style: OutlinedButton.styleFrom(
+                  backgroundColor: _palette.surface.withValues(alpha: .93),
+                  side: BorderSide(color: _palette.codeBorder),
+                ),
+                icon: const Icon(Icons.search, size: 19),
+                onPressed: _focusSearch,
+                label: Text(
+                  _query.text.isEmpty ? 'Поиск' : _query.text,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+      ),
     ),
   );
 
@@ -679,6 +762,8 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
                   },
                 ),
         ),
+        if (wide && !favorites && _layout == SearchLayout.bottom)
+          _bottomSearch(wide: true),
       ],
     );
   }

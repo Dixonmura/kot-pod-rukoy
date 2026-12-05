@@ -8,12 +8,48 @@ import 'package:kotpodrukoy/catalog.dart';
 import 'package:kotpodrukoy/main.dart';
 import 'package:kotpodrukoy/profile.dart';
 import 'package:kotpodrukoy/reading_theme.dart';
+import 'package:kotpodrukoy/search_layout.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
   final catalog = Catalog.fromPacks(
     Language.values.map((language) => File(language.asset).readAsStringSync()),
   );
+
+  for (final layout in [SearchLayout.bottom, SearchLayout.onDemand]) {
+    testWidgets('${layout.name} search expands and retains the filter', (
+      tester,
+    ) async {
+      await tester.binding.setSurfaceSize(const Size(390, 810));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await tester.pumpWidget(
+        App(
+          catalog: Future.value(catalog),
+          openDocs: (_) async => true,
+          initialProfile: LibraryProfile(searchLayout: layout),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final search = find.byKey(const ValueKey('catalog-search'));
+      final activate = find.byKey(const ValueKey('activate-catalog-search'));
+      expect(search, findsNothing);
+      await tester.tap(activate);
+      await tester.pumpAndSettle();
+      expect(search, findsOneWidget);
+      await tester.enterText(search, 'str.strip');
+      await tester.tap(find.byTooltip('Свернуть поиск'));
+      await tester.pumpAndSettle();
+      expect(search, findsNothing);
+      expect(find.byKey(const ValueKey('open-py.str.strip')), findsOneWidget);
+      await tester.tap(activate);
+      await tester.pumpAndSettle();
+      expect(tester.widget<TextField>(search).controller?.text, 'str.strip');
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+      expect(search, findsNothing);
+    });
+  }
 
   testWidgets('copy buttons provide code and readable favorites', (
     tester,

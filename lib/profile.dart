@@ -5,25 +5,30 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'catalog.dart';
 import 'reading_theme.dart';
+import 'search_layout.dart';
 
 class LibraryProfile {
   LibraryProfile({
     this.theme = ReadingTheme.day,
     this.accent = ReadingAccent.lavender,
+    this.searchLayout = SearchLayout.standard,
     Iterable<String> favorites = const [],
   }) : favorites = Set.unmodifiable(favorites);
 
   final ReadingTheme theme;
   final ReadingAccent accent;
+  final SearchLayout searchLayout;
   final Set<String> favorites;
 
   LibraryProfile copyWith({
     ReadingTheme? theme,
     ReadingAccent? accent,
+    SearchLayout? searchLayout,
     Iterable<String>? favorites,
   }) => LibraryProfile(
     theme: theme ?? this.theme,
     accent: accent ?? this.accent,
+    searchLayout: searchLayout ?? this.searchLayout,
     favorites: favorites ?? this.favorites,
   );
 
@@ -46,6 +51,11 @@ class LibraryProfile {
                   .where((item) => item.name == data['accent'])
                   .firstOrNull ??
               ReadingAccent.lavender,
+          searchLayout:
+              SearchLayout.values
+                  .where((item) => item.name == data['searchLayout'])
+                  .firstOrNull ??
+              SearchLayout.standard,
           favorites: ids.whereType<String>(),
         );
       }
@@ -58,6 +68,7 @@ class LibraryProfile {
   String toStorage() => jsonEncode({
     'theme': theme.name,
     'accent': accent.name,
+    'searchLayout': searchLayout.name,
     'favorites': favorites.toList()..sort(),
   });
 
@@ -124,6 +135,9 @@ class ProfileController extends ValueNotifier<LibraryProfile> {
 
   Future<void> changeAccent(ReadingAccent accent) =>
       _change((profile) => profile.copyWith(accent: accent));
+
+  Future<void> changeSearchLayout(SearchLayout layout) =>
+      _change((profile) => profile.copyWith(searchLayout: layout));
 
   Future<void> toggleFavorite(String id) => _change((profile) {
     final favorites = {...profile.favorites};

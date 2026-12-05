@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'profile.dart';
 import 'reading_theme.dart';
+import 'search_layout.dart';
 import 'updates/update_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -96,6 +97,42 @@ class SettingsScreen extends StatelessWidget {
                                     _save(
                                       context,
                                       profile.changeAccent(accent),
+                                    );
+                                  }
+                                },
+                              ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Раскладка поиска',
+                          style: Theme.of(context).textTheme.titleLarge,
+                        ),
+                        const SizedBox(height: 8),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 4,
+                          children: [
+                            for (final layout in SearchLayout.values)
+                              ChoiceChip(
+                                avatar: Icon(layout.icon, size: 18),
+                                label: Text(layout.label),
+                                selected: value.searchLayout == layout,
+                                onSelected: (selected) {
+                                  if (selected) {
+                                    _save(
+                                      context,
+                                      profile.changeSearchLayout(layout),
                                     );
                                   }
                                 },
