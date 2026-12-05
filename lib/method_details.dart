@@ -50,8 +50,9 @@ class MethodDetails extends StatelessWidget {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
           decoration: BoxDecoration(
-            color: palette.tint,
+            color: palette.codeSurface,
             borderRadius: BorderRadius.circular(10),
+            border: Border.all(color: palette.codeBorder),
           ),
           child: SelectableText(
             method.signature,
@@ -125,9 +126,9 @@ class _Example extends StatelessWidget {
   @override
   Widget build(BuildContext context) => DecoratedBox(
     decoration: BoxDecoration(
-      color: palette.tint,
+      color: palette.codeSurface,
       borderRadius: BorderRadius.circular(13),
-      border: Border.all(color: palette.border),
+      border: Border.all(color: palette.codeBorder, width: 1.25),
     ),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -154,7 +155,7 @@ class _Example extends StatelessWidget {
           ),
         ),
         _code(method.example, palette.ink),
-        Divider(height: 1, color: palette.border),
+        Divider(height: 1, color: palette.codeBorder),
         Padding(
           padding: const EdgeInsets.fromLTRB(13, 10, 13, 7),
           child: Text(

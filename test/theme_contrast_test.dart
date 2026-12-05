@@ -27,7 +27,18 @@ void main() {
           (palette.accent, palette.glow),
           (palette.accent, palette.glowEnd),
           (palette.codeInk, palette.tint),
+          (palette.codeInk, palette.codeSurface),
+          (palette.ink, palette.codeSurface),
+          (palette.accent, palette.codeSurface),
         ];
+        expect(
+          contrast(palette.codeBorder, palette.surface),
+          greaterThanOrEqualTo(3),
+        );
+        expect(
+          contrast(palette.codeBorder, palette.codeSurface),
+          greaterThanOrEqualTo(3),
+        );
         for (final (ink, paper) in pairs) {
           expect(
             contrast(ink, paper),

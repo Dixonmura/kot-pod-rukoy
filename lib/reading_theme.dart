@@ -121,6 +121,10 @@ class ReadingColors {
     ),
   };
 
+  Color get codeSurface => Color.lerp(surface, accent, .12)!;
+
+  Color get codeBorder => Color.lerp(codeSurface, accent, .74)!;
+
   LinearGradient get gradient => LinearGradient(
     colors: [glow, tint, glowEnd],
     begin: Alignment.topLeft,
@@ -139,6 +143,7 @@ class ReadingColors {
           onSurfaceVariant: muted,
           surface: surface,
           surfaceContainer: tint,
+          surfaceContainerHighest: codeSurface,
           secondaryContainer: tint,
           onSecondaryContainer: accent,
           outline: border,

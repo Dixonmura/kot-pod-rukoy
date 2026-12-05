@@ -171,20 +171,23 @@ class _DocumentationReaderState extends State<DocumentationReader> {
                           ),
                           onTapUrl: _tap,
                           customWidgetBuilder: _localImage,
-                          customStylesBuilder: (element) =>
-                              switch (element.localName) {
-                                'pre' => {
-                                  'padding': '10px',
-                                  'white-space': 'pre',
-                                  'background-color': _cssColor(
-                                    theme.colorScheme.surfaceContainerHigh,
-                                  ),
-                                },
-                                'a' => {
-                                  'color': _cssColor(theme.colorScheme.primary),
-                                },
-                                _ => null,
-                              },
+                          customStylesBuilder: (element) => switch (element
+                              .localName) {
+                            'pre' => {
+                              'padding': '12px',
+                              'white-space': 'pre',
+                              'border':
+                                  '1px solid ${_cssColor(theme.colorScheme.primary)}',
+                              'border-radius': '8px',
+                              'background-color': _cssColor(
+                                theme.colorScheme.surfaceContainerHighest,
+                              ),
+                            },
+                            'a' => {
+                              'color': _cssColor(theme.colorScheme.primary),
+                            },
+                            _ => null,
+                          },
                         ),
                       ),
                     ],
