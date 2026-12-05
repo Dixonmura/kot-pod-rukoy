@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'catalog.dart';
+import 'languages/packs.dart';
 import 'reading_theme.dart';
 import 'search_layout.dart';
 
@@ -12,23 +13,31 @@ class LibraryProfile {
     this.theme = ReadingTheme.day,
     this.accent = ReadingAccent.lavender,
     this.searchLayout = SearchLayout.standard,
+    this.interfaceLanguage = AppLanguage.en,
+    this.documentationLanguage = AppLanguage.en,
     Iterable<String> favorites = const [],
   }) : favorites = Set.unmodifiable(favorites);
 
   final ReadingTheme theme;
   final ReadingAccent accent;
   final SearchLayout searchLayout;
+  final AppLanguage interfaceLanguage;
+  final AppLanguage documentationLanguage;
   final Set<String> favorites;
 
   LibraryProfile copyWith({
     ReadingTheme? theme,
     ReadingAccent? accent,
     SearchLayout? searchLayout,
+    AppLanguage? interfaceLanguage,
+    AppLanguage? documentationLanguage,
     Iterable<String>? favorites,
   }) => LibraryProfile(
     theme: theme ?? this.theme,
     accent: accent ?? this.accent,
     searchLayout: searchLayout ?? this.searchLayout,
+    interfaceLanguage: interfaceLanguage ?? this.interfaceLanguage,
+    documentationLanguage: documentationLanguage ?? this.documentationLanguage,
     favorites: favorites ?? this.favorites,
   );
 
@@ -56,6 +65,10 @@ class LibraryProfile {
                   .where((item) => item.name == data['searchLayout'])
                   .firstOrNull ??
               SearchLayout.standard,
+          interfaceLanguage: AppLanguage.parse(data['interfaceLanguage']),
+          documentationLanguage: AppLanguage.parse(
+            data['documentationLanguage'],
+          ),
           favorites: ids.whereType<String>(),
         );
       }
@@ -69,6 +82,8 @@ class LibraryProfile {
     'theme': theme.name,
     'accent': accent.name,
     'searchLayout': searchLayout.name,
+    'interfaceLanguage': interfaceLanguage.name,
+    'documentationLanguage': documentationLanguage.name,
     'favorites': favorites.toList()..sort(),
   });
 
@@ -80,13 +95,13 @@ class LibraryProfile {
 
   static Set<String> importFavorites(String text, Catalog catalog) {
     if (text.length > 40000) {
-      throw const FormatException('Код переноса слишком длинный.');
+      throw const FormatException('The transfer code is too long.');
     }
     final Object? value;
     try {
       value = jsonDecode(text);
     } on FormatException {
-      throw const FormatException('Вставь код, скопированный из приложения.');
+      throw const FormatException('Paste the code copied from the app.');
     }
     if (value case {
       'format': 'kot-pod-rukoy-favorites',
@@ -99,10 +114,12 @@ class LibraryProfile {
         return result;
       }
       throw const FormatException(
-        'В справочнике отсутствуют карточки из кода.',
+        'Some cards from this code are missing from the reference.',
       );
     }
-    throw const FormatException('Приложение не распознало формат переноса.');
+    throw const FormatException(
+      'The app did not recognize the transfer format.',
+    );
   }
 }
 
@@ -118,7 +135,7 @@ class DeviceProfile {
     final preferences = await SharedPreferences.getInstance();
     if (!await preferences.setString(_key, profile.toStorage())) {
       await preferences.reload();
-      throw StateError('Не удалось сохранить настройки справочника.');
+      throw StateError('Could not save the reference settings.');
     }
   }
 }
@@ -138,6 +155,23 @@ class ProfileController extends ValueNotifier<LibraryProfile> {
 
   Future<void> changeSearchLayout(SearchLayout layout) =>
       _change((profile) => profile.copyWith(searchLayout: layout));
+
+  Future<void> changeInterfaceLanguage(AppLanguage language) =>
+      _change((profile) => profile.copyWith(interfaceLanguage: language));
+
+  Future<void> changeDocumentationLanguage(AppLanguage language) =>
+      _change((profile) => profile.copyWith(documentationLanguage: language));
+
+  Future<void> useEnglishIfActive(AppLanguage language) => _change(
+    (profile) => profile.copyWith(
+      interfaceLanguage: profile.interfaceLanguage == language
+          ? AppLanguage.en
+          : null,
+      documentationLanguage: profile.documentationLanguage == language
+          ? AppLanguage.en
+          : null,
+    ),
+  );
 
   Future<void> toggleFavorite(String id) => _change((profile) {
     final favorites = {...profile.favorites};

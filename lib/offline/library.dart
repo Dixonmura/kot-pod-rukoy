@@ -61,7 +61,7 @@ class DocumentationLibrary extends ChangeNotifier {
       }
       _ready = true;
     } on Exception {
-      _loadError = 'Не удалось открыть хранилище библиотек.';
+      _loadError = 'Could not open library storage.';
       _initializing = null;
     }
     _notify();
@@ -100,7 +100,7 @@ class DocumentationLibrary extends ChangeNotifier {
             await for (final chunk in bytes) {
               total += chunk.length;
               if (total > maximumDocumentationArchive) {
-                throw const DownloadError('Архив слишком большой.');
+                throw const DownloadError('The archive is too large.');
               }
               await output.writeFrom(chunk);
             }
@@ -127,7 +127,7 @@ class DocumentationLibrary extends ChangeNotifier {
       await unpackInBackground(archivePath, preparedPath, format, source);
       final installed = await InstalledDocumentation.read(prepared, source);
       if (installed == null) {
-        throw const DownloadError('Не удалось прочитать оглавление архива.');
+        throw const DownloadError('Could not read the archive contents.');
       }
       final target = Directory(p.join(root.path, directoryKey(source.id)));
       final backup = Directory('${target.path}.previous');
@@ -168,7 +168,7 @@ class DocumentationLibrary extends ChangeNotifier {
     Future<void> Function(Directory) run,
   ) async {
     if (_activity != null) {
-      throw const DownloadError('Дождись завершения операции с библиотекой.');
+      throw const DownloadError('Wait for the library operation to finish.');
     }
     _setActivity(LibraryActivity(source, operation));
     RandomAccessFile? lock;

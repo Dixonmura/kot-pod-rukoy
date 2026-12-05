@@ -18,7 +18,7 @@ class DownloadError implements Exception {
 
 class HttpDownloadError extends DownloadError {
   HttpDownloadError(this.statusCode, {this.rateLimited = false})
-    : super('Сервер ответил HTTP $statusCode.');
+    : super('The server returned HTTP {status}.');
 
   final int statusCode;
   final bool rateLimited;
@@ -46,12 +46,12 @@ class Downloads {
     try {
       final response = await _response(http, uri, allow, accept);
       if (response.contentLength > limit) {
-        throw const DownloadError('Ответ сервера слишком большой.');
+        throw const DownloadError('The server response is too large.');
       }
       final bytes = <int>[];
       await for (final chunk in response.timeout(_networkTimeout)) {
         if (bytes.length + chunk.length > limit) {
-          throw const DownloadError('Ответ сервера слишком большой.');
+          throw const DownloadError('The server response is too large.');
         }
         bytes.addAll(chunk);
       }
@@ -83,7 +83,9 @@ class Downloads {
       final length = response.contentLength;
       if (length > limit ||
           (exactSize != null && length >= 0 && length != exactSize)) {
-        throw const DownloadError('Размер файла отличается от ожидаемого.');
+        throw const DownloadError(
+          'The file size differs from the expected size.',
+        );
       }
       final total = exactSize ?? (length >= 0 ? length : null);
       final output = await target.open(mode: FileMode.write);
@@ -93,7 +95,9 @@ class Downloads {
         await for (final chunk in response.timeout(_networkTimeout)) {
           received += chunk.length;
           if (received > limit || (total != null && received > total)) {
-            throw const DownloadError('Размер файла отличается от ожидаемого.');
+            throw const DownloadError(
+              'The file size differs from the expected size.',
+            );
           }
           await output.writeFrom(chunk);
           if (timer.elapsedMilliseconds >= 160) {
@@ -105,11 +109,11 @@ class Downloads {
         await output.close();
       }
       if (received == 0 || (total != null && received != total)) {
-        throw const DownloadError('Файл скачался не полностью.');
+        throw const DownloadError('The file download is incomplete.');
       }
       if (checksum != null &&
           await fileSha256(target) != checksum.toLowerCase()) {
-        throw const DownloadError('Контрольная сумма файла не совпала.');
+        throw const DownloadError('The file checksum did not match.');
       }
       progress?.call(received, total);
       return received;
@@ -130,7 +134,7 @@ class Downloads {
   }) async {
     for (var hop = 0; hop < 6; hop++) {
       if (!isHttpsSource(uri) || !allow(uri)) {
-        throw const DownloadError('Ссылка загрузки не поддерживается.');
+        throw const DownloadError('The download link is unsupported.');
       }
       final request = await http.getUrl(uri).timeout(_networkTimeout);
       request
@@ -156,7 +160,7 @@ class Downloads {
             response.headers.value('retry-after') != null,
       );
     }
-    throw const DownloadError('Слишком много перенаправлений при загрузке.');
+    throw const DownloadError('The download had too many redirects.');
   }
 }
 
@@ -169,7 +173,7 @@ Future<String> fileSha256(File file) async =>
 String megabytes(int bytes) {
   final value = bytes / mib;
   final number = value < 10 && value % 1 != 0
-      ? value.toStringAsFixed(1).replaceAll('.', ',')
+      ? value.toStringAsFixed(1)
       : value.ceil().toString();
-  return '$number МиБ';
+  return '$number MiB';
 }

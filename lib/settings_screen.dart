@@ -1,6 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'profile.dart';
+import 'languages/language_screen.dart';
+import 'languages/localization.dart';
+import 'languages/packs.dart';
 import 'reading_theme.dart';
 import 'search_layout.dart';
 import 'updates/update_screen.dart';
@@ -11,11 +14,13 @@ class SettingsScreen extends StatelessWidget {
     required this.profile,
     required this.openLibrary,
     required this.libraryIdle,
+    this.languages,
   });
 
   final ProfileController profile;
   final VoidCallback openLibrary;
   final bool Function() libraryIdle;
+  final LanguagePacks? languages;
 
   Future<void> _save(BuildContext context, Future<void> change) async {
     try {
@@ -23,7 +28,9 @@ class SettingsScreen extends StatelessWidget {
     } on Object {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Не удалось сохранить оформление')),
+          SnackBar(
+            content: Text(context.tr('Could not save the appearance settings')),
+          ),
         );
       }
     }
@@ -33,7 +40,7 @@ class SettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) => ValueListenableBuilder(
     valueListenable: profile,
     builder: (context, value, child) => Scaffold(
-      appBar: AppBar(title: const Text('Настройки')),
+      appBar: AppBar(title: Text(context.tr('Settings'))),
       body: SafeArea(
         top: false,
         child: Center(
@@ -49,12 +56,12 @@ class SettingsScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Оформление',
+                          context.tr('Appearance'),
                           style: Theme.of(context).textTheme.titleLarge,
                         ),
                         const SizedBox(height: 14),
                         Text(
-                          'Тема',
+                          context.tr('Theme'),
                           style: Theme.of(context).textTheme.titleSmall,
                         ),
                         const SizedBox(height: 5),
@@ -65,7 +72,7 @@ class SettingsScreen extends StatelessWidget {
                             for (final theme in ReadingTheme.values)
                               ChoiceChip(
                                 avatar: Icon(theme.icon, size: 18),
-                                label: Text(theme.label),
+                                label: Text(context.tr(theme.label)),
                                 selected: value.theme == theme,
                                 onSelected: (selected) {
                                   if (selected) {
@@ -77,7 +84,7 @@ class SettingsScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 16),
                         Text(
-                          'Цвет оформления',
+                          context.tr('Accent color'),
                           style: Theme.of(context).textTheme.titleSmall,
                         ),
                         const SizedBox(height: 5),
@@ -90,7 +97,7 @@ class SettingsScreen extends StatelessWidget {
                                 avatar: CircleAvatar(
                                   backgroundColor: accent.swatch,
                                 ),
-                                label: Text(accent.label),
+                                label: Text(context.tr(accent.label)),
                                 selected: value.accent == accent,
                                 onSelected: (selected) {
                                   if (selected) {
@@ -115,7 +122,7 @@ class SettingsScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Раскладка поиска',
+                          context.tr('Search layout'),
                           style: Theme.of(context).textTheme.titleLarge,
                         ),
                         const SizedBox(height: 8),
@@ -126,7 +133,7 @@ class SettingsScreen extends StatelessWidget {
                             for (final layout in SearchLayout.values)
                               ChoiceChip(
                                 avatar: Icon(layout.icon, size: 18),
-                                label: Text(layout.label),
+                                label: Text(context.tr(layout.label)),
                                 selected: value.searchLayout == layout,
                                 onSelected: (selected) {
                                   if (selected) {
@@ -143,11 +150,29 @@ class SettingsScreen extends StatelessWidget {
                     ),
                   ),
                 ),
+                if (languages case final LanguagePacks installed) ...[
+                  const SizedBox(height: 10),
+                  Card(
+                    child: ListTile(
+                      leading: const Icon(Icons.translate),
+                      title: Text(context.tr('Languages')),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (context) => LanguageScreen(
+                            packs: installed,
+                            profile: profile,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 10),
                 Card(
                   child: ListTile(
                     leading: const Icon(Icons.library_books_outlined),
-                    title: const Text('Офлайн-библиотеки'),
+                    title: Text(context.tr('Offline libraries')),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: openLibrary,
                   ),
@@ -156,7 +181,7 @@ class SettingsScreen extends StatelessWidget {
                 Card(
                   child: ListTile(
                     leading: const Icon(Icons.system_update_alt_outlined),
-                    title: const Text('Проверить обновления'),
+                    title: Text(context.tr('Check for updates')),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () => Navigator.of(context).push(
                       MaterialPageRoute<void>(

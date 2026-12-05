@@ -1,0 +1,38 @@
+import 'package:material_ui/material_ui.dart';
+
+import 'packs.dart';
+
+class KotLocalization extends InheritedWidget {
+  const KotLocalization({
+    super.key,
+    required this.interface,
+    required this.documentation,
+    required super.child,
+  });
+
+  final LanguagePack? interface;
+  final LanguagePack? documentation;
+
+  @override
+  bool updateShouldNotify(KotLocalization oldWidget) =>
+      interface != oldWidget.interface ||
+      documentation != oldWidget.documentation;
+}
+
+final _placeholder = RegExp(r'\{([a-zA-Z0-9_]+)\}');
+
+extension KotText on BuildContext {
+  KotLocalization? get _localization =>
+      dependOnInheritedWidgetOfExactType<KotLocalization>();
+
+  AppLanguage get documentationLanguage =>
+      _localization?.documentation?.language ?? AppLanguage.en;
+
+  String tr(String source, [Map<String, Object> values = const {}]) {
+    final text = _localization?.interface?.interface[source] ?? source;
+    if (values.isEmpty) return text;
+    return text.replaceAllMapped(_placeholder, (match) {
+      return values[match[1]]?.toString() ?? match[0]!;
+    });
+  }
+}

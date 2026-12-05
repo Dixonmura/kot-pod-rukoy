@@ -1,9 +1,12 @@
+import 'languages/localization.dart';
+
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'brand.dart';
 import 'catalog.dart';
 import 'copy_text_button.dart';
+import 'languages/packs.dart';
 import 'method_details.dart';
 import 'native_docs.dart';
 import 'offline/library.dart';
@@ -20,9 +23,9 @@ import 'settings_screen.dart';
 enum _TransferAction { export, import }
 
 enum _Section {
-  reference('Справочник', Icons.menu_book_outlined),
-  favorites('Избранное', Icons.bookmark_outline),
-  offline('Офлайн', Icons.download_done_outlined);
+  reference('Reference', Icons.menu_book_outlined),
+  favorites('Favorites', Icons.bookmark_outline),
+  offline('Offline', Icons.download_done_outlined);
 
   const _Section(this.label, this.icon);
 
@@ -37,12 +40,14 @@ class ReferenceScreen extends StatefulWidget {
     required this.profile,
     required this.openDocs,
     this.library,
+    this.languages,
   });
 
   final Catalog catalog;
   final ProfileController profile;
   final DocumentationOpener openDocs;
   final DocumentationLibrary? library;
+  final LanguagePacks? languages;
 
   @override
   State<ReferenceScreen> createState() => _ReferenceScreenState();
@@ -88,6 +93,7 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
       MaterialPageRoute<void>(
         builder: (routeContext) => SettingsScreen(
           profile: widget.profile,
+          languages: widget.languages,
           libraryIdle: () => widget.library?.activity == null,
           openLibrary: () {
             Navigator.pop(routeContext);
@@ -185,9 +191,9 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
     if (!mounted || opened) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: const Text('Не удалось открыть браузер'),
+        content: Text(context.tr('Could not open the browser')),
         action: SnackBarAction(
-          label: 'Копировать ссылку',
+          label: context.tr('Copy link'),
           onPressed: () =>
               Clipboard.setData(ClipboardData(text: uri.toString())),
         ),
@@ -209,7 +215,7 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (context) => Scaffold(
-          appBar: AppBar(title: const Text('Карточка метода')),
+          appBar: AppBar(title: Text(context.tr('Method details'))),
           body: SafeArea(
             top: false,
             child: MethodDetails(
@@ -320,7 +326,11 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
                 child: ColoredBox(
                   color: _palette.surface,
                   child: selection == null
-                      ? const Center(child: Text('Выбери метод в списке'))
+                      ? Center(
+                          child: Text(
+                            context.tr('Select a method from the list'),
+                          ),
+                        )
                       : MethodDetails(
                           method: selection,
                           palette: _palette,
@@ -377,7 +387,7 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
               for (final section in _Section.values)
                 NavigationDestination(
                   icon: Icon(section.icon),
-                  label: section.label,
+                  label: context.tr(section.label),
                 ),
             ],
           ),
@@ -398,7 +408,7 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
             for (final section in _Section.values)
               NavigationRailDestination(
                 icon: Icon(section.icon),
-                label: Text(section.label),
+                label: Text(context.tr(section.label)),
               ),
           ],
         ),
@@ -437,12 +447,12 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
               _section == _Section.reference)
             IconButton(
               key: const ValueKey('activate-catalog-search'),
-              tooltip: 'Открыть поиск',
+              tooltip: context.tr('Open search'),
               onPressed: _focusSearch,
               icon: Icon(Icons.search, color: _palette.accent),
             ),
           IconButton(
-            tooltip: 'Настройки',
+            tooltip: context.tr('Settings'),
             onPressed: _openSettings,
             icon: Icon(Icons.settings_outlined, color: _palette.accent),
           ),
@@ -467,7 +477,7 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
           children: [
             Expanded(child: _searchBox(wide: wide)),
             IconButton(
-              tooltip: 'Свернуть поиск',
+              tooltip: context.tr('Collapse search'),
               onPressed: _hideSearch,
               icon: const Icon(Icons.keyboard_arrow_down),
             ),
@@ -490,7 +500,7 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
                 icon: const Icon(Icons.search, size: 19),
                 onPressed: _focusSearch,
                 label: Text(
-                  _query.text.isEmpty ? 'Поиск' : _query.text,
+                  _query.text.isEmpty ? context.tr('Search') : _query.text,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -509,12 +519,12 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
     decoration: InputDecoration(
       filled: true,
       fillColor: _palette.surface,
-      hintText: 'Метод, класс или задача',
+      hintText: context.tr('Method, class, or task'),
       hintStyle: TextStyle(color: _palette.muted, fontSize: 14),
       prefixIcon: const Icon(Icons.search, size: 20),
       suffixIcon: _query.text.isNotEmpty
           ? IconButton(
-              tooltip: 'Очистить поиск',
+              tooltip: context.tr('Clear search'),
               onPressed: _clearSearch,
               icon: const Icon(Icons.close, size: 18),
             )
@@ -545,23 +555,23 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
           ),
         if (_section == _Section.reference) ...[
           const SizedBox(height: 16),
-          _railLabel('Язык'),
+          _railLabel(context.tr('Language')),
           for (final language in [null, ...Language.values])
             Padding(
               padding: const EdgeInsets.only(bottom: 2),
               child: _choice(
-                language?.label ?? 'Все языки',
+                language?.label ?? context.tr('All languages'),
                 selected: language == _language,
                 onTap: () => _selectLanguage(language),
               ),
             ),
           const SizedBox(height: 11),
-          _railLabel('Классы'),
+          _railLabel(context.tr('Classes')),
           for (final type in [null, ...widget.catalog.types(_language)])
             Padding(
               padding: const EdgeInsets.only(bottom: 2),
               child: _choice(
-                type ?? 'Все классы',
+                type ?? context.tr('All classes'),
                 selected: type == _type,
                 code: type != null,
                 onTap: () => _selectType(type),
@@ -580,7 +590,7 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
       dense: true,
       visualDensity: VisualDensity.compact,
       leading: Icon(section.icon, size: 19),
-      title: Text(section.label),
+      title: Text(context.tr(section.label)),
       onTap: () => _selectSection(section.index),
     ),
   );
@@ -646,7 +656,7 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
                       : _palette.muted,
                 ),
                 child: Text(
-                  language?.label ?? 'Все языки',
+                  language?.label ?? context.tr('All languages'),
                   textAlign: TextAlign.center,
                   style: const TextStyle(fontSize: 12),
                 ),
@@ -669,7 +679,10 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
         children: [
           Icon(Icons.layers_outlined, size: 17, color: _palette.accent),
           const SizedBox(width: 7),
-          Text('Класс', style: TextStyle(color: _palette.muted, fontSize: 13)),
+          Text(
+            context.tr('Class'),
+            style: TextStyle(color: _palette.muted, fontSize: 13),
+          ),
           const SizedBox(width: 10),
           Expanded(
             child: DropdownButtonHideUnderline(
@@ -679,7 +692,10 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
                 isExpanded: true,
                 onChanged: _selectType,
                 items: [
-                  const DropdownMenuItem(value: '', child: Text('Все классы')),
+                  DropdownMenuItem(
+                    value: '',
+                    child: Text(context.tr('All classes')),
+                  ),
                   for (final type in widget.catalog.types(_language))
                     DropdownMenuItem(
                       value: type,
@@ -702,12 +718,12 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
     final favorites = _section == _Section.favorites;
     final palette = _palette;
     final title = favorites
-        ? 'Избранное'
+        ? context.tr('Favorites')
         : _query.text.trim().isNotEmpty
-        ? 'Результаты'
+        ? context.tr('Results')
         : _type == null
-        ? 'Методы'
-        : 'Методы $_type';
+        ? context.tr('Methods')
+        : context.tr('{type} methods', {'type': _type!});
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -731,7 +747,9 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
               ),
               Text(
                 '${matches.length}',
-                semanticsLabel: 'Карточек: ${matches.length}',
+                semanticsLabel: context.tr('{count} cards', {
+                  'count': matches.length,
+                }),
                 style: _palette.mono(size: 13, color: _palette.muted),
               ),
             ],
@@ -776,8 +794,8 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
         children: [
           Text(
             favorites
-                ? 'Сохрани метод значком закладки в карточке'
-                : 'Методы по этим условиям не найдены',
+                ? context.tr('Bookmark a method from its details')
+                : context.tr('No methods match these filters'),
             textAlign: TextAlign.center,
           ),
           if (!favorites &&
@@ -785,7 +803,7 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
               (_language != null || _type != null))
             TextButton(
               onPressed: () => _selectLanguage(null),
-              child: const Text('Искать по всем языкам и классам'),
+              child: Text(context.tr('Search all languages and classes')),
             ),
         ],
       ),
@@ -799,13 +817,14 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
   }
 
   Future<void> _save(Future<void> Function() action, {String? message}) async {
+    final failure = context.tr('Could not save the changes');
     try {
       await action();
       if (message != null) _notice(message);
     } on Exception {
-      _notice('Не удалось сохранить изменения');
+      _notice(failure);
     } on StateError {
-      _notice('Не удалось сохранить изменения');
+      _notice(failure);
     }
   }
 
@@ -815,7 +834,9 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
       final selected = profile.favorites.contains(method.id);
       return IconButton(
         key: const ValueKey('bookmark-method'),
-        tooltip: selected ? 'Убрать из избранного' : 'Добавить в избранное',
+        tooltip: selected
+            ? context.tr('Remove from favorites')
+            : context.tr('Add to favorites'),
         isSelected: selected,
         onPressed: () => _save(() => widget.profile.toggleFavorite(method.id)),
         icon: const Icon(Icons.bookmark_outline),
@@ -834,32 +855,33 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
             for (final method in _resultsForCurrentFilters())
               formatMethodForSharing(method),
           ].join('\n\n—\n\n'),
-          tooltip: 'Копировать избранное',
+          tooltip: context.tr('Copy favorites'),
         ),
         PopupMenuButton<_TransferAction>(
-          tooltip: 'Перенос между устройствами',
+          tooltip: context.tr('Transfer between devices'),
           icon: const Icon(Icons.swap_horiz),
           onSelected: (action) async {
             switch (action) {
               case _TransferAction.export:
+                final copied = context.tr('Transfer code copied');
                 if (await copyPlainText(
                   context,
                   widget.profile.value.exportFavorites(),
                 )) {
-                  _notice('Код переноса скопирован');
+                  _notice(copied);
                 }
               case _TransferAction.import:
                 _importFavorites();
             }
           },
-          itemBuilder: (context) => const [
+          itemBuilder: (context) => [
             PopupMenuItem(
               value: _TransferAction.export,
-              child: Text('Копировать код переноса'),
+              child: Text(context.tr('Copy transfer code')),
             ),
             PopupMenuItem(
               value: _TransferAction.import,
-              child: Text('Импортировать код переноса'),
+              child: Text(context.tr('Import transfer code')),
             ),
           ],
         ),
@@ -872,26 +894,26 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
     final result = await showDialog<String>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Перенос избранного'),
+        title: Text(context.tr('Transfer favorites')),
         scrollable: true,
         content: TextField(
           minLines: 3,
           maxLines: 6,
           onChanged: (value) => code = value,
-          decoration: const InputDecoration(
+          decoration: InputDecoration(
             border: OutlineInputBorder(),
-            labelText: 'Код с другого устройства',
+            labelText: context.tr('Code from another device'),
             alignLabelWithHint: true,
           ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Отмена'),
+            child: Text(context.tr('Cancel')),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, code),
-            child: const Text('Добавить'),
+            child: Text(context.tr('Add')),
           ),
         ],
       ),
@@ -901,10 +923,10 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
       final ids = LibraryProfile.importFavorites(result, widget.catalog);
       await _save(
         () => widget.profile.mergeFavorites(ids),
-        message: 'Избранное обновлено',
+        message: context.tr('Favorites updated'),
       );
     } on FormatException catch (error) {
-      _notice(error.message);
+      if (mounted) _notice(context.tr(error.message));
     }
   }
 
@@ -917,7 +939,13 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
     if (document == null) return null;
     final location = methodInLibrary(document, method.documentation);
     if (location == null) return null;
-    return () => openLocalPage(context, document, location, _openLink);
+    return () => openLocalPage(
+      context,
+      document,
+      location,
+      _openLink,
+      note: context.documentationLanguage == AppLanguage.en ? null : method,
+    );
   }
 
   Widget _librarySearchAction() {
@@ -933,7 +961,7 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
             alignment: Alignment.centerLeft,
             child: TextButton.icon(
               icon: const Icon(Icons.manage_search_outlined, size: 20),
-              label: const Text('Искать в офлайн-библиотеках'),
+              label: Text(context.tr('Search offline libraries')),
               onPressed: () {
                 final language = _language;
                 final source = language == null || _query.text.trim().isEmpty

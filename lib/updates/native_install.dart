@@ -17,15 +17,17 @@ Future<InstallRequest> requestInstallation(File file) async {
       'opened' => InstallRequest.opened,
       'permissionRequired' => InstallRequest.permissionRequired,
       'differentSignature' => throw const DownloadError(
-        'Подпись APK отличается от установленной версии.',
+        'The APK signature differs from the installed version.',
       ),
       'differentPackage' => throw const DownloadError(
-        'Этот APK предназначен для другой версии приложения.',
+        'This APK is for a different app package.',
       ),
       'olderVersion' => throw const DownloadError(
-        'Номер сборки в APK должен быть выше установленного.',
+        'The APK build number must exceed the installed one.',
       ),
-      _ => throw const DownloadError('Android не смог открыть установщик APK.'),
+      _ => throw const DownloadError(
+        'Android could not open the APK installer.',
+      ),
     };
   }
   if (Platform.isWindows) {
@@ -36,7 +38,7 @@ Future<InstallRequest> requestInstallation(File file) async {
     ], mode: ProcessStartMode.detached);
     exit(0);
   }
-  throw const DownloadError('Установка для этой системы недоступна.');
+  throw const DownloadError('Installation is unavailable on this platform.');
 }
 
 Future<void> openInstallPermission() =>

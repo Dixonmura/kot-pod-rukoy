@@ -1,3 +1,5 @@
+import '../languages/localization.dart';
+
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
@@ -95,7 +97,7 @@ class _LibrarySearchScreenState extends State<LibrarySearchScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Поиск по библиотекам')),
+    appBar: AppBar(title: Text(context.tr('Library search'))),
     body: SafeArea(
       top: false,
       child: Center(
@@ -110,9 +112,9 @@ class _LibrarySearchScreenState extends State<LibrarySearchScreen> {
                     TextField(
                       controller: _query,
                       textInputAction: TextInputAction.search,
-                      decoration: const InputDecoration(
+                      decoration: InputDecoration(
                         prefixIcon: Icon(Icons.search),
-                        labelText: 'Метод, класс или раздел',
+                        labelText: context.tr('Method, class, or section'),
                       ),
                       onChanged: (_) {
                         _debounce?.cancel();
@@ -128,9 +130,9 @@ class _LibrarySearchScreenState extends State<LibrarySearchScreen> {
                       isExpanded: true,
                       value: _selection?.id ?? '',
                       items: [
-                        const DropdownMenuItem(
+                        DropdownMenuItem(
                           value: '',
-                          child: Text('Все скачанные библиотеки'),
+                          child: Text(context.tr('All downloaded libraries')),
                         ),
                         for (final doc in widget.library.installed)
                           DropdownMenuItem(
@@ -157,7 +159,7 @@ class _LibrarySearchScreenState extends State<LibrarySearchScreen> {
                             if (_selection == null || _selection == doc.source)
                               ListTile(
                                 title: Text(doc.source.label),
-                                subtitle: const Text('Оглавление'),
+                                subtitle: Text(context.tr('Table of contents')),
                                 trailing: const Icon(Icons.chevron_right),
                                 onTap: () => openLocalPage(
                                   context,
@@ -173,9 +175,7 @@ class _LibrarySearchScreenState extends State<LibrarySearchScreen> {
                         builder: (context, snapshot) {
                           if (snapshot.connectionState !=
                               ConnectionState.done) {
-                            return const Center(
-                              child: CircularProgressIndicator(),
-                            );
+                            return Center(child: CircularProgressIndicator());
                           }
                           if (snapshot.hasError) {
                             return Center(
@@ -184,17 +184,19 @@ class _LibrarySearchScreenState extends State<LibrarySearchScreen> {
                                   _indexes.clear();
                                   _submit();
                                 },
-                                child: const Text(
-                                  'Ошибка чтения индекса. Повторить',
+                                child: Text(
+                                  context.tr('Could not read the index. Retry'),
                                 ),
                               ),
                             );
                           }
                           final matches = snapshot.data ?? [];
                           if (matches.isEmpty) {
-                            return const Center(
+                            return Center(
                               child: Text(
-                                'В скачанных библиотеках ничего не найдено',
+                                context.tr(
+                                  'No matches in the downloaded libraries',
+                                ),
                               ),
                             );
                           }
@@ -209,7 +211,7 @@ class _LibrarySearchScreenState extends State<LibrarySearchScreen> {
                                   overflow: TextOverflow.ellipsis,
                                 ),
                                 subtitle: Text(
-                                  '${hit.document.source.label} · ${hit.entry.context}',
+                                  '${hit.document.source.label} · ${context.tr(hit.entry.context)}',
                                 ),
                                 trailing: const Icon(Icons.chevron_right),
                                 onTap: () => openLocalPage(

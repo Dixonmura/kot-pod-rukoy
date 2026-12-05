@@ -1,3 +1,5 @@
+import '../languages/localization.dart';
+
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
@@ -50,14 +52,20 @@ class _UpdateScreenState extends State<UpdateScreen> {
     } on Object catch (error) {
       if (!mounted) return;
       setState(() {
-        _status = error is DownloadError
-            ? error.message
+        _status = error is HttpDownloadError
+            ? context.tr(error.message, {'status': error.statusCode})
+            : error is DownloadError
+            ? context.tr(error.message)
             : switch (operation) {
-                _UpdateOperation.check =>
-                  'Не удалось проверить релизы. Проверь подключение к GitHub.',
-                _UpdateOperation.download => 'Не удалось скачать обновление. Проверь подключение и свободное место.',
-                _UpdateOperation.install =>
-                  'Не удалось открыть системный установщик.',
+                _UpdateOperation.check => context.tr(
+                  'Could not check releases. Check the GitHub connection.',
+                ),
+                _UpdateOperation.download => context.tr(
+                  'Could not download the update. Check the connection and free space.',
+                ),
+                _UpdateOperation.install => context.tr(
+                  'Could not open the system installer.',
+                ),
               };
       });
     } finally {
@@ -73,19 +81,21 @@ class _UpdateScreenState extends State<UpdateScreen> {
       _file = null;
       _permission = false;
       if (update == null) {
-        _status = 'Для этого устройства нет более новой сборки.';
+        _status = context.tr('No newer build is available for this device.');
       }
     });
   });
 
   Future<void> _download(AppUpdate update) async {
     final confirmed = await _confirm(
-      'Скачать версию ${update.version}?',
+      context.tr('Download version {version}?', {'version': update.version}),
       switch (update.bytes) {
-        final int bytes => 'Размер файла ${megabytes(bytes)}.',
-        null => 'Размер файла появится при скачивании.',
+        final int bytes => context.tr('Download size {size}.', {
+          'size': megabytes(bytes),
+        }),
+        null => context.tr('The size will appear when the download starts.'),
       },
-      'Скачать',
+      context.tr('Download'),
     );
     if (!confirmed || !mounted) return;
     await _run(_UpdateOperation.download, () async {
@@ -111,7 +121,7 @@ class _UpdateScreenState extends State<UpdateScreen> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('Позже'),
+              child: Text(context.tr('Later')),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(context, true),
@@ -126,16 +136,18 @@ class _UpdateScreenState extends State<UpdateScreen> {
     final file = _file;
     if (file == null || _operation != null) return;
     final approved = await _confirm(
-      'Установить версию ${_update!.version}?',
+      context.tr('Install version {version}?', {'version': _update!.version}),
       Platform.isWindows
-          ? 'Приложение закроется и откроется окно установки Windows.'
-          : 'Для завершения подтверди установку в Android.',
-      'Установить',
+          ? context.tr('The app will close and Windows Installer will open.')
+          : context.tr('Confirm installation in Android to finish.'),
+      context.tr('Install'),
     );
     if (!approved || !mounted) return;
     if (!widget.libraryIdle()) {
       setState(
-        () => _status = 'Дождись завершения операции с офлайн-библиотекой.',
+        () => _status = context.tr(
+          'Wait for the offline library operation to finish.',
+        ),
       );
       return;
     }
@@ -145,8 +157,10 @@ class _UpdateScreenState extends State<UpdateScreen> {
       setState(() {
         _permission = result == InstallRequest.permissionRequired;
         _status = _permission
-            ? 'Android просит разрешить установку из этого приложения. Вернись сюда после разрешения и нажми «Установить».'
-            : 'Системный установщик открыт.';
+            ? context.tr(
+                'Android requires permission to install from this app. Grant permission, then return and tap Install.',
+              )
+            : context.tr('The system installer is open.');
       });
     });
   }
@@ -156,7 +170,7 @@ class _UpdateScreenState extends State<UpdateScreen> {
     final current = _update;
     final idle = _operation == null;
     return Scaffold(
-      appBar: AppBar(title: const Text('Обновления')),
+      appBar: AppBar(title: Text(context.tr('Updates'))),
       body: SafeArea(
         top: false,
         child: Center(
@@ -170,21 +184,21 @@ class _UpdateScreenState extends State<UpdateScreen> {
                   builder: (context, snapshot) => Text(
                     snapshot.data == null
                         ? 'Кот под рукой'
-                        : 'Установлена версия ${snapshot.data!.version}',
+                        : context.tr('Installed version {version}', {
+                            'version': snapshot.data!.version,
+                          }),
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                 ),
                 const SizedBox(height: 8),
-                const Text(
-                  'Проверка выполняется по выпускам в репозитории GitHub.',
-                ),
+                Text(context.tr('Checks published versions on GitHub.')),
                 const SizedBox(height: 12),
                 Align(
                   alignment: Alignment.centerLeft,
                   child: FilledButton.tonalIcon(
                     onPressed: idle ? _check : null,
                     icon: const Icon(Icons.refresh),
-                    label: const Text('Проверить обновления'),
+                    label: Text(context.tr('Check for updates')),
                   ),
                 ),
                 Align(
@@ -192,7 +206,7 @@ class _UpdateScreenState extends State<UpdateScreen> {
                   child: TextButton.icon(
                     onPressed: () => openDocumentation(githubReleases),
                     icon: const Icon(Icons.open_in_new, size: 17),
-                    label: const Text('Открыть выпуски на GitHub'),
+                    label: Text(context.tr('Open GitHub releases')),
                   ),
                 ),
                 if (!idle) ...[
@@ -213,11 +227,13 @@ class _UpdateScreenState extends State<UpdateScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Версия ${current.version}',
+                            context.tr('Version {version}', {
+                              'version': current.version,
+                            }),
                             style: Theme.of(context).textTheme.titleMedium,
                           ),
                           if (current.prerelease)
-                            const Text('Предварительный выпуск'),
+                            Text(context.tr('Pre-release')),
                           if (current.bytes case final int bytes)
                             Text(megabytes(bytes)),
                           const SizedBox(height: 8),
@@ -233,7 +249,7 @@ class _UpdateScreenState extends State<UpdateScreen> {
                                           openInstallPermission,
                                         )
                                       : null,
-                                  child: const Text('Разрешение Android'),
+                                  child: Text(context.tr('Android permission')),
                                 ),
                               FilledButton(
                                 onPressed: !idle
@@ -242,7 +258,9 @@ class _UpdateScreenState extends State<UpdateScreen> {
                                     ? () => _download(current)
                                     : _install,
                                 child: Text(
-                                  _file == null ? 'Скачать' : 'Установить',
+                                  _file == null
+                                      ? context.tr('Download')
+                                      : context.tr('Install'),
                                 ),
                               ),
                             ],

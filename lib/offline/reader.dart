@@ -1,3 +1,5 @@
+import '../languages/localization.dart';
+
 import 'dart:io';
 import 'dart:isolate';
 
@@ -8,6 +10,8 @@ import 'package:markdown/markdown.dart' as md;
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 
+import '../catalog.dart';
+import '../copy_text_button.dart';
 import 'search.dart';
 import 'sources.dart';
 import 'storage.dart';
@@ -16,14 +20,16 @@ void openLocalPage(
   BuildContext context,
   InstalledDocumentation document,
   DocumentationLocation location,
-  void Function(Uri) openLink,
-) {
+  void Function(Uri) openLink, {
+  MethodCard? note,
+}) {
   Navigator.of(context).push(
     MaterialPageRoute<void>(
       builder: (context) => DocumentationReader(
         document: document,
         location: location,
         openLink: openLink,
+        note: note,
       ),
     ),
   );
@@ -35,11 +41,13 @@ class DocumentationReader extends StatefulWidget {
     required this.document,
     required this.location,
     required this.openLink,
+    this.note,
   });
 
   final InstalledDocumentation document;
   final DocumentationLocation location;
   final void Function(Uri) openLink;
+  final MethodCard? note;
 
   @override
   State<DocumentationReader> createState() => _DocumentationReaderState();
@@ -95,13 +103,18 @@ class _DocumentationReaderState extends State<DocumentationReader> {
       widget.openLink(web);
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Страница отсутствует в этом пакете')),
+        SnackBar(
+          content: Text(context.tr('This page is missing from the package')),
+        ),
       );
     }
     return true;
   }
 
-  Widget? _localImage(html.Element element) {
+  Widget? _articleWidget(html.Element element) {
+    if (element.localName == 'pre') {
+      return _ArticleCode(code: element.text.trimRight());
+    }
     if (element.localName != 'img') return null;
     final source = element.attributes['src'] ?? '';
     final location = DocumentationLocation.resolve(
@@ -141,7 +154,7 @@ class _DocumentationReaderState extends State<DocumentationReader> {
           actions: [
             if (snapshot.data?.focused ?? false)
               IconButton(
-                tooltip: 'Вся страница',
+                tooltip: context.tr('Full page'),
                 onPressed: () => openLocalPage(
                   context,
                   widget.document,
@@ -161,6 +174,36 @@ class _DocumentationReaderState extends State<DocumentationReader> {
                 child: SelectionArea(
                   child: CustomScrollView(
                     slivers: [
+                      if (widget.note case final MethodCard note)
+                        SliverToBoxAdapter(
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(16, 12, 16, 2),
+                            child: Card(
+                              child: Padding(
+                                padding: const EdgeInsets.all(14),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      context.tr(
+                                        'Short explanation · {language}',
+                                        {
+                                          'language': context
+                                              .documentationLanguage
+                                              .nativeName,
+                                        },
+                                      ),
+                                      style: theme.textTheme.titleSmall,
+                                    ),
+                                    const SizedBox(height: 8),
+                                    Text(note.summary),
+                                    Text(note.detail),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
                       SliverPadding(
                         padding: const EdgeInsets.fromLTRB(18, 12, 18, 34),
                         sliver: HtmlWidget(
@@ -170,7 +213,7 @@ class _DocumentationReaderState extends State<DocumentationReader> {
                             height: 1.48,
                           ),
                           onTapUrl: _tap,
-                          customWidgetBuilder: _localImage,
+                          customWidgetBuilder: _articleWidget,
                           customStylesBuilder: (element) => switch (element
                               .localName) {
                             'pre' => {
@@ -200,13 +243,59 @@ class _DocumentationReaderState extends State<DocumentationReader> {
                 padding: const EdgeInsets.all(24),
                 child: Text(
                   error is FileSystemException
-                      ? 'Этой страницы нет в скачанной библиотеке'
-                      : 'Не удалось прочитать страницу',
+                      ? context.tr(
+                          'This page is missing from the downloaded library',
+                        )
+                      : context.tr('Could not read the page'),
                 ),
               ),
             ),
             _ => const Center(child: CircularProgressIndicator()),
           },
+        ),
+      ),
+    );
+  }
+}
+
+class _ArticleCode extends StatelessWidget {
+  const _ArticleCode({required this.code});
+
+  final String code;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: colors.surfaceContainerHighest,
+          border: Border.all(color: colors.primary),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Align(
+              alignment: Alignment.centerRight,
+              child: CopyTextButton(
+                text: code,
+                tooltip: context.tr('Copy example'),
+              ),
+            ),
+            SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(12, 0, 12, 13),
+              scrollDirection: Axis.horizontal,
+              child: Text(
+                code,
+                style: TextStyle(
+                  fontFamily: 'monospace',
+                  color: colors.onSurface,
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );

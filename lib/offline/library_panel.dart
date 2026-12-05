@@ -1,3 +1,5 @@
+import '../languages/localization.dart';
+
 import 'package:file_selector/file_selector.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -27,19 +29,21 @@ class LibraryPanel extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         children: [
           Text(
-            'Офлайн-библиотеки',
+            context.tr('Offline libraries'),
             style: Theme.of(context).textTheme.headlineSmall,
           ),
           const SizedBox(height: 7),
-          const Text(
-            'Документация хранится на этом устройстве. Скачай нужную библиотеку, чтобы читать и искать без интернета.',
+          Text(
+            context.tr(
+              'Download a library to read and search it on this device without internet access.',
+            ),
           ),
           if (storage?.loadError case final String error)
             ListTile(
-              title: Text(error),
+              title: Text(context.tr(error)),
               trailing: TextButton(
                 onPressed: storage!.initialize,
-                child: const Text('Повторить'),
+                child: Text(context.tr('Retry')),
               ),
             ),
           if (storage?.installed.isNotEmpty ?? false)
@@ -47,7 +51,7 @@ class LibraryPanel extends StatelessWidget {
               alignment: Alignment.centerLeft,
               child: TextButton.icon(
                 icon: const Icon(Icons.search),
-                label: const Text('Искать по библиотекам'),
+                label: Text(context.tr('Search libraries')),
                 onPressed: () => openLibrarySearch(context, storage!, openLink),
               ),
             ),
@@ -85,7 +89,7 @@ class _LibraryCard extends StatelessWidget {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('Отмена'),
+              child: Text(context.tr('Cancel')),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(context, true),
@@ -105,23 +109,29 @@ class _LibraryCard extends StatelessWidget {
     } on Object catch (error) {
       if (!context.mounted) return;
       final detail = switch (error) {
+        HttpDownloadError(:final statusCode, :final message) => context.tr(
+          message,
+          {'status': statusCode},
+        ),
         DownloadError(:final message) => message,
         FormatException(:final message) => message,
-        _ => 'Проверь подключение и свободное место на устройстве.',
+        _ => context.tr('Check the connection and available device space.'),
       };
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text('${source.label}. $detail')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('${source.label}. ${context.tr(detail)}')),
+      );
     }
   }
 
   Future<void> _download(BuildContext context) async {
     final yes = await _confirm(
       context,
-      title: 'Скачать документацию ${source.label}?',
+      title: context.tr('Download {language} documentation?', {
+        'language': source.label,
+      }),
       description:
-          '${source.edition}. Загрузка около ${source.archiveMiB} МиБ. '
-          'Для установки нужно примерно ${source.freeMiB} МиБ свободного места.',
-      action: 'Скачать',
+          '${context.tr(source.edition)}. ${context.tr('The download is about {archive} MiB. Installation needs about {space} MiB free.', {'archive': source.archiveMiB, 'space': source.freeMiB})}',
+      action: context.tr('Download'),
     );
     if (yes && context.mounted) {
       await _run(context, () => library!.download(source));
@@ -133,7 +143,7 @@ class _LibraryCard extends StatelessWidget {
       final zip = await openFile(
         acceptedTypeGroups: const [
           XTypeGroup(
-            label: 'Архив HTML ZIP',
+            label: 'HTML ZIP archive',
             extensions: ['zip'],
             mimeTypes: ['application/zip', 'application/x-zip-compressed'],
           ),
@@ -142,9 +152,11 @@ class _LibraryCard extends StatelessWidget {
       if (zip == null || !context.mounted) return;
       final yes = await _confirm(
         context,
-        title: 'Установить архив ${source.label}?',
+        title: context.tr('Install the {language} archive?', {
+          'language': source.label,
+        }),
         description: zip.name,
-        action: 'Установить',
+        action: context.tr('Install'),
       );
       if (yes && context.mounted) {
         await library!.importZip(source, zip.openRead());
@@ -155,9 +167,13 @@ class _LibraryCard extends StatelessWidget {
   Future<void> _remove(BuildContext context) async {
     final yes = await _confirm(
       context,
-      title: 'Удалить библиотеку ${source.label}?',
-      description: 'Скачанная документация будет удалена с этого устройства.',
-      action: 'Удалить',
+      title: context.tr('Remove the {language} library?', {
+        'language': source.label,
+      }),
+      description: context.tr(
+        'The downloaded documentation will be removed from this device.',
+      ),
+      action: context.tr('Remove'),
     );
     if (yes && context.mounted) {
       await _run(context, () => library!.remove(source));
@@ -172,13 +188,15 @@ class _LibraryCard extends StatelessWidget {
     final installed = library?[source];
     final scheme = Theme.of(context).colorScheme;
     final state = switch (current?.operation) {
-      LibraryOperation.download => 'Скачивание…',
-      LibraryOperation.unpack => 'Подготовка документов…',
-      LibraryOperation.remove => 'Удаление…',
+      LibraryOperation.download => context.tr('Downloading…'),
+      LibraryOperation.unpack => context.tr('Preparing documents…'),
+      LibraryOperation.remove => context.tr('Removing…'),
       null =>
         installed == null
-            ? source.edition
-            : 'Установлено · ${megabytes(installed.bytes)}',
+            ? context.tr(source.edition)
+            : context.tr('Installed · {size}', {
+                'size': megabytes(installed.bytes),
+              }),
     };
     return Card(
       child: Padding(
@@ -211,13 +229,17 @@ class _LibraryCard extends StatelessWidget {
                         IconButton.filledTonal(
                           key: ValueKey('download-${source.id}'),
                           onPressed: ready ? () => _download(context) : null,
-                          tooltip: 'Скачать ${source.label}',
+                          tooltip: context.tr('Download {language}', {
+                            'language': source.label,
+                          }),
                           icon: const Icon(Icons.download_outlined),
                         ),
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 3),
                           child: Text(
-                            'Нужно ≈ ${source.freeMiB} МиБ',
+                            context.tr('Needs ≈ {size} MiB', {
+                              'size': source.freeMiB,
+                            }),
                             style: Theme.of(context).textTheme.labelSmall,
                           ),
                         ),
@@ -226,7 +248,9 @@ class _LibraryCard extends StatelessWidget {
                   else
                     IconButton(
                       onPressed: ready ? () => _remove(context) : null,
-                      tooltip: 'Удалить ${source.label}',
+                      tooltip: context.tr('Remove {language}', {
+                        'language': source.label,
+                      }),
                       icon: const Icon(Icons.delete_outline),
                     ),
               ],
@@ -248,7 +272,7 @@ class _LibraryCard extends StatelessWidget {
                       openLink,
                     ),
                     icon: const Icon(Icons.menu_book_outlined, size: 17),
-                    label: const Text('Оглавление'),
+                    label: Text(context.tr('Table of contents')),
                   ),
                   TextButton.icon(
                     onPressed: () => openLibrarySearch(
@@ -258,7 +282,7 @@ class _LibraryCard extends StatelessWidget {
                       selected: source,
                     ),
                     icon: const Icon(Icons.search, size: 17),
-                    label: const Text('Поиск'),
+                    label: Text(context.tr('Search')),
                   ),
                 ],
                 TextButton.icon(
@@ -267,14 +291,14 @@ class _LibraryCard extends StatelessWidget {
                   icon: const Icon(Icons.open_in_new, size: 16),
                   label: Text(
                     source == javaDocs || source == pythonDocs
-                        ? 'Архив на сайте'
-                        : 'Документация на сайте',
+                        ? context.tr('Archive on the website')
+                        : context.tr('Documentation on the website'),
                   ),
                 ),
                 if (source == javaDocs || source == pythonDocs)
                   TextButton(
                     onPressed: ready ? () => _import(context) : null,
-                    child: const Text('Импорт ZIP'),
+                    child: Text(context.tr('Import ZIP')),
                   ),
               ],
             ),

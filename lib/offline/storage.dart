@@ -77,7 +77,7 @@ String? safeDocumentationPath(String name) {
 
 File documentationFile(Directory root, String relativePath) {
   if (safeDocumentationPath(relativePath) != relativePath) {
-    throw const FormatException('Некорректный путь в документации.');
+    throw const FormatException('Invalid documentation path.');
   }
   // The same corpus can contain names differing only in case. Use stable
   // physical names so the logical paths also work on Windows.
@@ -118,7 +118,7 @@ void unpackDocumentation(
         bytes + entry.size > _maximumInstalled ||
         stored.length >= _maximumFiles ||
         !stored.add(name)) {
-      throw const FormatException('Некорректный набор файлов в архиве.');
+      throw const FormatException('The archive contains invalid files.');
     }
     final target = documentationFile(root, name);
     if (outputDirs.add(target.parent.path)) {
@@ -128,7 +128,7 @@ void unpackDocumentation(
     try {
       entry.writeContent(output);
       if (output.length != entry.size) {
-        throw const FormatException('Содержимое файла в архиве повреждено.');
+        throw const FormatException('An archived file is damaged.');
       }
     } finally {
       output.closeSync();
@@ -246,7 +246,7 @@ String _prefixFor(Archive entries, String marker) {
     }
   }
   throw const FormatException(
-    'В архиве не найдено оглавление выбранной документации.',
+    'The selected documentation index is missing from the archive.',
   );
 }
 
@@ -286,14 +286,14 @@ void _verifyContents(
   };
   if (!stored.contains(home) || !valid) {
     throw const FormatException(
-      'В архиве не найдена документация нужной версии.',
+      'The archive does not contain the required documentation version.',
     );
   }
 }
 
 InputStream _dataTar(InputFileStream input) {
   if (input.readString(size: 8) != '!<arch>\n') {
-    throw const FormatException('Не удалось прочитать пакет OpenJDK.');
+    throw const FormatException('Could not read the OpenJDK package.');
   }
   while (input.length >= 60) {
     final header = input.readString(size: 60);
@@ -310,5 +310,5 @@ InputStream _dataTar(InputFileStream input) {
     }
     input.skip(size + size % 2);
   }
-  throw const FormatException('В пакете OpenJDK отсутствует архив HTML.');
+  throw const FormatException('The OpenJDK package has no HTML archive.');
 }

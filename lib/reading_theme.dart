@@ -2,9 +2,9 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 enum ReadingTheme {
-  day('Дневная', Icons.light_mode_outlined),
-  evening('Вечерняя', Icons.brightness_6_outlined),
-  night('Ночная', Icons.dark_mode_outlined);
+  day('Day', Icons.light_mode_outlined),
+  evening('Evening', Icons.brightness_6_outlined),
+  night('Night', Icons.dark_mode_outlined);
 
   const ReadingTheme(this.label, this.icon);
 
@@ -13,10 +13,10 @@ enum ReadingTheme {
 }
 
 enum ReadingAccent {
-  lavender('Лаванда', Color(0xFFDCCCF3), Color(0xFF594184)),
-  mint('Мята', Color(0xFFBAE8D5), Color(0xFF205946)),
-  peach('Персик', Color(0xFFF7CEB8), Color(0xFF783C31)),
-  blue('Голубой', Color(0xFFC7DEFA), Color(0xFF294E7C));
+  lavender('Lavender', Color(0xFFDCCCF3), Color(0xFF594184)),
+  mint('Mint', Color(0xFFBAE8D5), Color(0xFF205946)),
+  peach('Peach', Color(0xFFF7CEB8), Color(0xFF783C31)),
+  blue('Blue', Color(0xFFC7DEFA), Color(0xFF294E7C));
 
   const ReadingAccent(this.label, this.swatch, this.dayInk);
 

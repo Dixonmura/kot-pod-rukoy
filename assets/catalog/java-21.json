@@ -5,11 +5,11 @@
     "type": "String",
     "name": "split",
     "signature": "String.split(String regex)",
-    "summary": "Разбить строку по регулярному выражению",
-    "detail": "Разделитель интерпретируется как регулярное выражение. У этой перегрузки конечные пустые элементы отбрасываются.",
+    "summary": "Split a string using a regular expression",
+    "detail": "The delimiter is a regular expression. This overload discards trailing empty strings.",
     "example": "System.out.println(Arrays.toString(\"one,two,\".split(\",\")));",
     "output": "[one, two]",
-    "tags": "разбить строку по пробелам разделить слова regex",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#split(java.lang.String)"
   },
   {
@@ -18,11 +18,11 @@
     "type": "String",
     "name": "split",
     "signature": "String.split(String regex, int limit)",
-    "summary": "Разбить строку с ограничением числа частей",
-    "detail": "При положительном limit получится не больше limit частей. При отрицательном limit конечные пустые элементы сохраняются.",
+    "summary": "Split a string with a limit",
+    "detail": "A positive limit caps the number of parts. With a negative limit, trailing empty elements are preserved.",
     "example": "System.out.println(Arrays.toString(\"one,two,\".split(\",\", -1)));",
     "output": "[one, two, ]",
-    "tags": "разбить разделить лимит regex",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#split(java.lang.String,int)"
   },
   {
@@ -31,11 +31,11 @@
     "type": "String",
     "name": "strip",
     "signature": "String.strip()",
-    "summary": "Убрать пробельные символы с краёв",
-    "detail": "Для пробельных символов использует стандарт Character.isWhitespace. Возвращает новую строку или исходную, если края уже чистые.",
+    "summary": "Remove leading and trailing whitespace",
+    "detail": "Uses Character.isWhitespace. Returns the unchanged string when neither end needs trimming.",
     "example": "System.out.println(\"\\u2003cat\\u2003\".strip());",
     "output": "cat",
-    "tags": "обрезать пробелы trim",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#strip()"
   },
   {
@@ -44,11 +44,11 @@
     "type": "String",
     "name": "trim",
     "signature": "String.trim()",
-    "summary": "Убрать символы с кодами до U+0020",
-    "detail": "Удаляет с краёв символы с кодом не выше U+0020. Для правил Character.isWhitespace подходит strip.",
+    "summary": "Remove characters up to U+0020 at the ends",
+    "detail": "Removes leading and trailing characters whose value is at most U+0020. Use strip for Character.isWhitespace rules.",
     "example": "System.out.println(\"\\tcat\\n\".trim());",
     "output": "cat",
-    "tags": "обрезать пробелы strip",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#trim()"
   },
   {
@@ -57,11 +57,11 @@
     "type": "String",
     "name": "replace",
     "signature": "String.replace(CharSequence target, CharSequence replacement)",
-    "summary": "Заменить буквальные подстроки",
-    "detail": "Подстрока и замена воспринимаются буквально. Поиск идёт слева направо без перекрытия.",
+    "summary": "Replace literal substrings",
+    "detail": "Treats the target and replacement literally and scans from left to right without overlap.",
     "example": "System.out.println(\"a.b.c\".replace(\".\", \":\"));",
     "output": "a:b:c",
-    "tags": "замена текст",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#replace(java.lang.CharSequence,java.lang.CharSequence)"
   },
   {
@@ -70,11 +70,11 @@
     "type": "String",
     "name": "replace",
     "signature": "String.replace(char oldChar, char newChar)",
-    "summary": "Заменить все вхождения одного char",
-    "detail": "Обрабатывает отдельные значения char. Исходная строка неизменяема.",
+    "summary": "Replace every occurrence of one char",
+    "detail": "Works with individual char values. String objects are immutable.",
     "example": "System.out.println(\"a.b.c\".replace('.', ':'));",
     "output": "a:b:c",
-    "tags": "замена символов текст",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#replace(char,char)"
   },
   {
@@ -83,11 +83,11 @@
     "type": "String",
     "name": "replaceAll",
     "signature": "String.replaceAll(String regex, String replacement)",
-    "summary": "Заменить совпадения по регулярному выражению",
-    "detail": "В шаблоне regex действуют правила Pattern. В replacement $ может ссылаться на захваченную группу.",
+    "summary": "Replace regular expression matches",
+    "detail": "The regex follows Pattern rules. The replacement can refer to capturing groups with dollar signs.",
     "example": "System.out.println(\"id=17, age=42\".replaceAll(\"[0-9]+\", \"#\"));",
     "output": "id=#, age=#",
-    "tags": "регулярное выражение замена regex",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#replaceAll(java.lang.String,java.lang.String)"
   },
   {
@@ -96,11 +96,11 @@
     "type": "String",
     "name": "contains",
     "signature": "String.contains(CharSequence s)",
-    "summary": "Проверить наличие буквальной подстроки",
-    "detail": "Поиск чувствителен к регистру. Строка аргумента ищется буквально.",
+    "summary": "Check for a literal substring",
+    "detail": "The search is case-sensitive and treats the argument literally.",
     "example": "System.out.println(\"Cat nap\".contains(\"nap\"));\nSystem.out.println(\"Cat nap\".contains(\"cat\"));",
     "output": "true\nfalse",
-    "tags": "поиск подстрока содержит",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#contains(java.lang.CharSequence)"
   },
   {
@@ -109,11 +109,11 @@
     "type": "String",
     "name": "substring",
     "signature": "String.substring(int beginIndex)",
-    "summary": "Взять часть строки до конца",
-    "detail": "Индекс отсчитывается в единицах UTF-16. Начальная позиция входит в результат.",
+    "summary": "Get the substring from an index",
+    "detail": "The starting index is included and is measured in UTF-16 code units.",
     "example": "System.out.println(\"catalog\".substring(3));",
     "output": "alog",
-    "tags": "срез подстрока индекс",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#substring(int)"
   },
   {
@@ -122,11 +122,11 @@
     "type": "String",
     "name": "substring",
     "signature": "String.substring(int beginIndex, int endIndex)",
-    "summary": "Взять часть строки между индексами",
-    "detail": "Начальный индекс включается, конечный исключается. Равные индексы дают пустую строку.",
+    "summary": "Get the substring between two indices",
+    "detail": "Includes the start and excludes the end. Equal indices yield the empty string.",
     "example": "System.out.println(\"catalog\".substring(0, 3));",
     "output": "cat",
-    "tags": "срез подстрока диапазон",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#substring(int,int)"
   },
   {
@@ -135,11 +135,11 @@
     "type": "String",
     "name": "indexOf",
     "signature": "String.indexOf(String str)",
-    "summary": "Найти первое вхождение подстроки",
-    "detail": "Возвращает индекс в единицах UTF-16 или -1 при отсутствии совпадения.",
+    "summary": "Find the first substring match",
+    "detail": "Returns a UTF-16 code-unit index or -1 if no match exists.",
     "example": "System.out.println(\"one two one\".indexOf(\"two\"));\nSystem.out.println(\"one two one\".indexOf(\"three\"));",
     "output": "4\n-1",
-    "tags": "поиск индекс позиция",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#indexOf(java.lang.String)"
   },
   {
@@ -148,11 +148,11 @@
     "type": "String",
     "name": "indexOf",
     "signature": "String.indexOf(String str, int fromIndex)",
-    "summary": "Найти подстроку с указанной позиции",
-    "detail": "Возвращает индекс от начала полной строки. Отрицательный fromIndex трактуется как 0.",
+    "summary": "Find a substring from a position",
+    "detail": "Returns an index relative to the entire string. A negative fromIndex is treated as 0.",
     "example": "System.out.println(\"cat dog cat\".indexOf(\"cat\", 1));",
     "output": "8",
-    "tags": "поиск подстрока начало позиции",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#indexOf(java.lang.String,int)"
   },
   {
@@ -161,11 +161,11 @@
     "type": "String",
     "name": "lastIndexOf",
     "signature": "String.lastIndexOf(String str)",
-    "summary": "Найти последнее вхождение подстроки",
-    "detail": "Ищет с конца и возвращает индекс начала совпадения. При отсутствии возвращает -1.",
+    "summary": "Find the last substring match",
+    "detail": "Searches from the right and returns the start index of the match or -1 if absent.",
     "example": "System.out.println(\"cat dog cat\".lastIndexOf(\"cat\"));",
     "output": "8",
-    "tags": "поиск справа позиция",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#lastIndexOf(java.lang.String)"
   },
   {
@@ -174,11 +174,11 @@
     "type": "String",
     "name": "startsWith",
     "signature": "String.startsWith(String prefix)",
-    "summary": "Проверить префикс",
-    "detail": "Сравнивает символы с начала строки. Пустой префикс совпадает с любой строкой.",
+    "summary": "Check a string prefix",
+    "detail": "Compares characters from the beginning. An empty prefix matches every string.",
     "example": "System.out.println(\"catalog\".startsWith(\"cat\"));",
     "output": "true",
-    "tags": "начинается начало",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#startsWith(java.lang.String)"
   },
   {
@@ -187,11 +187,11 @@
     "type": "String",
     "name": "endsWith",
     "signature": "String.endsWith(String suffix)",
-    "summary": "Проверить суффикс",
-    "detail": "Сравнивает символы с конца строки. Пустой суффикс совпадает с любой строкой.",
+    "summary": "Check a string suffix",
+    "detail": "Compares at the end of the string. An empty suffix matches every string.",
     "example": "System.out.println(\"note.md\".endsWith(\".md\"));",
     "output": "true",
-    "tags": "заканчивается конец расширение",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#endsWith(java.lang.String)"
   },
   {
@@ -200,11 +200,11 @@
     "type": "String",
     "name": "equals",
     "signature": "String.equals(Object other)",
-    "summary": "Сравнить содержимое строк",
-    "detail": "Две строки равны при одинаковой последовательности символов. Для null и объектов другого типа результат false.",
+    "summary": "Compare string contents",
+    "detail": "Strings are equal when their character sequences match. null and other object types return false.",
     "example": "System.out.println(\"cat\".equals(new String(\"cat\")));\nSystem.out.println(\"cat\".equals(new StringBuilder(\"cat\")));",
     "output": "true\nfalse",
-    "tags": "сравнение равенство строк",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#equals(java.lang.Object)"
   },
   {
@@ -213,11 +213,11 @@
     "type": "String",
     "name": "equalsIgnoreCase",
     "signature": "String.equalsIgnoreCase(String anotherString)",
-    "summary": "Сравнить строки с игнорированием регистра",
-    "detail": "Метод не учитывает локаль. Строки разной длины будут различаться, даже если одна буква при переводе в регистр превращается в две.",
+    "summary": "Compare strings ignoring case",
+    "detail": "Ignores locale and requires equal lengths, even if one character could expand to two under case conversion.",
     "example": "System.out.println(\"Cat\".equalsIgnoreCase(\"cat\"));\nSystem.out.println(\"Straße\".equalsIgnoreCase(\"STRASSE\"));",
     "output": "true\nfalse",
-    "tags": "регистронезависимое сравнение",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#equalsIgnoreCase(java.lang.String)"
   },
   {
@@ -226,11 +226,11 @@
     "type": "String",
     "name": "isBlank",
     "signature": "String.isBlank()",
-    "summary": "Проверить пустую строку или пробельные символы",
-    "detail": "Возвращает true для пустой строки и для строки, где каждый кодовый пункт является пробельным по Character.isWhitespace.",
+    "summary": "Check if a string is empty or whitespace only",
+    "detail": "Returns true for an empty string or when every code point satisfies Character.isWhitespace.",
     "example": "System.out.println(\"\\t \".isBlank());\nSystem.out.println(\"\\t \".isEmpty());",
     "output": "true\nfalse",
-    "tags": "пустая строка whitespace пробелы",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#isBlank()"
   },
   {
@@ -239,11 +239,11 @@
     "type": "String",
     "name": "isEmpty",
     "signature": "String.isEmpty()",
-    "summary": "Проверить, что длина строки нулевая",
-    "detail": "Пробелы и переносы строк считаются символами, поэтому такие строки имеют ненулевую длину.",
+    "summary": "Check for a zero-length string",
+    "detail": "Spaces and line breaks count toward length, so a string containing them is not empty.",
     "example": "System.out.println(\"\".isEmpty());\nSystem.out.println(\" \".isEmpty());",
     "output": "true\nfalse",
-    "tags": "пустая строка",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#isEmpty()"
   },
   {
@@ -252,11 +252,11 @@
     "type": "String",
     "name": "length",
     "signature": "String.length()",
-    "summary": "Узнать длину в единицах UTF-16",
-    "detail": "Дополнительный символ Unicode может занимать два char. Для числа кодовых пунктов используй codePointCount.",
+    "summary": "Count UTF-16 code units",
+    "detail": "A supplementary Unicode character can take two char values. Use codePointCount to count code points.",
     "example": "String s = \"a\\uD83D\\uDC08\";\nSystem.out.println(s.length());",
     "output": "3",
-    "tags": "длина размер строка unicode",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#length()"
   },
   {
@@ -265,11 +265,11 @@
     "type": "String",
     "name": "charAt",
     "signature": "String.charAt(int index)",
-    "summary": "Взять единицу UTF-16 по индексу",
-    "detail": "Возвращает char, включая половину суррогатной пары. Индексы лежат между нулём и length() минус один.",
+    "summary": "Get a UTF-16 code unit by index",
+    "detail": "Returns a char, which can be half of a surrogate pair. Valid indices go from zero to length() minus one.",
     "example": "System.out.println(\"cat\".charAt(1));",
     "output": "a",
-    "tags": "символ индекс",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#charAt(int)"
   },
   {
@@ -278,11 +278,11 @@
     "type": "String",
     "name": "lines",
     "signature": "String.lines()",
-    "summary": "Получить поток строк из текста",
-    "detail": "Поддерживает LF, CR и CRLF. Конечный перенос сам по себе не добавляет пустую строку в результат.",
+    "summary": "Stream the lines of a string",
+    "detail": "Recognizes LF, CR, and CRLF. A final line terminator does not add an empty line.",
     "example": "System.out.println(\"a\\r\\nb\\n\".lines().toList());",
     "output": "[a, b]",
-    "tags": "перенос строки поток newline",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#lines()"
   },
   {
@@ -291,11 +291,11 @@
     "type": "String",
     "name": "join",
     "signature": "String.join(CharSequence delimiter, Iterable values)",
-    "summary": "Соединить последовательность строк",
-    "detail": "Статический метод вставляет delimiter между элементами. Элемент null превращается в текст null.",
+    "summary": "Join strings using a delimiter",
+    "detail": "The static method puts delimiter between items. A null item becomes the text null.",
     "example": "System.out.println(String.join(\" / \", List.of(\"one\", \"two\")));",
     "output": "one / two",
-    "tags": "объединить склеить разделитель",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#join(java.lang.CharSequence,java.lang.Iterable)"
   },
   {
@@ -304,11 +304,11 @@
     "type": "String",
     "name": "repeat",
     "signature": "String.repeat(int count)",
-    "summary": "Повторить строку указанное число раз",
-    "detail": "При нуле даёт пустую строку. Отрицательный count вызывает IllegalArgumentException.",
+    "summary": "Repeat a string a number of times",
+    "detail": "Zero produces an empty string. A negative count raises IllegalArgumentException.",
     "example": "System.out.println(\"cat \".repeat(2).strip());",
     "output": "cat cat",
-    "tags": "повтор строка",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#repeat(int)"
   },
   {
@@ -317,11 +317,11 @@
     "type": "String",
     "name": "toLowerCase",
     "signature": "String.toLowerCase(Locale locale)",
-    "summary": "Перевести буквы в нижний регистр с локалью",
-    "detail": "Передай Locale.ROOT для нейтрального преобразования служебных идентификаторов. Правила разных языков отличаются.",
+    "summary": "Convert to lowercase with a locale",
+    "detail": "Use Locale.ROOT for language-neutral identifiers. Case rules vary by language.",
     "example": "System.out.println(\"I\".toLowerCase(Locale.ROOT));\nSystem.out.println(\"I\".toLowerCase(Locale.forLanguageTag(\"tr\")));",
     "output": "i\nı",
-    "tags": "регистры локаль маленькие буквы",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#toLowerCase(java.util.Locale)"
   },
   {
@@ -330,11 +330,11 @@
     "type": "String",
     "name": "toUpperCase",
     "signature": "String.toUpperCase(Locale locale)",
-    "summary": "Перевести буквы в верхний регистр с локалью",
-    "detail": "Число char может измениться. Например, ß при нейтральном преобразовании становится SS.",
+    "summary": "Convert to uppercase with a locale",
+    "detail": "The number of char values can change. For example, ß becomes SS under Locale.ROOT.",
     "example": "System.out.println(\"Straße\".toUpperCase(Locale.ROOT));",
     "output": "STRASSE",
-    "tags": "регистры локаль заглавные буквы",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#toUpperCase(java.util.Locale)"
   },
   {
@@ -343,11 +343,11 @@
     "type": "String",
     "name": "splitWithDelimiters",
     "signature": "String.splitWithDelimiters(String regex, int limit)",
-    "summary": "Разбить строку и сохранить разделители",
-    "detail": "Java 21 добавляет эту перегрузку. Результат чередует части строки и совпавшие разделители.",
+    "summary": "Split a string and keep the delimiters",
+    "detail": "Introduced in Java 21. The result alternates text parts with matched delimiters.",
     "example": "System.out.println(Arrays.toString(\"a:b;c\".splitWithDelimiters(\"[:;]\", 0)));",
     "output": "[a, :, b, ;, c]",
-    "tags": "разбить регулярное выражение delimiter",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#splitWithDelimiters(java.lang.String,int)"
   },
   {
@@ -356,11 +356,11 @@
     "type": "ArrayList",
     "name": "add",
     "signature": "ArrayList.add(E element)",
-    "summary": "Добавить элемент в конец списка",
-    "detail": "Меняет исходный ArrayList и возвращает true. В списке сохраняются повторяющиеся и null-элементы.",
+    "summary": "Append an item to the list",
+    "detail": "Modifies the same ArrayList and returns true. Duplicate items and null are accepted.",
     "example": "var a = new ArrayList<>(List.of(\"cat\"));\nSystem.out.println(a.add(\"dog\"));\nSystem.out.println(a);",
     "output": "true\n[cat, dog]",
-    "tags": "добавить список",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html#add(E)"
   },
   {
@@ -369,11 +369,11 @@
     "type": "ArrayList",
     "name": "add",
     "signature": "ArrayList.add(int index, E element)",
-    "summary": "Вставить элемент по индексу",
-    "detail": "Сдвигает элемент с указанного индекса и всё после него. Допустимо вставить по индексу size().",
+    "summary": "Insert an item at an index",
+    "detail": "Shifts the existing item at that index and subsequent items. Insertion at size() is allowed.",
     "example": "var a = new ArrayList<>(List.of(\"cat\", \"dog\"));\na.add(1, \"fox\");\nSystem.out.println(a);",
     "output": "[cat, fox, dog]",
-    "tags": "вставить позиция список",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html#add(int,E)"
   },
   {
@@ -382,11 +382,11 @@
     "type": "ArrayList",
     "name": "get",
     "signature": "ArrayList.get(int index)",
-    "summary": "Получить элемент по индексу",
-    "detail": "Допустимые индексы — от 0 до size() минус один. Выход за границы вызывает IndexOutOfBoundsException.",
+    "summary": "Read an item by index",
+    "detail": "Valid indices go from zero to size() minus one. Outside that range it throws IndexOutOfBoundsException.",
     "example": "var a = new ArrayList<>(List.of(\"cat\", \"dog\"));\nSystem.out.println(a.get(1));",
     "output": "dog",
-    "tags": "получить список",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html#get(int)"
   },
   {
@@ -395,11 +395,11 @@
     "type": "ArrayList",
     "name": "set",
     "signature": "ArrayList.set(int index, E element)",
-    "summary": "Заменить элемент и вернуть прежний",
-    "detail": "Список сохраняет свой размер. Возвращённое значение — элемент, стоявший по индексу до замены.",
+    "summary": "Replace an item and return the old value",
+    "detail": "The size stays the same. The return value is the item previously stored at the index.",
     "example": "var a = new ArrayList<>(List.of(\"cat\"));\nSystem.out.println(a.set(0, \"dog\"));\nSystem.out.println(a);",
     "output": "cat\n[dog]",
-    "tags": "замена список",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html#set(int,E)"
   },
   {
@@ -408,11 +408,11 @@
     "type": "ArrayList",
     "name": "remove",
     "signature": "ArrayList.remove(int index)",
-    "summary": "Удалить элемент по индексу",
-    "detail": "Возвращает удалённый элемент и сдвигает следующие элементы влево. Для ArrayList<Integer> литерал int выбирает эту перегрузку.",
+    "summary": "Remove an item by index",
+    "detail": "Returns the removed item and shifts subsequent items left. An int selects this overload for ArrayList<Integer>.",
     "example": "var a = new ArrayList<>(List.of(1, 2, 3));\nSystem.out.println(a.remove(1));\nSystem.out.println(a);",
     "output": "2\n[1, 3]",
-    "tags": "удаление позиция перегрузка",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html#remove(int)"
   },
   {
@@ -421,11 +421,11 @@
     "type": "ArrayList",
     "name": "remove",
     "signature": "ArrayList.remove(Object value)",
-    "summary": "Удалить первое совпадающее значение",
-    "detail": "Возвращает true, если элемент найден и удалён. Для удаления Integer по значению передай объект Integer.",
+    "summary": "Remove the first equal item",
+    "detail": "Returns true if it removes a match. To remove an Integer by value, pass an Integer object.",
     "example": "var a = new ArrayList<>(List.of(1, 2, 3));\nSystem.out.println(a.remove(Integer.valueOf(1)));\nSystem.out.println(a);",
     "output": "true\n[2, 3]",
-    "tags": "удаление по значению перегрузка",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html#remove(java.lang.Object)"
   },
   {
@@ -434,11 +434,11 @@
     "type": "ArrayList",
     "name": "subList",
     "signature": "ArrayList.subList(int fromIndex, int toIndex)",
-    "summary": "Получить представление части списка",
-    "detail": "Конечный индекс исключается. Изменения через представление видны в исходном списке. Избегай структурных изменений исходного списка в обход представления.",
+    "summary": "Get a view of a list range",
+    "detail": "Excludes the end index. Changes through the view are visible in the original. Avoid structural edits to the backing list outside the view.",
     "example": "var a = new ArrayList<>(List.of(\"cat\", \"dog\", \"fox\"));\na.subList(1, 3).set(0, \"owl\");\nSystem.out.println(a);",
     "output": "[cat, owl, fox]",
-    "tags": "срез список представление",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html#subList(int,int)"
   },
   {
@@ -447,11 +447,11 @@
     "type": "ArrayList",
     "name": "sort",
     "signature": "ArrayList.sort(Comparator comparator)",
-    "summary": "Отсортировать список по компаратору",
-    "detail": "Меняет список на месте. При null используется естественный порядок. Сортировка стабильна.",
+    "summary": "Sort a list using a comparator",
+    "detail": "Sorts the list in place and preserves the order of equal elements. A null comparator uses natural ordering.",
     "example": "var a = new ArrayList<>(List.of(\"cat\", \"owl\", \"a\"));\na.sort(Comparator.comparingInt(String::length));\nSystem.out.println(a);",
     "output": "[a, cat, owl]",
-    "tags": "сортировка список ключ",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html#sort(java.util.Comparator)"
   },
   {
@@ -460,11 +460,11 @@
     "type": "ArrayList",
     "name": "getFirst",
     "signature": "ArrayList.getFirst()",
-    "summary": "Получить первый элемент",
-    "detail": "Доступно с Java 21. Если список пуст, метод выбрасывает NoSuchElementException.",
+    "summary": "Get the first item",
+    "detail": "Available from Java 21. An empty list throws NoSuchElementException.",
     "example": "var a = new ArrayList<>(List.of(\"cat\", \"dog\"));\nSystem.out.println(a.getFirst());",
     "output": "cat",
-    "tags": "первый список Java21",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html#getFirst()"
   },
   {
@@ -473,11 +473,11 @@
     "type": "ArrayList",
     "name": "getLast",
     "signature": "ArrayList.getLast()",
-    "summary": "Получить последний элемент",
-    "detail": "Доступно с Java 21. Если список пуст, метод выбрасывает NoSuchElementException.",
+    "summary": "Get the last item",
+    "detail": "Available from Java 21. An empty list throws NoSuchElementException.",
     "example": "var a = new ArrayList<>(List.of(\"cat\", \"dog\"));\nSystem.out.println(a.getLast());",
     "output": "dog",
-    "tags": "последний список Java21",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html#getLast()"
   },
   {
@@ -486,11 +486,11 @@
     "type": "ArrayList",
     "name": "removeIf",
     "signature": "ArrayList.removeIf(Predicate filter)",
-    "summary": "Удалить элементы по условию",
-    "detail": "Удаляет элементы, для которых предикат возвращает true. Результат метода показывает, был ли изменён список.",
+    "summary": "Remove items matching a condition",
+    "detail": "Removes items for which the predicate returns true. The return value indicates if the list changed.",
     "example": "var a = new ArrayList<>(List.of(\"cat\", \"owl\", \"a\"));\nSystem.out.println(a.removeIf(s -> s.length() < 2));\nSystem.out.println(a);",
     "output": "true\n[cat, owl]",
-    "tags": "фильтр удаление список",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html#removeIf(java.util.function.Predicate)"
   },
   {
@@ -499,11 +499,11 @@
     "type": "HashMap",
     "name": "get",
     "signature": "HashMap.get(Object key)",
-    "summary": "Получить значение по ключу",
-    "detail": "Если ключ отсутствует либо хранит null, возвращает null. Случаи различаются проверкой containsKey.",
+    "summary": "Get a value by key",
+    "detail": "Returns null for a missing key or a key mapped to null. Use containsKey to distinguish the cases.",
     "example": "var m = new HashMap<String, Integer>();\nm.put(\"cat\", null);\nSystem.out.println(m.get(\"cat\"));\nSystem.out.println(m.containsKey(\"cat\"));",
     "output": "null\ntrue",
-    "tags": "карта словарь значение",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html#get(java.lang.Object)"
   },
   {
@@ -512,11 +512,11 @@
     "type": "HashMap",
     "name": "put",
     "signature": "HashMap.put(K key, V value)",
-    "summary": "Добавить или заменить значение",
-    "detail": "Если ключ уже был, заменяет его значение. Возвращает прежнее значение или null.",
+    "summary": "Add or replace a value",
+    "detail": "Replaces the previous mapping for the same key. Returns the previous value or null.",
     "example": "var m = new HashMap<String, Integer>();\nSystem.out.println(m.put(\"cat\", 1));\nSystem.out.println(m.put(\"cat\", 2));",
     "output": "null\n1",
-    "tags": "добавить запись словарь",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html#put(K,V)"
   },
   {
@@ -525,11 +525,11 @@
     "type": "HashMap",
     "name": "getOrDefault",
     "signature": "HashMap.getOrDefault(Object key, V defaultValue)",
-    "summary": "Получить значение или подставить запасное",
-    "detail": "Запасное значение используется при отсутствии ключа. Существующая запись со значением null даёт null.",
+    "summary": "Get a value or a fallback",
+    "detail": "Uses the default only for an absent key. An existing mapping to null returns null.",
     "example": "var m = new HashMap<String, Integer>();\nm.put(\"cat\", null);\nSystem.out.println(m.getOrDefault(\"cat\", 7));\nSystem.out.println(m.getOrDefault(\"dog\", 7));",
     "output": "null\n7",
-    "tags": "словарь по умолчанию fallback",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html#getOrDefault(java.lang.Object,V)"
   },
   {
@@ -538,11 +538,11 @@
     "type": "HashMap",
     "name": "putIfAbsent",
     "signature": "HashMap.putIfAbsent(K key, V value)",
-    "summary": "Записать значение при отсутствии записи",
-    "detail": "Ключ со значением null тоже допускает запись. При существующем ненулевом значении оставляет его и возвращает.",
+    "summary": "Store a value for an absent key",
+    "detail": "An existing null also permits insertion. A non-null value stays in place and is returned.",
     "example": "var m = new HashMap<>(Map.of(\"cat\", 1));\nSystem.out.println(m.putIfAbsent(\"cat\", 2));\nSystem.out.println(m.get(\"cat\"));",
     "output": "1\n1",
-    "tags": "условное добавление словарь",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html#putIfAbsent(K,V)"
   },
   {
@@ -551,11 +551,11 @@
     "type": "HashMap",
     "name": "containsKey",
     "signature": "HashMap.containsKey(Object key)",
-    "summary": "Проверить наличие ключа",
-    "detail": "Проверяет присутствие ключа независимо от сохранённого значения.",
+    "summary": "Check whether a key is present",
+    "detail": "Tests for the key independently of the stored value.",
     "example": "var m = new HashMap<String, Integer>();\nm.put(\"cat\", null);\nSystem.out.println(m.containsKey(\"cat\"));",
     "output": "true",
-    "tags": "словарь ключ проверка",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html#containsKey(java.lang.Object)"
   },
   {
@@ -564,11 +564,11 @@
     "type": "HashMap",
     "name": "remove",
     "signature": "HashMap.remove(Object key)",
-    "summary": "Удалить запись по ключу",
-    "detail": "Возвращает прежнее значение или null при отсутствии записи. Запись со значением null также возвращает null.",
+    "summary": "Remove a mapping by key",
+    "detail": "Returns the previous value. Missing keys and previously mapped null values both return null.",
     "example": "var m = new HashMap<>(Map.of(\"cat\", 1));\nSystem.out.println(m.remove(\"cat\"));\nSystem.out.println(m.isEmpty());",
     "output": "1\ntrue",
-    "tags": "словарь удалить",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html#remove(java.lang.Object)"
   },
   {
@@ -577,11 +577,11 @@
     "type": "HashMap",
     "name": "computeIfAbsent",
     "signature": "HashMap.computeIfAbsent(K key, Function mappingFunction)",
-    "summary": "Вычислить значение при отсутствии записи",
-    "detail": "Функция запускается, если ключ отсутствует или связан с null. Возвращённый функцией null не создаёт запись.",
+    "summary": "Compute a value when a key is absent",
+    "detail": "Calls the function when the key is absent or maps to null. A null result creates no mapping.",
     "example": "var m = new HashMap<String, List<Integer>>();\nm.computeIfAbsent(\"cat\", key -> new ArrayList<>()).add(7);\nSystem.out.println(m.get(\"cat\"));",
     "output": "[7]",
-    "tags": "словарь инициализировать коллекцию",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html#computeIfAbsent(K,java.util.function.Function)"
   },
   {
@@ -590,11 +590,11 @@
     "type": "HashMap",
     "name": "merge",
     "signature": "HashMap.merge(K key, V value, BiFunction remappingFunction)",
-    "summary": "Добавить или объединить значение",
-    "detail": "При отсутствии ненулевого старого значения сохраняет переданное. Иначе применяет функцию. Её null удаляет запись.",
+    "summary": "Add or combine a value",
+    "detail": "Stores the supplied value when no non-null old value exists. Otherwise it calls the merging function, whose null result removes the entry.",
     "example": "var m = new HashMap<String, Integer>();\nm.merge(\"cat\", 1, Integer::sum);\nm.merge(\"cat\", 1, Integer::sum);\nSystem.out.println(m.get(\"cat\"));",
     "output": "2",
-    "tags": "счётчик словарь суммировать",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html#merge(K,V,java.util.function.BiFunction)"
   },
   {
@@ -603,11 +603,11 @@
     "type": "HashMap",
     "name": "entrySet",
     "signature": "HashMap.entrySet()",
-    "summary": "Получить представление пар ключ–значение",
-    "detail": "Представление связано с картой. Порядок обхода HashMap не гарантирован.",
+    "summary": "Get a view of key-value entries",
+    "detail": "The view is backed by the map. HashMap does not guarantee iteration order.",
     "example": "var m = new HashMap<>(Map.of(\"cat\", 1));\nvar entries = m.entrySet();\nm.put(\"dog\", 2);\nSystem.out.println(entries.size());",
     "output": "2",
-    "tags": "итерация пары словарь",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html#entrySet()"
   },
   {
@@ -616,11 +616,11 @@
     "type": "HashSet",
     "name": "add",
     "signature": "HashSet.add(E value)",
-    "summary": "Добавить уникальный элемент",
-    "detail": "Возвращает true только при появлении нового элемента. HashSet разрешает одно значение null.",
+    "summary": "Add a unique item",
+    "detail": "Returns true only when a new item was added. HashSet permits one null element.",
     "example": "var s = new HashSet<String>();\nSystem.out.println(s.add(\"cat\"));\nSystem.out.println(s.add(\"cat\"));",
     "output": "true\nfalse",
-    "tags": "множество уникальный дубликаты",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashSet.html#add(E)"
   },
   {
@@ -629,11 +629,11 @@
     "type": "HashSet",
     "name": "contains",
     "signature": "HashSet.contains(Object value)",
-    "summary": "Проверить наличие элемента",
-    "detail": "Проверка использует равенство элементов. Для пользовательских классов согласуй equals с hashCode.",
+    "summary": "Check whether a set contains an item",
+    "detail": "Uses equality to check for membership. For custom classes, keep equals and hashCode consistent.",
     "example": "var s = new HashSet<>(List.of(\"cat\", \"dog\"));\nSystem.out.println(s.contains(new String(\"cat\")));",
     "output": "true",
-    "tags": "множество поиск содержит",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashSet.html#contains(java.lang.Object)"
   },
   {
@@ -642,11 +642,11 @@
     "type": "HashSet",
     "name": "remove",
     "signature": "HashSet.remove(Object value)",
-    "summary": "Удалить элемент множества",
-    "detail": "Возвращает true, если элемент присутствовал и был удалён.",
+    "summary": "Remove an item from the set",
+    "detail": "Returns true if the item existed and was removed.",
     "example": "var s = new HashSet<>(List.of(\"cat\"));\nSystem.out.println(s.remove(\"cat\"));\nSystem.out.println(s.remove(\"cat\"));",
     "output": "true\nfalse",
-    "tags": "множество удаление",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashSet.html#remove(java.lang.Object)"
   },
   {
@@ -655,11 +655,11 @@
     "type": "HashSet",
     "name": "size",
     "signature": "HashSet.size()",
-    "summary": "Узнать число элементов множества",
-    "detail": "Размер равен числу уникальных элементов. Порядок обхода при этом не гарантирован.",
+    "summary": "Count the set items",
+    "detail": "Returns the number of unique items. Iteration order is unspecified.",
     "example": "System.out.println(new HashSet<>(List.of(\"cat\", \"cat\", \"dog\")).size());",
     "output": "2",
-    "tags": "множество длина размер",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashSet.html#size()"
   },
   {
@@ -668,11 +668,11 @@
     "type": "HashSet",
     "name": "clear",
     "signature": "HashSet.clear()",
-    "summary": "Удалить элементы множества",
-    "detail": "Изменяет исходный HashSet. После очистки isEmpty возвращает true.",
+    "summary": "Clear all set items",
+    "detail": "Mutates the original HashSet. isEmpty returns true afterward.",
     "example": "var s = new HashSet<>(List.of(\"cat\"));\ns.clear();\nSystem.out.println(s.isEmpty());",
     "output": "true",
-    "tags": "множество очистить",
+    "tags": "",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashSet.html#clear()"
   }
 ]

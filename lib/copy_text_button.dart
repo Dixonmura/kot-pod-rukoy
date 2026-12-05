@@ -1,3 +1,5 @@
+import 'languages/localization.dart';
+
 import 'dart:async';
 
 import 'package:flutter/services.dart';
@@ -34,7 +36,7 @@ class _CopyTextButtonState extends State<CopyTextButton> {
 
   @override
   Widget build(BuildContext context) => IconButton(
-    tooltip: _copied ? 'Скопировано' : widget.tooltip,
+    tooltip: _copied ? context.tr('Copied') : widget.tooltip,
     onPressed: widget.text.isEmpty ? null : _copy,
     icon: Icon(_copied ? Icons.check : Icons.content_copy_outlined, size: 18),
   );
@@ -46,9 +48,8 @@ Future<bool> copyPlainText(BuildContext context, String text) async {
     return true;
   } on PlatformException {
     if (context.mounted) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Не удалось скопировать')));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(context.tr('Could not copy'))));
     }
     return false;
   }

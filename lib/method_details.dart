@@ -1,3 +1,5 @@
+import 'languages/localization.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import 'catalog.dart';
@@ -54,7 +56,7 @@ class MethodDetails extends StatelessWidget {
             ),
             CopyTextButton(
               text: formatMethodForSharing(method),
-              tooltip: 'Копировать карточку',
+              tooltip: context.tr('Copy method card'),
             ),
             ?trailing,
           ],
@@ -96,12 +98,12 @@ class MethodDetails extends StatelessWidget {
               FilledButton.tonalIcon(
                 onPressed: openOffline,
                 icon: const Icon(Icons.menu_book_outlined, size: 17),
-                label: const Text('Читать офлайн'),
+                label: Text(context.tr('Read offline')),
               ),
             TextButton.icon(
               onPressed: openDocs,
               icon: const Icon(Icons.open_in_new, size: 17),
-              label: const Text('Официальная документация'),
+              label: Text(context.tr('Official documentation')),
             ),
           ],
         ),
@@ -138,7 +140,7 @@ class _Example extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  'Пример',
+                  context.tr('Example'),
                   style: TextStyle(
                     color: palette.ink,
                     fontWeight: FontWeight.w700,
@@ -147,7 +149,7 @@ class _Example extends StatelessWidget {
               ),
               CopyTextButton(
                 text: method.example,
-                tooltip: 'Копировать пример',
+                tooltip: context.tr('Copy example'),
               ),
             ],
           ),
@@ -160,13 +162,13 @@ class _Example extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  'Результат',
+                  context.tr('Output'),
                   style: TextStyle(color: palette.muted, fontSize: 12),
                 ),
               ),
               CopyTextButton(
                 text: method.output,
-                tooltip: 'Копировать результат',
+                tooltip: context.tr('Copy output'),
               ),
             ],
           ),

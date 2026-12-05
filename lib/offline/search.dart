@@ -123,7 +123,9 @@ List<DocumentationEntry> _loadIndex(InstalledDocumentation document) {
       var start = 0;
       for (var i = 0; i < 4; i++) {
         final end = inventory.indexOf(10, start);
-        if (end < 0) throw const FormatException('Повреждён индекс Python.');
+        if (end < 0) {
+          throw const FormatException('The Python index is damaged.');
+        }
         start = end + 1;
       }
       final line = RegExp(
@@ -158,7 +160,7 @@ List<DocumentationEntry> _loadIndex(InstalledDocumentation document) {
           final row = location as List<dynamic>;
           add(
             title.key,
-            'Раздел',
+            'Section',
             '${docnames[row[0] as int]}.html${_anchor(row[1] as String?)}',
           );
         }
@@ -184,16 +186,16 @@ List<DocumentationEntry> _loadIndex(InstalledDocumentation document) {
           packages[label] = module;
           add(
             label,
-            'Пакет',
+            'Package',
             '$module/${label.replaceAll('.', '/')}/package-summary.html',
           );
         } else if (row['u'] case final String href) {
-          add(label, 'Пакет', href);
+          add(label, 'Package', href);
         }
       }
       for (final row in javaRows('module').cast<Map<String, dynamic>>()) {
         final module = row['l'] as String;
-        add(module, 'Модуль', '$module/module-summary.html');
+        add(module, 'Module', '$module/module-summary.html');
       }
       String classPath(String pkg, String type, String? module) {
         final resolved = module ?? packages[pkg];
@@ -207,11 +209,11 @@ List<DocumentationEntry> _loadIndex(InstalledDocumentation document) {
         if (pkg != null) {
           add(
             '$pkg.$label',
-            'Тип · $pkg',
+            'Type · $pkg',
             url ?? classPath(pkg, label, row['m'] as String?),
           );
         } else if (url != null) {
-          add(label, 'Типы', url);
+          add(label, 'Types', url);
         }
       }
       for (final row in javaRows('member').cast<Map<String, dynamic>>()) {
@@ -230,7 +232,7 @@ List<DocumentationEntry> _loadIndex(InstalledDocumentation document) {
       for (final row in javaRows('tag').cast<Map<String, dynamic>>()) {
         add(
           row['l'] as String,
-          (row['h'] as String?) ?? 'Раздел',
+          (row['h'] as String?) ?? 'Section',
           row['u'] as String,
         );
       }
@@ -248,7 +250,7 @@ List<DocumentationEntry> _loadIndex(InstalledDocumentation document) {
         if (!page.endsWith('.html')) page = '$page.html';
         add(
           row['name'] as String,
-          row['type'] as String? ?? 'Раздел',
+          row['type'] as String? ?? 'Section',
           '/$page${hash < 0 ? '' : entryPath.substring(hash)}',
         );
       }
@@ -259,12 +261,12 @@ List<DocumentationEntry> _loadIndex(InstalledDocumentation document) {
         final source = document.content(page).readAsStringSync();
         final titles = markdownHeadings(source);
         if (titles.isEmpty) {
-          add(p.basenameWithoutExtension(page), 'Раздел', page);
+          add(p.basenameWithoutExtension(page), 'Section', page);
         }
         for (final (index, title) in titles.indexed) {
           add(
             title.text,
-            'Раздел',
+            'Section',
             '$page${index == 0 ? '' : _anchor(title.id)}',
           );
         }
@@ -278,10 +280,10 @@ String _anchor(String? id) => id == null ? '' : '#${Uri.encodeComponent(id)}';
 String _sphinxKind(String type, String name) => switch (type) {
   'py:method' ||
   'py:attribute' => name.split('.').take(name.split('.').length - 1).join('.'),
-  'py:class' => 'Класс',
-  'py:function' => 'Функция',
-  'py:module' => 'Модуль',
-  _ => 'Раздел',
+  'py:class' => 'Class',
+  'py:function' => 'Function',
+  'py:module' => 'Module',
+  _ => 'Section',
 };
 
 List<String> markdownPages(InstalledDocumentation document) => [

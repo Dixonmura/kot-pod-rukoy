@@ -80,7 +80,7 @@ class UpdateDevice {
       'v${package.version.split('+').first}',
     );
     if (version == null) {
-      throw const DownloadError('Не удалось определить версию приложения.');
+      throw const DownloadError('Could not determine the app version.');
     }
     final UpdateTarget target;
     if (Platform.isAndroid) {
@@ -90,7 +90,9 @@ class UpdateDevice {
     } else if (Platform.isWindows) {
       target = UpdateTarget.windows;
     } else {
-      throw const DownloadError('Обновления доступны на Android и Windows.');
+      throw const DownloadError(
+        'Updates are available on Android and Windows.',
+      );
     }
     return UpdateDevice(version: version, target: target);
   }
@@ -116,9 +118,7 @@ class AppUpdate {
 
 AppUpdate? selectUpdate(Object? payload, UpdateDevice device) {
   if (payload is! List) {
-    throw const DownloadError(
-      'GitHub вернул неизвестный формат списка релизов.',
-    );
+    throw const DownloadError('GitHub returned an unknown release format.');
   }
   AppUpdate? best;
   for (final release in payload.whereType<Map<String, dynamic>>()) {
@@ -195,8 +195,8 @@ class UpdateService {
       } on Exception {
         throw DownloadError(
           error.rateLimited
-              ? 'GitHub временно ограничил запросы. Попробуй позже или открой список выпусков.'
-              : 'GitHub отклонил запрос (HTTP 403). Открой список выпусков или попробуй через другую сеть.',
+              ? 'GitHub temporarily limited requests. Try again later or open GitHub releases.'
+              : 'GitHub rejected the request (HTTP 403). Open GitHub releases or try another network.',
         );
       }
     }
@@ -212,7 +212,7 @@ class UpdateService {
     final document = XmlDocument.parse(feed);
     if (document.rootElement.name.local != 'feed') {
       throw const FormatException(
-        'В ответе GitHub отсутствует лента выпусков.',
+        'The GitHub reply did not contain the release feed.',
       );
     }
     final candidates = <String, UpdateVersion>{};

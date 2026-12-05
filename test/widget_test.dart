@@ -38,7 +38,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(search, findsOneWidget);
       await tester.enterText(search, 'str.strip');
-      await tester.tap(find.byTooltip('Свернуть поиск'));
+      await tester.tap(find.byTooltip('Collapse search'));
       await tester.pumpAndSettle();
       expect(search, findsNothing);
       expect(find.byKey(const ValueKey('open-py.str.strip')), findsOneWidget);
@@ -78,31 +78,31 @@ void main() {
 
     await tester.tap(find.byKey(const ValueKey('open-py.str.split')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Копировать пример'));
+    await tester.tap(find.byTooltip('Copy example'));
     await tester.pumpAndSettle();
     final method = catalog['py.str.split']!;
     expect(copied, method.example);
-    await tester.ensureVisible(find.byTooltip('Копировать результат'));
-    await tester.tap(find.byTooltip('Копировать результат'));
+    await tester.ensureVisible(find.byTooltip('Copy output'));
+    await tester.tap(find.byTooltip('Copy output'));
     await tester.pumpAndSettle();
     expect(copied, method.output);
-    await tester.ensureVisible(find.byTooltip('Копировать карточку'));
-    await tester.tap(find.byTooltip('Копировать карточку'));
+    await tester.ensureVisible(find.byTooltip('Copy method card'));
+    await tester.tap(find.byTooltip('Copy method card'));
     await tester.pumpAndSettle();
     expect(copied, contains(method.documentation.toString()));
     expect(copied, contains(method.summary));
 
     await tester.pageBack();
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Избранное'));
+    await tester.tap(find.text('Favorites'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Копировать избранное'));
+    await tester.tap(find.byTooltip('Copy favorites'));
     await tester.pumpAndSettle();
     expect(copied, startsWith(method.signature));
     await tester.pump(const Duration(seconds: 2));
-    await tester.tap(find.byTooltip('Перенос между устройствами'));
+    await tester.tap(find.byTooltip('Transfer between devices'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Копировать код переноса'));
+    await tester.tap(find.text('Copy transfer code'));
     await tester.pumpAndSettle();
     expect(LibraryProfile.importFavorites(copied!, catalog), {'py.str.split'});
   });
@@ -132,10 +132,10 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Карточка метода'), findsOneWidget);
+    expect(find.text('Method details'), findsOneWidget);
     expect(opened, isEmpty);
-    expect(find.text('Результат'), findsOneWidget);
-    await tester.tap(find.text('Официальная документация'));
+    expect(find.text('Output'), findsOneWidget);
+    await tester.tap(find.text('Official documentation'));
     expect(opened.single.fragment, 'str.split');
   });
 
@@ -158,9 +158,9 @@ void main() {
       final position = scroll().position.pixels;
       expect(position, greaterThan(200));
 
-      await tester.tap(find.text('Избранное'));
+      await tester.tap(find.text('Favorites'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Справочник'));
+      await tester.tap(find.text('Reference'));
       await tester.pumpAndSettle();
       expect(scroll().position.pixels, closeTo(position, 1));
       await tester.drag(list, const Offset(0, 600));
@@ -191,7 +191,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(
-      find.textContaining('конечные пустые элементы сохраняются'),
+      find.textContaining('trailing empty elements are preserved'),
       findsOneWidget,
     );
     expect(tester.takeException(), isNull);
@@ -225,7 +225,7 @@ void main() {
     );
     await tester.testTextInput.receiveAction(TextInputAction.search);
     await tester.pumpAndSettle();
-    expect(find.textContaining('chars задаёт набор'), findsOneWidget);
+    expect(find.textContaining('chars is a set'), findsOneWidget);
   });
 
   testWidgets('navigation rail preserves a query across window sizes', (
@@ -242,7 +242,7 @@ void main() {
     final search = find.byKey(const ValueKey('catalog-search'));
     await tester.enterText(search, 'String.split');
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Искать по всем языкам и классам'));
+    await tester.tap(find.text('Search all languages and classes'));
     await tester.pumpAndSettle();
     expect(find.text('String.split'), findsWidgets);
 
@@ -272,7 +272,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Офлайн'));
+    await tester.tap(find.text('Offline'));
     await tester.pumpAndSettle();
 
     for (final language in Language.values) {
@@ -300,17 +300,17 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Настройки'));
+    await tester.tap(find.byTooltip('Settings'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Вечерняя'));
+    await tester.tap(find.text('Evening'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Мята'));
+    await tester.tap(find.text('Mint'));
     await tester.pumpAndSettle();
     expect(saved.last.theme, ReadingTheme.evening);
     expect(saved.last.accent, ReadingAccent.mint);
-    await tester.tap(find.text('Офлайн-библиотеки'));
+    await tester.tap(find.text('Offline libraries'));
     await tester.pumpAndSettle();
-    expect(find.text('Офлайн-библиотеки'), findsOneWidget);
+    expect(find.text('Offline libraries'), findsOneWidget);
   });
 
   testWidgets('library shows required space and confirms before downloading', (
@@ -339,15 +339,15 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Офлайн'));
+    await tester.tap(find.text('Offline'));
     await tester.pumpAndSettle();
-    expect(find.text('Нужно ≈ 180 МиБ'), findsOneWidget);
+    expect(find.text('Needs ≈ 180 MiB'), findsOneWidget);
     final download = find.byKey(const ValueKey('download-python'));
     await tester.tap(download);
     await tester.pumpAndSettle();
-    expect(find.text('Скачать документацию Python 3.12?'), findsOneWidget);
-    expect(find.textContaining('180 МиБ свободного места'), findsOneWidget);
-    await tester.tap(find.text('Отмена'));
+    expect(find.text('Download Python 3.12 documentation?'), findsOneWidget);
+    expect(find.textContaining('180 MiB free'), findsOneWidget);
+    await tester.tap(find.text('Cancel'));
     await tester.pumpAndSettle();
     expect(requests, 0);
   });

@@ -17,6 +17,14 @@ enum Language {
   });
 }
 
+class MethodText {
+  const MethodText(this.summary, this.detail, this.keywords);
+
+  final String summary;
+  final String detail;
+  final String keywords;
+}
+
 class MethodCard {
   MethodCard.fromJson(Map<String, Object?> data)
     : id = data['id'] as String,
@@ -32,6 +40,21 @@ class MethodCard {
       _terms = _normalize(
         '${data['type']} ${data['signature']} ${data['summary']} '
         '${data['detail']} ${data['tags']}',
+      );
+
+  MethodCard._localized(MethodCard source, MethodText text)
+    : id = source.id,
+      language = source.language,
+      type = source.type,
+      name = source.name,
+      signature = source.signature,
+      summary = text.summary,
+      detail = text.detail,
+      example = source.example,
+      output = source.output,
+      documentation = source.documentation,
+      _terms = _normalize(
+        '${source._terms} ${text.summary} ${text.detail} ${text.keywords}',
       );
 
   final String id;
@@ -54,7 +77,7 @@ class Catalog {
     : cards = List.unmodifiable(cards),
       _byId = Map.unmodifiable({for (final card in cards) card.id: card}) {
     if (cards.length != _byId.length) {
-      throw const FormatException('Повторяющийся идентификатор карточки.');
+      throw const FormatException('A method card ID is duplicated.');
     }
   }
 
@@ -75,6 +98,14 @@ class Catalog {
   final Map<String, MethodCard> _byId;
 
   MethodCard? operator [](String id) => _byId[id];
+
+  Catalog localized(Map<String, MethodText> translations) => Catalog([
+    for (final card in cards)
+      if (translations[card.id] case final MethodText text)
+        MethodCard._localized(card, text)
+      else
+        card,
+  ]);
 
   List<MethodCard> forLanguage(Language language) => [
     for (final card in cards)
@@ -131,14 +162,35 @@ class Catalog {
     if (_normalize(card.type) == needle) return 3;
     if (method.startsWith(needle) || qualified.startsWith(needle)) return 4;
     if (method.contains(needle) || qualified.contains(needle)) return 5;
+    if (_qualifiedQuery.hasMatch(needle)) return null;
     if (words.isNotEmpty && words.every(card._terms.contains)) return 6;
     return null;
   }
 }
 
 final _space = RegExp(r'\s+');
-final _words = RegExp(r'[a-zа-я0-9_]+');
-const _stopWords = {'как', 'по', 'и', 'в', 'на', 'из', 'с', 'для'};
+final _qualifiedQuery = RegExp(r'^[a-z_][a-z0-9_]*\.');
+final _words = RegExp(r'[\p{L}\p{N}_]+', unicode: true);
+const _stopWords = {
+  'как',
+  'по',
+  'и',
+  'в',
+  'на',
+  'из',
+  'с',
+  'для',
+  'a',
+  'an',
+  'the',
+  'to',
+  'el',
+  'la',
+  'de',
+  'en',
+  'un',
+  'una',
+};
 
 String _normalize(String value) =>
     value.toLowerCase().replaceAll('ё', 'е').trim();

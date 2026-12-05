@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kotpodrukoy/catalog.dart';
+import 'package:kotpodrukoy/languages/packs.dart';
 
 void main() {
   final catalog = Catalog.fromPacks(
@@ -18,10 +19,20 @@ void main() {
     final methods = catalog.search(query: 'str.split()');
     expect(methods.first.id, 'py.str.split');
     expect(catalog.search(query: 'split').first.name, 'split');
+    expect(
+      catalog.search(query: 'String.split', language: Language.python),
+      isEmpty,
+    );
   });
 
   test('finds methods by their Russian description', () {
-    final methods = catalog.search(query: 'как разбить строку по пробелам');
+    final russian = LanguagePack.decode(
+      AppLanguage.ru,
+      File('localization/v1/ru.json').readAsStringSync(),
+    );
+    final methods = catalog
+        .localized(russian.methods)
+        .search(query: 'как разбить строку по пробелам');
     expect(methods.first.id, 'py.str.split');
     expect(methods.any((method) => method.language == Language.java), isTrue);
   });
