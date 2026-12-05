@@ -2,16 +2,19 @@ import 'package:material_ui/material_ui.dart';
 
 import 'profile.dart';
 import 'reading_theme.dart';
+import 'updates/update_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({
     super.key,
     required this.profile,
     required this.openLibrary,
+    required this.libraryIdle,
   });
 
   final ProfileController profile;
   final VoidCallback openLibrary;
+  final bool Function() libraryIdle;
 
   Future<void> _save(BuildContext context, Future<void> change) async {
     try {
@@ -110,6 +113,20 @@ class SettingsScreen extends StatelessWidget {
                     title: const Text('Офлайн-библиотеки'),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: openLibrary,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Card(
+                  child: ListTile(
+                    leading: const Icon(Icons.system_update_alt_outlined),
+                    title: const Text('Проверить обновления'),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (context) =>
+                            UpdateScreen(libraryIdle: libraryIdle),
+                      ),
+                    ),
                   ),
                 ),
               ],

@@ -7,7 +7,7 @@ import 'offline/sources.dart';
 
 typedef DocumentationOpener = Future<bool> Function(Uri uri);
 
-const _platform = MethodChannel('studio.dixon.kotpodrukoy/system');
+const nativeSystem = MethodChannel('studio.dixon.kotpodrukoy/system');
 
 Future<bool> openDocumentation(Uri uri) async {
   final trustedHost =
@@ -32,7 +32,7 @@ Future<bool> openDocumentation(Uri uri) async {
     return false;
   }
   if (Platform.isAndroid) {
-    return await _platform.invokeMethod<bool>('openDocumentation', '$uri') ??
+    return await nativeSystem.invokeMethod<bool>('openDocumentation', '$uri') ??
         false;
   }
   if (Platform.isWindows) {

@@ -68,6 +68,7 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
       MaterialPageRoute<void>(
         builder: (routeContext) => SettingsScreen(
           profile: widget.profile,
+          libraryIdle: () => widget.library?.activity == null,
           openLibrary: () {
             Navigator.pop(routeContext);
             _selectSection(_Section.offline.index);
