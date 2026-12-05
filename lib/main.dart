@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'catalog.dart';
 import 'native_docs.dart';
+import 'offline/library.dart';
 import 'profile.dart';
 import 'reading_theme.dart';
 import 'reference_screen.dart';
@@ -19,6 +22,7 @@ Future<void> main() async {
   runApp(
     App(
       catalog: Catalog.load(),
+      library: DocumentationLibrary(),
       openDocs: openDocumentation,
       initialProfile: initialProfile,
       saveProfile: device.write,
@@ -31,12 +35,14 @@ class App extends StatefulWidget {
     super.key,
     required this.catalog,
     required this.openDocs,
+    this.library,
     this.initialProfile,
     this.saveProfile,
   });
 
   final Future<Catalog> catalog;
   final DocumentationOpener openDocs;
+  final DocumentationLibrary? library;
   final LibraryProfile? initialProfile;
   final Future<void> Function(LibraryProfile)? saveProfile;
 
@@ -51,7 +57,14 @@ class _AppState extends State<App> {
   );
 
   @override
+  void initState() {
+    super.initState();
+    unawaited(widget.library?.initialize());
+  }
+
+  @override
   void dispose() {
+    widget.library?.dispose();
     _profile.dispose();
     super.dispose();
   }
@@ -87,6 +100,7 @@ class _AppState extends State<App> {
                 catalog: catalog,
                 profile: _profile,
                 openDocs: widget.openDocs,
+                library: widget.library,
               );
             },
           ),

@@ -33,9 +33,17 @@ class MainActivity : FlutterActivity() {
     }
 
     private fun isOfficialLink(uri: Uri): Boolean {
-        val documentation = uri.host in setOf("docs.python.org", "docs.oracle.com")
+        val documentation = uri.host in setOf(
+            "docs.python.org", "docs.oracle.com", "developer.mozilla.org",
+            "www.typescriptlang.org", "en.cppreference.com", "cppreference.com",
+            "go.dev", "pkg.go.dev", "doc.rust-lang.org", "kotlinlang.org",
+            "www.php.net", "docs.ruby-lang.org", "www.postgresql.org",
+            "www.gnu.org", "learn.microsoft.com", "docs.swift.org",
+            "www.swift.org", "tc39.es",
+        )
         val oracleArchive = uri.host == "www.oracle.com" &&
             uri.path == "/java/technologies/javase-jdk21-doc-downloads.html"
-        return uri.scheme == "https" && (documentation || oracleArchive)
+        return uri.scheme == "https" && uri.userInfo == null &&
+            (uri.port == -1 || uri.port == 443) && (documentation || oracleArchive)
     }
 }

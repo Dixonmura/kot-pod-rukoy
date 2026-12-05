@@ -1,0 +1,304 @@
+import 'dart:io';
+import 'dart:isolate';
+
+import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
+import 'package:html/dom.dart' as html;
+import 'package:html/parser.dart' as html_parser;
+import 'package:markdown/markdown.dart' as md;
+import 'package:material_ui/material_ui.dart';
+import 'package:path/path.dart' as p;
+
+import 'search.dart';
+import 'sources.dart';
+import 'storage.dart';
+
+void openLocalPage(
+  BuildContext context,
+  InstalledDocumentation document,
+  DocumentationLocation location,
+  void Function(Uri) openLink,
+) {
+  Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (context) => DocumentationReader(
+        document: document,
+        location: location,
+        openLink: openLink,
+      ),
+    ),
+  );
+}
+
+class DocumentationReader extends StatefulWidget {
+  const DocumentationReader({
+    super.key,
+    required this.document,
+    required this.location,
+    required this.openLink,
+  });
+
+  final InstalledDocumentation document;
+  final DocumentationLocation location;
+  final void Function(Uri) openLink;
+
+  @override
+  State<DocumentationReader> createState() => _DocumentationReaderState();
+}
+
+class _DocumentationReaderState extends State<DocumentationReader> {
+  late final _page = _read(widget.document, widget.location);
+
+  static Future<({String body, bool focused})> _read(
+    InstalledDocumentation document,
+    DocumentationLocation location,
+  ) => Isolate.run(() => prepareArticle(document, location));
+
+  DocumentationLocation? _resolve(String raw) {
+    var target = DocumentationLocation.resolve(widget.location.path, raw);
+    if (target == null) return null;
+    if (widget.document.format == DocumentationFormat.devDocsTar &&
+        !target.path.endsWith('.html')) {
+      final url = Uri.tryParse(raw);
+      if (url != null &&
+          url.path.isNotEmpty &&
+          !widget.document.content(target.path).existsSync()) {
+        target = DocumentationLocation('${target.path}.html', target.fragment);
+      }
+    }
+    if (widget.document.content(target.path).existsSync()) return target;
+    if (widget.document.format == DocumentationFormat.devDocsTar &&
+        !raw.startsWith('#')) {
+      final atRoot = DocumentationLocation.resolve('index.html', raw);
+      if (atRoot != null) {
+        final path = atRoot.path.endsWith('.html')
+            ? atRoot.path
+            : '${atRoot.path}.html';
+        if (widget.document.content(path).existsSync()) {
+          return DocumentationLocation(path, atRoot.fragment);
+        }
+      }
+    }
+    return null;
+  }
+
+  bool _tap(String raw) {
+    final local = _resolve(raw);
+    if (local != null) {
+      if (local.path != widget.location.path ||
+          local.fragment != widget.location.fragment) {
+        openLocalPage(context, widget.document, local, widget.openLink);
+      }
+      return true;
+    }
+    final web = Uri.tryParse(raw);
+    if (web != null && web.scheme == 'https') {
+      widget.openLink(web);
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Страница отсутствует в этом пакете')),
+      );
+    }
+    return true;
+  }
+
+  Widget? _localImage(html.Element element) {
+    if (element.localName != 'img') return null;
+    final source = element.attributes['src'] ?? '';
+    final location = DocumentationLocation.resolve(
+      widget.location.path,
+      source,
+    );
+    final alt = element.attributes['alt'];
+    if (location != null &&
+        const {
+          '.jpg',
+          '.jpeg',
+          '.png',
+          '.gif',
+          '.webp',
+        }.contains(p.extension(location.path).toLowerCase())) {
+      final file = widget.document.content(location.path);
+      if (file.existsSync()) {
+        return Image.file(
+          file,
+          cacheWidth: 1200,
+          semanticLabel: alt,
+          errorBuilder: (context, error, stack) => Text(alt ?? ''),
+        );
+      }
+    }
+    return alt == null || alt.isEmpty ? const SizedBox.shrink() : Text(alt);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return FutureBuilder(
+      future: _page,
+      builder: (context, snapshot) => Scaffold(
+        appBar: AppBar(
+          title: Text(widget.document.source.label),
+          actions: [
+            if (snapshot.data?.focused ?? false)
+              IconButton(
+                tooltip: 'Вся страница',
+                onPressed: () => openLocalPage(
+                  context,
+                  widget.document,
+                  DocumentationLocation(widget.location.path),
+                  widget.openLink,
+                ),
+                icon: const Icon(Icons.article_outlined),
+              ),
+          ],
+        ),
+        body: SafeArea(
+          top: false,
+          child: switch (snapshot) {
+            AsyncSnapshot(:final data?) => Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 950),
+                child: SelectionArea(
+                  child: CustomScrollView(
+                    slivers: [
+                      SliverPadding(
+                        padding: const EdgeInsets.fromLTRB(18, 12, 18, 34),
+                        sliver: HtmlWidget(
+                          data.body,
+                          renderMode: RenderMode.sliverList,
+                          textStyle: theme.textTheme.bodyMedium?.copyWith(
+                            height: 1.48,
+                          ),
+                          onTapUrl: _tap,
+                          customWidgetBuilder: _localImage,
+                          customStylesBuilder: (element) =>
+                              switch (element.localName) {
+                                'pre' => {
+                                  'padding': '10px',
+                                  'white-space': 'pre',
+                                  'background-color': _cssColor(
+                                    theme.colorScheme.surfaceContainerHigh,
+                                  ),
+                                },
+                                'a' => {
+                                  'color': _cssColor(theme.colorScheme.primary),
+                                },
+                                _ => null,
+                              },
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            AsyncSnapshot(:final error?) => Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Text(
+                  error is FileSystemException
+                      ? 'Этой страницы нет в скачанной библиотеке'
+                      : 'Не удалось прочитать страницу',
+                ),
+              ),
+            ),
+            _ => const Center(child: CircularProgressIndicator()),
+          },
+        ),
+      ),
+    );
+  }
+}
+
+String _cssColor(Color color) =>
+    '#${(color.toARGB32() & 0xffffff).toRadixString(16).padLeft(6, '0')}';
+
+({String body, bool focused}) prepareArticle(
+  InstalledDocumentation document,
+  DocumentationLocation location,
+) {
+  final article = document.content(location.path).readAsStringSync();
+  final isMarkdown = location.path.endsWith('.md');
+  final rendered = isMarkdown ? _markdown(document, article) : article;
+  final parsed = html_parser.parse(rendered);
+  final body = parsed.querySelector('main, [role=main]') ?? parsed.body!;
+  for (final element in body.querySelectorAll(
+    'script, style, meta, link, iframe, object, embed, form, input, video, audio, nav, .headerlink',
+  )) {
+    element.remove();
+  }
+  for (final element in body.querySelectorAll('[style]')) {
+    element.attributes.remove('style');
+  }
+  if (isMarkdown) {
+    final headings = markdownHeadings(article);
+    for (final (index, element)
+        in body.querySelectorAll('h1,h2,h3,h4,h5,h6').indexed) {
+      if (index >= headings.length) break;
+      element.id = headings[index].id;
+    }
+  }
+  if (location.fragment.isNotEmpty) {
+    final anchor = parsed.getElementById(location.fragment);
+    if (anchor != null && body.contains(anchor)) {
+      final preview = _section(anchor);
+      if (preview != null) return (body: preview, focused: true);
+    }
+  }
+  return (body: body.innerHtml, focused: false);
+}
+
+String? _section(html.Element anchor) {
+  final name = anchor.localName;
+  if (name == 'dt') {
+    final next = anchor.nextElementSibling;
+    if (next?.localName == 'dd') {
+      return '<dl>${anchor.outerHtml}${next!.outerHtml}</dl>';
+    }
+  }
+  if (name == 'section' || (name == 'div' && anchor.text.trim().isNotEmpty)) {
+    return anchor.outerHtml;
+  }
+  final heading = _headingLevel(name);
+  if (heading != null) {
+    final content = StringBuffer(anchor.outerHtml);
+    var next = anchor.nextElementSibling;
+    while (next != null && (_headingLevel(next.localName) ?? 7) > heading) {
+      content.write(next.outerHtml);
+      next = next.nextElementSibling;
+    }
+    return content.toString();
+  }
+  return null;
+}
+
+int? _headingLevel(String? tag) =>
+    tag != null && RegExp(r'^h[1-6]$').hasMatch(tag) ? int.parse(tag[1]) : null;
+
+String _markdown(InstalledDocumentation document, String source) {
+  source = source.replaceFirst(RegExp(r'^---\r?\n[\s\S]*?\r?\n---\r?\n'), '');
+  if (document.source.id == 'swift') {
+    final pages = {
+      for (final name in markdownPages(document))
+        p.basenameWithoutExtension(name).toLowerCase(): name,
+    };
+    source = source.replaceAllMapped(RegExp(r'<doc:([A-Za-z0-9_-]+)>'), (
+      match,
+    ) {
+      final label = match[1]!;
+      final page = pages[label.toLowerCase()];
+      return page == null ? label : '[$label](/$page)';
+    });
+    source = source.replaceAll(
+      RegExp(
+        r'^@(Metadata|Options)(?:\([^\n]*\))?\s*\{[\s\S]*?^}\s*$',
+        multiLine: true,
+      ),
+      '',
+    );
+  }
+  return md.markdownToHtml(
+    source,
+    extensionSet: md.ExtensionSet.gitHubFlavored,
+  );
+}

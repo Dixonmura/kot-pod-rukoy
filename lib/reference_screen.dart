@@ -5,6 +5,12 @@ import 'brand.dart';
 import 'catalog.dart';
 import 'method_details.dart';
 import 'native_docs.dart';
+import 'offline/library.dart';
+import 'offline/library_panel.dart';
+import 'offline/reader.dart';
+import 'offline/search.dart';
+import 'offline/search_screen.dart';
+import 'offline/sources.dart';
 import 'profile.dart';
 import 'reading_theme.dart';
 import 'settings_screen.dart';
@@ -26,11 +32,13 @@ class ReferenceScreen extends StatefulWidget {
     required this.catalog,
     required this.profile,
     required this.openDocs,
+    this.library,
   });
 
   final Catalog catalog;
   final ProfileController profile;
   final DocumentationOpener openDocs;
+  final DocumentationLibrary? library;
 
   @override
   State<ReferenceScreen> createState() => _ReferenceScreenState();
@@ -168,6 +176,7 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
               method: method,
               palette: _palette,
               openDocs: () => _openLink(method.documentation),
+              openOffline: _offlineMethod(method),
               trailing: _bookmark(method),
             ),
           ),
@@ -252,6 +261,7 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
                           method: selection,
                           palette: _palette,
                           openDocs: () => _openLink(selection.documentation),
+                          openOffline: _offlineMethod(selection),
                           trailing: _bookmark(selection),
                         ),
                 ),
@@ -613,7 +623,7 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
             ],
           ),
         ),
-        if (favorites) _transferActions(),
+        if (favorites) _transferActions() else _librarySearchAction(),
         Expanded(
           child: matches.isEmpty
               ? _emptyResults(favorites: favorites)
@@ -768,54 +778,54 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
     }
   }
 
-  Widget _offline() => ListView(
-    padding: const EdgeInsets.all(20),
-    children: [
-      Text(
-        'Офлайн-справочник',
-        style: TextStyle(
-          color: _palette.ink,
-          fontSize: 24,
-          fontWeight: FontWeight.w700,
-        ),
-      ),
-      const SizedBox(height: 8),
-      Text(
-        'Карточки, поиск и примеры доступны на этом устройстве. '
-        'Полное руководство можно скачать на сайте издателя.',
-        style: TextStyle(color: _palette.muted, height: 1.45),
-      ),
-      const SizedBox(height: 16),
-      for (final language in Language.values)
-        Card(
-          color: _palette.surface,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              ListTile(
-                leading: Icon(
-                  Icons.offline_pin_outlined,
-                  color: _palette.accent,
-                ),
-                title: Text(language.label),
-                subtitle: Text(
-                  'Доступно офлайн · ${widget.catalog.forLanguage(language).length} карточек',
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(10, 0, 10, 8),
-                child: TextButton.icon(
-                  key: ValueKey('archive-${language.name}'),
-                  onPressed: () => _openLink(language.archive),
-                  icon: const Icon(Icons.open_in_new, size: 16),
-                  label: const Text('Архив на сайте'),
-                ),
-              ),
-            ],
+  Widget _offline() =>
+      LibraryPanel(library: widget.library, openLink: _openLink);
+
+  VoidCallback? _offlineMethod(MethodCard method) {
+    final source = DocumentationSource.forLanguage(method.language);
+    final document = widget.library?[source];
+    if (document == null) return null;
+    final location = methodInLibrary(document, method.documentation);
+    if (location == null) return null;
+    return () => openLocalPage(context, document, location, _openLink);
+  }
+
+  Widget _librarySearchAction() {
+    final library = widget.library;
+    if (library == null) return const SizedBox.shrink();
+    return ListenableBuilder(
+      listenable: library,
+      builder: (context, child) {
+        if (library.installed.isEmpty) return const SizedBox.shrink();
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              icon: const Icon(Icons.manage_search_outlined, size: 20),
+              label: const Text('Искать в офлайн-библиотеках'),
+              onPressed: () {
+                final language = _language;
+                final source = language == null || _query.text.trim().isEmpty
+                    ? null
+                    : DocumentationSource.forLanguage(language);
+                _searchFocus.unfocus();
+                openLibrarySearch(
+                  context,
+                  library,
+                  _openLink,
+                  query: _query.text,
+                  selected: source != null && library[source] != null
+                      ? source
+                      : null,
+                );
+              },
+            ),
           ),
-        ),
-    ],
-  );
+        );
+      },
+    );
+  }
 }
 
 class _ResultTile extends StatelessWidget {

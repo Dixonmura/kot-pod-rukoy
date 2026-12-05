@@ -1,0 +1,146 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:archive/archive.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:kotpodrukoy/downloads.dart';
+import 'package:kotpodrukoy/offline/library.dart';
+import 'package:kotpodrukoy/offline/search.dart';
+import 'package:kotpodrukoy/offline/sources.dart';
+import 'package:kotpodrukoy/offline/storage.dart';
+import 'package:path/path.dart' as p;
+
+void main() {
+  test('pack install, failed replacement, restart and removal', () async {
+    final root = await Directory.systemTemp.createTemp('kot-library-test-');
+    addTearDown(() => root.delete(recursive: true));
+    final library = DocumentationLibrary(directory: () async => root);
+    addTearDown(library.dispose);
+
+    final archive = Archive();
+    void add(String name, List<int> bytes) =>
+        archive.addFile(ArchiveFile.bytes(name, bytes));
+    add('python/index.html', utf8.encode('<title>Python docs</title>'));
+    add(
+      'python/library/stdtypes.html',
+      utf8.encode('<p id="str.split">Split</p>'),
+    );
+    add('python/objects.inv', [
+      ...utf8.encode(
+        '# Sphinx inventory version 2\n# Project: Python\n# Version: 3.12\n'
+        '# The remainder of this file is compressed using zlib.\n',
+      ),
+      ...zlib.encode(
+        utf8.encode('str.split py:method 1 library/stdtypes.html#\$ -\n'),
+      ),
+    ]);
+    add(
+      'python/searchindex.js',
+      utf8.encode(
+        'Search.setIndex({"docnames":["index"],"alltitles":{"Python":[[0,null]]}})',
+      ),
+    );
+    add('python/../unsafe.html', utf8.encode('outside'));
+    final zip = ZipEncoder().encode(archive);
+
+    await library.importZip(pythonDocs, Stream.value(zip));
+    final installed = library[pythonDocs]!;
+    expect(await installed.content('index.html').exists(), isTrue);
+    expect(() => installed.content('../unsafe.html'), throwsFormatException);
+    final entries = await readDocumentationIndex(installed);
+    final result = searchDocumentation({installed: entries}, 'split()').single;
+    expect(result.entry.title, 'str.split');
+    expect(result.entry.location.fragment, 'str.split');
+
+    await expectLater(
+      library.importZip(pythonDocs, Stream.value([1, 2, 3])),
+      throwsA(isA<Exception>()),
+    );
+    final reopened = DocumentationLibrary(directory: () async => root);
+    addTearDown(reopened.dispose);
+    await reopened.initialize();
+    expect(reopened[pythonDocs]!.bytes, installed.bytes);
+    await reopened.remove(pythonDocs);
+    expect(reopened[pythonDocs], isNull);
+    expect(await installed.directory.exists(), isFalse);
+  });
+
+  test('links keep decoded fragments and never use paths outside the pack', () {
+    final location = DocumentationLocation.resolve(
+      'java.base/java/lang/String.html',
+      '../util/ArrayList.html#%3Cinit%3E(int)',
+    );
+    expect(location?.path, 'java.base/java/util/ArrayList.html');
+    expect(location?.fragment, '<init>(int)');
+    expect(
+      DocumentationLocation.resolve('index.html', 'file:///C:/test'),
+      isNull,
+    );
+    expect(
+      DocumentationLocation.resolve(
+        'index.html',
+        'https://example.com/index.html',
+      ),
+      isNull,
+    );
+  });
+
+  final fixtures = Platform.environment['KOT_DOC_FIXTURES'];
+  if (fixtures != null) {
+    for (final source in documentationSources) {
+      test(
+        'extracts and indexes actual ${source.label} documentation',
+        () async {
+          final out = await Directory.systemTemp.createTemp('kot-real-pack-');
+          addTearDown(() => out.delete(recursive: true));
+          final format = source.format;
+          final name = switch (source.id) {
+            'python' => 'python.zip',
+            'java' => 'java.deb',
+            'csharp' => 'csharp-standard.zip',
+            'swift' => 'swift.zip',
+            _ => '${source.id}.tgz',
+          };
+          final archive = File(p.join(fixtures, name));
+          if (source.checksum case final String sum) {
+            expect(await fileSha256(archive), sum);
+          }
+          unpackDocumentation(archive.path, out.path, format, source);
+          final installed = (await InstalledDocumentation.read(out, source))!;
+          final entries = await readDocumentationIndex(installed);
+          expect(entries.length, greaterThan(25));
+          final query = switch (source.id) {
+            'python' => 'pathlib.Path.read_bytes',
+            'java' => 'String.strip()',
+            'javascript' => 'Array.map',
+            'typescript' => 'Generics',
+            'swift' => 'Functions',
+            'csharp' => 'Arrays',
+            'sql' => 'SELECT',
+            _ => entries.first.title,
+          };
+          final hits = searchDocumentation({installed: entries}, query);
+          expect(hits, isNotEmpty);
+          final checks = [hits.first, ...hits.take(40)];
+          expect(
+            checks.any(
+              (m) => installed.content(m.entry.location.path).existsSync(),
+            ),
+            isTrue,
+          );
+          if (source.id == 'python' || source.id == 'java') {
+            expect(
+              installed
+                  .content(hits.first.entry.location.path)
+                  .readAsStringSync(),
+              contains('id="${hits.first.entry.location.fragment}"'),
+            );
+          }
+          final required = await archive.length() + installed.bytes;
+          expect(required, lessThan(source.freeMiB * mib));
+        },
+        timeout: const Timeout(Duration(minutes: 3)),
+      );
+    }
+  }
+}

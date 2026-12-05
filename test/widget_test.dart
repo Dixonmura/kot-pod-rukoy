@@ -2,6 +2,8 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kotpodrukoy/downloads.dart';
+import 'package:kotpodrukoy/offline/library.dart';
 import 'package:kotpodrukoy/catalog.dart';
 import 'package:kotpodrukoy/main.dart';
 import 'package:kotpodrukoy/profile.dart';
@@ -180,6 +182,45 @@ void main() {
     expect(saved.last.accent, ReadingAccent.mint);
     await tester.tap(find.text('Офлайн-библиотеки'));
     await tester.pumpAndSettle();
-    expect(find.text('Офлайн-справочник'), findsOneWidget);
+    expect(find.text('Офлайн-библиотеки'), findsOneWidget);
+  });
+
+  testWidgets('library shows required space and confirms before downloading', (
+    tester,
+  ) async {
+    final directory = (await tester.runAsync(
+      () => Directory.systemTemp.createTemp('kot-library-ui-'),
+    ))!;
+    var requests = 0;
+    final library = DocumentationLibrary(
+      directory: () async => directory,
+      downloads: Downloads(
+        client: () {
+          requests++;
+          throw const DownloadError('Тестовый сервер недоступен.');
+        },
+      ),
+    );
+    addTearDown(() => directory.delete(recursive: true));
+    await tester.runAsync(library.initialize);
+    await tester.pumpWidget(
+      App(
+        catalog: Future.value(catalog),
+        openDocs: (_) async => true,
+        library: library,
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Офлайн'));
+    await tester.pumpAndSettle();
+    expect(find.text('≈ 180 МиБ свободно'), findsOneWidget);
+    final download = find.byKey(const ValueKey('download-python'));
+    await tester.tap(download);
+    await tester.pumpAndSettle();
+    expect(find.text('Скачать документацию Python 3.12?'), findsOneWidget);
+    expect(find.textContaining('180 МиБ свободного места'), findsOneWidget);
+    await tester.tap(find.text('Отмена'));
+    await tester.pumpAndSettle();
+    expect(requests, 0);
   });
 }

@@ -2,16 +2,33 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 
+import 'downloads.dart';
+import 'offline/sources.dart';
+
 typedef DocumentationOpener = Future<bool> Function(Uri uri);
 
 const _platform = MethodChannel('studio.dixon.kotpodrukoy/system');
 
 Future<bool> openDocumentation(Uri uri) async {
-  final trustedHost = {'docs.python.org', 'docs.oracle.com'}.contains(uri.host);
+  final trustedHost =
+      documentationSources.any(
+        (source) =>
+            uri.host == source.official.host &&
+            source.official.host != 'www.oracle.com',
+      ) ||
+      const {
+        'docs.oracle.com',
+        'pkg.go.dev',
+        'go.dev',
+        'doc.rust-lang.org',
+        'tc39.es',
+        'www.swift.org',
+        'cppreference.com',
+      }.contains(uri.host);
   final oracleArchive =
       uri.host == 'www.oracle.com' &&
       uri.path == '/java/technologies/javase-jdk21-doc-downloads.html';
-  if (uri.scheme != 'https' || (!trustedHost && !oracleArchive)) {
+  if (!isHttpsSource(uri) || (!trustedHost && !oracleArchive)) {
     return false;
   }
   if (Platform.isAndroid) {

@@ -10,12 +10,14 @@ class MethodDetails extends StatelessWidget {
     required this.method,
     required this.palette,
     required this.openDocs,
+    this.openOffline,
     this.trailing,
   });
 
   final MethodCard method;
   final ReadingColors palette;
   final VoidCallback openDocs;
+  final VoidCallback? openOffline;
   final Widget? trailing;
 
   @override
@@ -73,13 +75,21 @@ class MethodDetails extends StatelessWidget {
         const SizedBox(height: 22),
         _Example(method: method, palette: palette),
         const SizedBox(height: 14),
-        Align(
-          alignment: Alignment.centerLeft,
-          child: TextButton.icon(
-            onPressed: openDocs,
-            icon: const Icon(Icons.open_in_new, size: 17),
-            label: const Text('Официальная документация'),
-          ),
+        Wrap(
+          spacing: 8,
+          children: [
+            if (openOffline != null)
+              FilledButton.tonalIcon(
+                onPressed: openOffline,
+                icon: const Icon(Icons.menu_book_outlined, size: 17),
+                label: const Text('Читать офлайн'),
+              ),
+            TextButton.icon(
+              onPressed: openDocs,
+              icon: const Icon(Icons.open_in_new, size: 17),
+              label: const Text('Официальная документация'),
+            ),
+          ],
         ),
       ],
     ),
