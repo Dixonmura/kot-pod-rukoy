@@ -10,30 +10,32 @@ double contrast(Color foreground, Color background) {
 
 void main() {
   for (final theme in ReadingTheme.values) {
-    test('reading contrast in ${theme.name}', () {
-      final palette = ReadingColors.of(theme);
-      final pairs = <(Color, Color)>[
-        (palette.ink, palette.background),
-        (palette.ink, palette.surface),
-        (palette.ink, palette.tint),
-        (palette.ink, palette.glow),
-        (palette.ink, palette.glowEnd),
-        (palette.muted, palette.background),
-        (palette.muted, palette.surface),
-        (palette.muted, palette.tint),
-        (palette.accent, palette.surface),
-        (palette.accent, palette.tint),
-        (palette.accent, palette.glow),
-        (palette.accent, palette.glowEnd),
-        (palette.codeInk, palette.tint),
-      ];
-      for (final (ink, paper) in pairs) {
-        expect(
-          contrast(ink, paper),
-          greaterThanOrEqualTo(4.5),
-          reason: '$ink on $paper',
-        );
-      }
-    });
+    for (final accent in ReadingAccent.values) {
+      test('reading contrast in ${theme.name} with ${accent.name}', () {
+        final palette = ReadingColors.of(theme, accent);
+        final pairs = <(Color, Color)>[
+          (palette.ink, palette.background),
+          (palette.ink, palette.surface),
+          (palette.ink, palette.tint),
+          (palette.ink, palette.glow),
+          (palette.ink, palette.glowEnd),
+          (palette.muted, palette.background),
+          (palette.muted, palette.surface),
+          (palette.muted, palette.tint),
+          (palette.accent, palette.surface),
+          (palette.accent, palette.tint),
+          (palette.accent, palette.glow),
+          (palette.accent, palette.glowEnd),
+          (palette.codeInk, palette.tint),
+        ];
+        for (final (ink, paper) in pairs) {
+          expect(
+            contrast(ink, paper),
+            greaterThanOrEqualTo(4.5),
+            reason: '$ink on $paper',
+          );
+        }
+      });
+    }
   }
 }

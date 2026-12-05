@@ -12,6 +12,19 @@ enum ReadingTheme {
   final IconData icon;
 }
 
+enum ReadingAccent {
+  lavender('Лаванда', Color(0xFFDCCCF3), Color(0xFF594184)),
+  mint('Мята', Color(0xFFBAE8D5), Color(0xFF205946)),
+  peach('Персик', Color(0xFFF7CEB8), Color(0xFF783C31)),
+  blue('Голубой', Color(0xFFC7DEFA), Color(0xFF294E7C));
+
+  const ReadingAccent(this.label, this.swatch, this.dayInk);
+
+  final String label;
+  final Color swatch;
+  final Color dayInk;
+}
+
 class ReadingColors {
   const ReadingColors({
     required this.brightness,
@@ -39,7 +52,34 @@ class ReadingColors {
   final Color glowEnd;
   final Color codeInk;
 
-  static ReadingColors of(ReadingTheme theme) => switch (theme) {
+  static ReadingColors of(
+    ReadingTheme theme, [
+    ReadingAccent accent = ReadingAccent.lavender,
+  ]) {
+    final base = _base(theme);
+    if (accent == ReadingAccent.lavender) return base;
+    final isDay = theme == ReadingTheme.day;
+    final intensity = switch (theme) {
+      ReadingTheme.day => .56,
+      ReadingTheme.evening => .17,
+      ReadingTheme.night => .09,
+    };
+    return ReadingColors(
+      brightness: base.brightness,
+      background: base.background,
+      surface: base.surface,
+      tint: Color.lerp(base.surface, accent.swatch, intensity)!,
+      ink: base.ink,
+      muted: base.muted,
+      accent: isDay ? accent.dayInk : accent.swatch,
+      border: Color.lerp(base.border, accent.swatch, intensity * .5)!,
+      glow: Color.lerp(base.background, accent.swatch, intensity * 1.25)!,
+      glowEnd: base.glowEnd,
+      codeInk: base.codeInk,
+    );
+  }
+
+  static ReadingColors _base(ReadingTheme theme) => switch (theme) {
     ReadingTheme.day => const ReadingColors(
       brightness: Brightness.light,
       background: Color(0xFFF7F6FB),

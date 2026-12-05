@@ -4,6 +4,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kotpodrukoy/catalog.dart';
 import 'package:kotpodrukoy/main.dart';
+import 'package:kotpodrukoy/profile.dart';
+import 'package:kotpodrukoy/reading_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -152,5 +154,32 @@ void main() {
       'https://docs.python.org/3.12/download.html',
       'https://www.oracle.com/java/technologies/javase-jdk21-doc-downloads.html',
     ]);
+  });
+
+  testWidgets('settings applies a palette and links to the offline library', (
+    tester,
+  ) async {
+    final saved = <LibraryProfile>[];
+    await tester.pumpWidget(
+      App(
+        catalog: Future.value(catalog),
+        openDocs: (_) async => true,
+        saveProfile: (value) async {
+          saved.add(value);
+        },
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Настройки'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Вечерняя'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Мята'));
+    await tester.pumpAndSettle();
+    expect(saved.last.theme, ReadingTheme.evening);
+    expect(saved.last.accent, ReadingAccent.mint);
+    await tester.tap(find.text('Офлайн-библиотеки'));
+    await tester.pumpAndSettle();
+    expect(find.text('Офлайн-справочник'), findsOneWidget);
   });
 }

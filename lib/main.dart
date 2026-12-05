@@ -60,7 +60,7 @@ class _AppState extends State<App> {
   Widget build(BuildContext context) => ValueListenableBuilder(
     valueListenable: _profile,
     builder: (context, profile, child) {
-      final palette = ReadingColors.of(profile.theme);
+      final palette = ReadingColors.of(profile.theme, profile.accent);
       return MaterialApp(
         title: 'Кот под рукой',
         theme: palette.materialTheme(),

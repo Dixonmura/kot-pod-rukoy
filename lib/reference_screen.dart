@@ -7,6 +7,7 @@ import 'method_details.dart';
 import 'native_docs.dart';
 import 'profile.dart';
 import 'reading_theme.dart';
+import 'settings_screen.dart';
 
 enum _Section {
   reference('Справочник', Icons.menu_book_outlined),
@@ -43,14 +44,29 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
   String? _type = 'str';
   String? _selection;
 
-  ReadingTheme get _readingTheme => widget.profile.value.theme;
-  ReadingColors get _palette => ReadingColors.of(_readingTheme);
+  ReadingColors get _palette =>
+      ReadingColors.of(widget.profile.value.theme, widget.profile.value.accent);
 
   @override
   void dispose() {
     _query.dispose();
     _searchFocus.dispose();
     super.dispose();
+  }
+
+  void _openSettings() {
+    _searchFocus.unfocus();
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (routeContext) => SettingsScreen(
+          profile: widget.profile,
+          openLibrary: () {
+            Navigator.pop(routeContext);
+            _selectSection(_Section.offline.index);
+          },
+        ),
+      ),
+    );
   }
 
   void _selectSection(int index) {
@@ -340,20 +356,10 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
                   : const SizedBox.shrink(),
             ),
           if (wide) const SizedBox(width: 14),
-          PopupMenuButton<ReadingTheme>(
-            tooltip: 'Тема оформления',
-            initialValue: _readingTheme,
-            icon: Icon(_readingTheme.icon, color: _palette.accent),
-            onSelected: (theme) =>
-                _save(() => widget.profile.changeTheme(theme)),
-            itemBuilder: (context) => [
-              for (final theme in ReadingTheme.values)
-                CheckedPopupMenuItem(
-                  value: theme,
-                  checked: theme == _readingTheme,
-                  child: Text(theme.label),
-                ),
-            ],
+          IconButton(
+            tooltip: 'Настройки',
+            onPressed: _openSettings,
+            icon: Icon(Icons.settings_outlined, color: _palette.accent),
           ),
         ],
       ),
