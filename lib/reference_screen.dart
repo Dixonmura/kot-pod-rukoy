@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'brand.dart';
 import 'catalog.dart';
+import 'copy_text_button.dart';
 import 'method_details.dart';
 import 'native_docs.dart';
 import 'offline/library.dart';
@@ -14,6 +15,8 @@ import 'offline/sources.dart';
 import 'profile.dart';
 import 'reading_theme.dart';
 import 'settings_screen.dart';
+
+enum _TransferAction { export, import }
 
 enum _Section {
   reference('Справочник', Icons.menu_book_outlined),
@@ -741,24 +744,39 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
     child: Wrap(
       spacing: 4,
       children: [
-        TextButton.icon(
-          onPressed: () async {
-            try {
-              await Clipboard.setData(
-                ClipboardData(text: widget.profile.value.exportFavorites()),
-              );
-              _notice('Код переноса скопирован');
-            } on PlatformException {
-              _notice('Не удалось скопировать код переноса');
+        CopyTextButton(
+          text: [
+            for (final method in _resultsForCurrentFilters())
+              formatMethodForSharing(method),
+          ].join('\n\n—\n\n'),
+          tooltip: 'Копировать избранное',
+        ),
+        PopupMenuButton<_TransferAction>(
+          tooltip: 'Перенос между устройствами',
+          icon: const Icon(Icons.swap_horiz),
+          onSelected: (action) async {
+            switch (action) {
+              case _TransferAction.export:
+                if (await copyPlainText(
+                  context,
+                  widget.profile.value.exportFavorites(),
+                )) {
+                  _notice('Код переноса скопирован');
+                }
+              case _TransferAction.import:
+                _importFavorites();
             }
           },
-          icon: const Icon(Icons.copy, size: 17),
-          label: const Text('Скопировать для переноса'),
-        ),
-        TextButton.icon(
-          onPressed: _importFavorites,
-          icon: const Icon(Icons.input, size: 17),
-          label: const Text('Импортировать'),
+          itemBuilder: (context) => const [
+            PopupMenuItem(
+              value: _TransferAction.export,
+              child: Text('Копировать код переноса'),
+            ),
+            PopupMenuItem(
+              value: _TransferAction.import,
+              child: Text('Импортировать код переноса'),
+            ),
+          ],
         ),
       ],
     ),

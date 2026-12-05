@@ -15,6 +15,62 @@ void main() {
     Language.values.map((language) => File(language.asset).readAsStringSync()),
   );
 
+  testWidgets('copy buttons provide code and readable favorites', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(390, 860));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final messenger = tester.binding.defaultBinaryMessenger;
+    String? copied;
+    messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+      if (call.method == 'Clipboard.setData') {
+        copied = (call.arguments as Map)['text'] as String?;
+      }
+      return null;
+    });
+    addTearDown(
+      () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
+    );
+    await tester.pumpWidget(
+      App(
+        catalog: Future.value(catalog),
+        openDocs: (_) async => true,
+        initialProfile: LibraryProfile(favorites: ['py.str.split']),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const ValueKey('open-py.str.split')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Копировать пример'));
+    await tester.pumpAndSettle();
+    final method = catalog['py.str.split']!;
+    expect(copied, method.example);
+    await tester.ensureVisible(find.byTooltip('Копировать результат'));
+    await tester.tap(find.byTooltip('Копировать результат'));
+    await tester.pumpAndSettle();
+    expect(copied, method.output);
+    await tester.ensureVisible(find.byTooltip('Копировать карточку'));
+    await tester.tap(find.byTooltip('Копировать карточку'));
+    await tester.pumpAndSettle();
+    expect(copied, contains(method.documentation.toString()));
+    expect(copied, contains(method.summary));
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Избранное'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Копировать избранное'));
+    await tester.pumpAndSettle();
+    expect(copied, startsWith(method.signature));
+    await tester.pump(const Duration(seconds: 2));
+    await tester.tap(find.byTooltip('Перенос между устройствами'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Копировать код переноса'));
+    await tester.pumpAndSettle();
+    expect(LibraryProfile.importFavorites(copied!, catalog), {'py.str.split'});
+  });
+
   testWidgets('mobile search and card stay available offline', (tester) async {
     await tester.binding.setSurfaceSize(const Size(390, 810));
     addTearDown(() => tester.binding.setSurfaceSize(null));

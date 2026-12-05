@@ -1,8 +1,17 @@
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'catalog.dart';
+import 'copy_text_button.dart';
 import 'reading_theme.dart';
+
+String formatMethodForSharing(MethodCard method) => [
+  method.signature,
+  method.summary,
+  method.detail,
+  method.example,
+  method.output,
+  method.documentation.toString(),
+].join('\n\n');
 
 class MethodDetails extends StatelessWidget {
   const MethodDetails({
@@ -42,6 +51,10 @@ class MethodDetails extends StatelessWidget {
                   style: palette.mono(size: 26, weight: FontWeight.w700),
                 ),
               ),
+            ),
+            CopyTextButton(
+              text: formatMethodForSharing(method),
+              tooltip: 'Копировать карточку',
             ),
             ?trailing,
           ],
@@ -103,20 +116,6 @@ class _Example extends StatelessWidget {
   final MethodCard method;
   final ReadingColors palette;
 
-  Future<void> _copy(BuildContext context) async {
-    final notifications = ScaffoldMessenger.of(context);
-    try {
-      await Clipboard.setData(ClipboardData(text: method.example));
-      notifications.showSnackBar(
-        const SnackBar(content: Text('Пример скопирован')),
-      );
-    } on PlatformException {
-      notifications.showSnackBar(
-        const SnackBar(content: Text('Не удалось скопировать пример')),
-      );
-    }
-  }
-
   Widget _code(String text, Color color) => SingleChildScrollView(
     scrollDirection: Axis.horizontal,
     padding: const EdgeInsets.fromLTRB(13, 0, 13, 12),
@@ -146,10 +145,9 @@ class _Example extends StatelessWidget {
                   ),
                 ),
               ),
-              IconButton(
-                onPressed: () => _copy(context),
+              CopyTextButton(
+                text: method.example,
                 tooltip: 'Копировать пример',
-                icon: const Icon(Icons.content_copy_outlined, size: 17),
               ),
             ],
           ),
@@ -157,10 +155,20 @@ class _Example extends StatelessWidget {
         _code(method.example, palette.ink),
         Divider(height: 1, color: palette.codeBorder),
         Padding(
-          padding: const EdgeInsets.fromLTRB(13, 10, 13, 7),
-          child: Text(
-            'Результат',
-            style: TextStyle(color: palette.muted, fontSize: 12),
+          padding: const EdgeInsets.only(left: 13, right: 4),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  'Результат',
+                  style: TextStyle(color: palette.muted, fontSize: 12),
+                ),
+              ),
+              CopyTextButton(
+                text: method.output,
+                tooltip: 'Копировать результат',
+              ),
+            ],
           ),
         ),
         _code(method.output, palette.codeInk),
