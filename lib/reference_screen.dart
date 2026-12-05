@@ -51,6 +51,15 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
   Language? _language = Language.python;
   String? _type = 'str';
   String? _selection;
+  ({
+    Catalog catalog,
+    String query,
+    Language? language,
+    String? type,
+    Set<String>? favorites,
+  })?
+  _previousSearch;
+  List<MethodCard> _visibleMethods = const [];
 
   ReadingColors get _palette =>
       ReadingColors.of(widget.profile.value.theme, widget.profile.value.accent);
@@ -164,8 +173,11 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
   }
 
   void _openMethod(MethodCard method, {required bool wide}) {
-    setState(() => _selection = method.id);
-    if (wide) return;
+    if (wide) {
+      setState(() => _selection = method.id);
+      return;
+    }
+    _selection = method.id;
     _searchFocus.unfocus();
     Navigator.of(context).push(
       MaterialPageRoute<void>(
@@ -186,17 +198,31 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
     );
   }
 
-  @override
-  Widget build(BuildContext context) {
+  List<MethodCard> _resultsForCurrentFilters() {
+    if (_section == _Section.offline) return const [];
     final browsing = _section == _Section.reference;
-    final matches = widget.catalog.search(
+    final search = (
+      catalog: widget.catalog,
       query: browsing ? _query.text : '',
       language: browsing ? _language : null,
       type: browsing ? _type : null,
-      favorites: _section == _Section.favorites
-          ? widget.profile.value.favorites
-          : null,
+      favorites: browsing ? null : widget.profile.value.favorites,
     );
+    if (search != _previousSearch) {
+      _visibleMethods = search.catalog.search(
+        query: search.query,
+        language: search.language,
+        type: search.type,
+        favorites: search.favorites,
+      );
+      _previousSearch = search;
+    }
+    return _visibleMethods;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final matches = _resultsForCurrentFilters();
     final selection = matches
         .where((method) => method.id == _selection)
         .firstOrNull;
@@ -588,6 +614,7 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
     MethodCard? selection,
   }) {
     final favorites = _section == _Section.favorites;
+    final palette = _palette;
     final title = favorites
         ? 'Избранное'
         : _query.text.trim().isNotEmpty
@@ -628,24 +655,23 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
         Expanded(
           child: matches.isEmpty
               ? _emptyResults(favorites: favorites)
-              : ListView.separated(
-                  key: ValueKey((_language, _type, _query.text)),
+              : ListView.builder(
+                  key: PageStorageKey((
+                    _section,
+                    _language,
+                    _type,
+                    _query.text,
+                  )),
                   padding: const EdgeInsets.fromLTRB(16, 1, 16, 16),
                   itemCount: matches.length,
-                  separatorBuilder: (_, _) => const SizedBox(height: 6),
                   itemBuilder: (context, index) {
                     final method = matches[index];
                     return _ResultTile(
                       key: ValueKey(method.id),
                       method: method,
-                      palette: _palette,
+                      palette: palette,
                       selected: method.id == selection?.id,
-                      showClass:
-                          favorites ||
-                          _type == null ||
-                          method.language == Language.java,
                       onOpen: () => _openMethod(method, wide: wide),
-                      onDocs: () => _openLink(method.documentation),
                     );
                   },
                 ),
@@ -835,85 +861,62 @@ class _ResultTile extends StatelessWidget {
     required this.method,
     required this.palette,
     required this.selected,
-    required this.showClass,
     required this.onOpen,
-    required this.onDocs,
   });
 
   final MethodCard method;
   final ReadingColors palette;
   final bool selected;
-  final bool showClass;
   final VoidCallback onOpen;
-  final VoidCallback onDocs;
 
   @override
-  Widget build(BuildContext context) => Material(
-    color: selected ? palette.tint : palette.surface,
-    shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(12),
-      side: BorderSide(color: palette.border),
-    ),
-    clipBehavior: Clip.antiAlias,
-    child: InkWell(
-      onTap: onOpen,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(12, 3, 7, 9),
-        child: Row(
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  TextButton(
-                    onPressed: onDocs,
-                    style: TextButton.styleFrom(
-                      alignment: Alignment.centerLeft,
-                      padding: EdgeInsets.zero,
-                      minimumSize: const Size(10, 39),
-                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Flexible(
-                          child: Text(
-                            method.qualifiedName,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: palette
-                                .mono(size: 15, color: palette.accent)
-                                .copyWith(decoration: TextDecoration.underline),
-                          ),
-                        ),
-                        const SizedBox(width: 5),
-                        const Icon(Icons.open_in_new, size: 13),
-                      ],
-                    ),
-                  ),
-                  Text(
-                    method.summary,
-                    style: TextStyle(color: palette.muted, fontSize: 13),
-                  ),
-                  if (showClass && method.language == Language.java) ...[
-                    const SizedBox(height: 4),
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: 6),
+    child: Material(
+      color: selected ? palette.tint : palette.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: BorderSide(color: palette.border),
+      ),
+      child: InkWell(
+        key: ValueKey('open-${method.id}'),
+        borderRadius: BorderRadius.circular(12),
+        onTap: onOpen,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(13, 10, 12, 11),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
                     Text(
-                      method.signature,
+                      method.qualifiedName,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: palette.mono(size: 11, color: palette.muted),
+                      style: palette.mono(size: 15, weight: FontWeight.w700),
                     ),
+                    const SizedBox(height: 4),
+                    Text(
+                      method.summary,
+                      style: TextStyle(color: palette.muted, fontSize: 13),
+                    ),
+                    if (method.language == Language.java) ...[
+                      const SizedBox(height: 4),
+                      Text(
+                        method.signature,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: palette.mono(size: 11, color: palette.muted),
+                      ),
+                    ],
                   ],
-                ],
+                ),
               ),
-            ),
-            IconButton(
-              key: ValueKey('open-${method.id}'),
-              tooltip: 'Открыть карточку ${method.qualifiedName}',
-              onPressed: onOpen,
-              icon: Icon(Icons.chevron_right, color: palette.accent),
-            ),
-          ],
+              const SizedBox(width: 8),
+              Icon(Icons.chevron_right, color: palette.accent),
+            ],
+          ),
         ),
       ),
     ),

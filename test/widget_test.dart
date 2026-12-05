@@ -33,13 +33,49 @@ void main() {
     final search = find.byKey(const ValueKey('catalog-search'));
     await tester.enterText(search, 'str.split');
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('open-py.str.split')));
+    await tester.tap(
+      find.descendant(
+        of: find.byKey(const ValueKey('open-py.str.split')),
+        matching: find.text('str.split'),
+      ),
+    );
     await tester.pumpAndSettle();
     expect(find.text('Карточка метода'), findsOneWidget);
+    expect(opened, isEmpty);
     expect(find.text('Результат'), findsOneWidget);
     await tester.tap(find.text('Официальная документация'));
     expect(opened.single.fragment, 'str.split');
   });
+
+  testWidgets(
+    'method list keeps its position across navigation and scrolls back',
+    (tester) async {
+      await tester.binding.setSurfaceSize(const Size(390, 660));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await tester.pumpWidget(
+        App(catalog: Future.value(catalog), openDocs: (_) async => true),
+      );
+      await tester.pumpAndSettle();
+
+      final list = find.byType(ListView);
+      ScrollableState scroll() => tester.state(
+        find.descendant(of: list, matching: find.byType(Scrollable)).first,
+      );
+      await tester.drag(list, const Offset(0, -430));
+      await tester.pumpAndSettle();
+      final position = scroll().position.pixels;
+      expect(position, greaterThan(200));
+
+      await tester.tap(find.text('Избранное'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Справочник'));
+      await tester.pumpAndSettle();
+      expect(scroll().position.pixels, closeTo(position, 1));
+      await tester.drag(list, const Offset(0, 600));
+      await tester.pumpAndSettle();
+      expect(scroll().position.pixels, 0);
+    },
+  );
 
   testWidgets('desktop keeps the list and selected overload together', (
     tester,
