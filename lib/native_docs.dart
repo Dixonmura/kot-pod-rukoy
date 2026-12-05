@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 
 import 'downloads.dart';
+import 'github_project.dart';
 import 'offline/sources.dart';
 
 typedef DocumentationOpener = Future<bool> Function(Uri uri);
@@ -28,7 +29,8 @@ Future<bool> openDocumentation(Uri uri) async {
   final oracleArchive =
       uri.host == 'www.oracle.com' &&
       uri.path == '/java/technologies/javase-jdk21-doc-downloads.html';
-  if (!isHttpsSource(uri) || (!trustedHost && !oracleArchive)) {
+  if (!isHttpsSource(uri) ||
+      (!trustedHost && !oracleArchive && !allowsGithubReleasePage(uri))) {
     return false;
   }
   if (Platform.isAndroid) {

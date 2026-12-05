@@ -16,6 +16,14 @@ class DownloadError implements Exception {
   String toString() => message;
 }
 
+class HttpDownloadError extends DownloadError {
+  HttpDownloadError(this.statusCode, {this.rateLimited = false})
+    : super('Сервер ответил HTTP $statusCode.');
+
+  final int statusCode;
+  final bool rateLimited;
+}
+
 class Downloads {
   const Downloads({this.client = HttpClient.new});
   final HttpClient Function() client;
@@ -25,6 +33,14 @@ class Downloads {
     required bool Function(Uri) allow,
     int limit = 4 * mib,
     String accept = 'application/json',
+  }) async =>
+      jsonDecode(await text(uri, allow: allow, limit: limit, accept: accept));
+
+  Future<String> text(
+    Uri uri, {
+    required bool Function(Uri) allow,
+    int limit = 4 * mib,
+    String accept = 'text/plain',
   }) async {
     final http = client()..connectionTimeout = _networkTimeout;
     try {
@@ -39,7 +55,7 @@ class Downloads {
         }
         bytes.addAll(chunk);
       }
-      return jsonDecode(utf8.decode(bytes));
+      return utf8.decode(bytes);
     } finally {
       http.close(force: true);
     }
@@ -132,7 +148,13 @@ class Downloads {
         uri = uri.resolve(redirect);
         continue;
       }
-      throw DownloadError('Сервер ответил HTTP ${response.statusCode}.');
+      throw HttpDownloadError(
+        response.statusCode,
+        rateLimited:
+            response.statusCode == 429 ||
+            response.headers.value('x-ratelimit-remaining') == '0' ||
+            response.headers.value('retry-after') != null,
+      );
     }
     throw const DownloadError('Слишком много перенаправлений при загрузке.');
   }

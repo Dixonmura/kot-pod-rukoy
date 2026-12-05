@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:material_ui/material_ui.dart';
 
 import '../downloads.dart';
+import '../github_project.dart';
+import '../native_docs.dart';
 import 'native_install.dart';
 import 'update_service.dart';
 
@@ -79,7 +81,10 @@ class _UpdateScreenState extends State<UpdateScreen> {
   Future<void> _download(AppUpdate update) async {
     final confirmed = await _confirm(
       'Скачать версию ${update.version}?',
-      'Размер файла ${megabytes(update.bytes)}.',
+      switch (update.bytes) {
+        final int bytes => 'Размер файла ${megabytes(bytes)}.',
+        null => 'Размер файла появится при скачивании.',
+      },
       'Скачать',
     );
     if (!confirmed || !mounted) return;
@@ -182,6 +187,14 @@ class _UpdateScreenState extends State<UpdateScreen> {
                     label: const Text('Проверить обновления'),
                   ),
                 ),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton.icon(
+                    onPressed: () => openDocumentation(githubReleases),
+                    icon: const Icon(Icons.open_in_new, size: 17),
+                    label: const Text('Открыть выпуски на GitHub'),
+                  ),
+                ),
                 if (!idle) ...[
                   const SizedBox(height: 12),
                   LinearProgressIndicator(value: _progress),
@@ -203,9 +216,10 @@ class _UpdateScreenState extends State<UpdateScreen> {
                             'Версия ${current.version}',
                             style: Theme.of(context).textTheme.titleMedium,
                           ),
-                          Text(
-                            '${current.prerelease ? 'Предварительный выпуск · ' : ''}${megabytes(current.bytes)}',
-                          ),
+                          if (current.prerelease)
+                            const Text('Предварительный выпуск'),
+                          if (current.bytes case final int bytes)
+                            Text(megabytes(bytes)),
                           const SizedBox(height: 8),
                           Wrap(
                             spacing: 8,

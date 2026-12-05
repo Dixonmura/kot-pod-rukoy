@@ -1,15 +1,23 @@
 import 'dart:io';
 
+import 'package:html/parser.dart' as html;
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
+import 'package:xml/xml.dart';
 
 import '../downloads.dart';
+import '../github_project.dart';
 
-const _repository = '/Dixonmura/kot-pod-rukoy';
-final _releases = Uri.https('api.github.com', '/repos$_repository/releases', {
-  'per_page': '30',
-});
+final _releaseFeed = Uri.https(
+  'github.com',
+  '$githubProjectPath/releases.atom',
+);
+final _releases = Uri.https(
+  'api.github.com',
+  '/repos$githubProjectPath/releases',
+  {'per_page': '30'},
+);
 final _tagPattern = RegExp(
   r'^v(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})(?:-[a-zA-Z0-9]+(?:[.-][a-zA-Z0-9]+)*)?$',
 );
@@ -102,7 +110,7 @@ class AppUpdate {
   final bool prerelease;
   final String filename;
   final Uri url;
-  final int bytes;
+  final int? bytes;
   final String checksum;
 }
 
@@ -128,7 +136,7 @@ AppUpdate? selectUpdate(Object? payload, UpdateDevice device) {
     final name = 'kot-pod-rukoy-$version-${device.target.assetSuffix}';
     final expected = Uri.https(
       'github.com',
-      '$_repository/releases/download/$tag/$name',
+      '$githubProjectPath/releases/download/$tag/$name',
     );
     final assets = release['assets'];
     if (assets is! List) continue;
@@ -173,12 +181,102 @@ class UpdateService {
   final Future<Directory> Function() temporaryDirectory;
 
   Future<AppUpdate?> check(UpdateDevice device) async {
-    final payload = await downloads.json(
-      _releases,
-      accept: 'application/vnd.github+json',
-      allow: (uri) => uri == _releases,
+    try {
+      final payload = await downloads.json(
+        _releases,
+        accept: 'application/vnd.github+json',
+        allow: (uri) => uri == _releases,
+      );
+      return selectUpdate(payload, device);
+    } on HttpDownloadError catch (error) {
+      if (error.statusCode != 403 && error.statusCode != 429) rethrow;
+      try {
+        return await _checkPublishedReleases(device);
+      } on Exception {
+        throw DownloadError(
+          error.rateLimited
+              ? 'GitHub временно ограничил запросы. Попробуй позже или открой список выпусков.'
+              : 'GitHub отклонил запрос (HTTP 403). Открой список выпусков или попробуй через другую сеть.',
+        );
+      }
+    }
+  }
+
+  Future<AppUpdate?> _checkPublishedReleases(UpdateDevice device) async {
+    final feed = await downloads.text(
+      _releaseFeed,
+      allow: (uri) => uri == _releaseFeed,
+      limit: 512 * 1024,
+      accept: 'application/atom+xml',
     );
-    return selectUpdate(payload, device);
+    final document = XmlDocument.parse(feed);
+    if (document.rootElement.name.local != 'feed') {
+      throw const FormatException(
+        'В ответе GitHub отсутствует лента выпусков.',
+      );
+    }
+    final candidates = <String, UpdateVersion>{};
+    final tagPrefix = '$githubProjectPath/releases/tag/';
+    for (final entry in document.rootElement.findElements('entry')) {
+      for (final link in entry.findElements('link')) {
+        if (link.getAttribute('rel') != 'alternate') continue;
+        final address = link.getAttribute('href');
+        if (address == null) continue;
+        final uri = Uri.tryParse(address);
+        if (uri == null ||
+            !isHttpsSource(uri) ||
+            uri.host != 'github.com' ||
+            !uri.path.startsWith(tagPrefix)) {
+          continue;
+        }
+        final tag = uri.path.substring(tagPrefix.length);
+        final version = UpdateVersion.fromTag(tag);
+        if (version != null && version.compareTo(device.version) > 0) {
+          candidates[tag] = version;
+        }
+      }
+    }
+    final ranked = candidates.entries.toList()
+      ..sort((a, b) {
+        final version = b.value.compareTo(a.value);
+        return version != 0 ? version : a.key.compareTo(b.key);
+      });
+    for (final candidate in ranked.take(10)) {
+      final tag = candidate.key;
+      final version = candidate.value;
+      final name = 'kot-pod-rukoy-$version-${device.target.assetSuffix}';
+      final address = githubReleases.replace(
+        path: '${githubReleases.path}/expanded_assets/$tag',
+      );
+      final url = githubReleases.replace(
+        path: '${githubReleases.path}/download/$tag/$name',
+      );
+      final assets = await downloads.text(
+        address,
+        allow: (uri) => uri == address,
+        limit: 512 * 1024,
+        accept: 'text/html',
+      );
+      for (final row in html.parseFragment(assets).querySelectorAll('li')) {
+        final matching = row
+            .querySelectorAll('a[href]')
+            .any((link) => address.resolve(link.attributes['href']!) == url);
+        if (!matching) continue;
+        final value = row.querySelector('clipboard-copy')?.attributes['value'];
+        final digest = value == null ? null : _digestPattern.firstMatch(value);
+        if (digest != null) {
+          return AppUpdate(
+            version: version,
+            prerelease: tag.contains('-'),
+            filename: name,
+            url: url,
+            bytes: null,
+            checksum: digest[1]!.toLowerCase(),
+          );
+        }
+      }
+    }
+    return null;
   }
 
   Future<File> download(AppUpdate update, {DownloadProgress? progress}) async {
@@ -210,6 +308,6 @@ class UpdateService {
 
   Future<bool> _matches(File file, AppUpdate update) async =>
       await file.exists() &&
-      await file.length() == update.bytes &&
+      (update.bytes == null || await file.length() == update.bytes) &&
       await fileSha256(file) == update.checksum;
 }

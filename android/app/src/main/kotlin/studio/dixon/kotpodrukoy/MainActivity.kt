@@ -130,7 +130,10 @@ class MainActivity : FlutterActivity() {
         )
         val oracleArchive = uri.host == "www.oracle.com" &&
             uri.path == "/java/technologies/javase-jdk21-doc-downloads.html"
+        val releases = uri.host == "github.com" &&
+            uri.path == "/Dixonmura/kot-pod-rukoy/releases" &&
+            uri.query == null && uri.fragment == null
         return uri.scheme == "https" && uri.userInfo == null &&
-            (uri.port == -1 || uri.port == 443) && (documentation || oracleArchive)
+            (uri.port == -1 || uri.port == 443) && (documentation || oracleArchive || releases)
     }
 }

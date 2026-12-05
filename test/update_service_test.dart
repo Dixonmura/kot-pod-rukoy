@@ -34,6 +34,46 @@ Map<String, dynamic> release(
 }
 
 void main() {
+  test('403 falls back to published releases and reads the checksum', () async {
+    final downloads = _RejectedApi();
+    final service = UpdateService(downloads: downloads);
+    final update = await service.check(
+      const UpdateDevice(
+        version: UpdateVersion(0, 1, 0),
+        target: UpdateTarget.androidTest,
+      ),
+    );
+    expect(update?.version.toString(), '0.1.1');
+    expect(update?.prerelease, isTrue);
+    expect(update?.filename, 'kot-pod-rukoy-0.1.1-android-test.apk');
+    expect(update?.checksum, 'a' * 64);
+    expect(downloads.publicRequests, 2);
+  });
+
+  final fixtures = Platform.environment['KOT_GITHUB_FIXTURES'];
+  if (fixtures != null) {
+    test('403 fallback parses the actual published project files', () async {
+      final downloads = _RejectedApi(fixtures: fixtures);
+      final update = await UpdateService(downloads: downloads).check(
+        const UpdateDevice(
+          version: UpdateVersion(0, 1, 0),
+          target: UpdateTarget.androidTest,
+        ),
+      );
+      final api = jsonDecode(await File('$fixtures/api').readAsString());
+      final published = selectUpdate(
+        api,
+        const UpdateDevice(
+          version: UpdateVersion(0, 1, 0),
+          target: UpdateTarget.androidTest,
+        ),
+      );
+      expect(update?.url, published?.url);
+      expect(update?.checksum, published?.checksum);
+      expect(update, isNotNull);
+    });
+  }
+
   const device = UpdateDevice(
     version: UpdateVersion(0, 1, 1),
     target: UpdateTarget.androidTest,
@@ -97,6 +137,51 @@ void main() {
     expect(fixture.calls, 2);
     expect(await path.readAsBytes(), data);
   });
+}
+
+class _RejectedApi extends Downloads {
+  _RejectedApi({this.fixtures});
+
+  final String? fixtures;
+  int publicRequests = 0;
+
+  @override
+  Future<Object?> json(
+    Uri uri, {
+    required bool Function(Uri) allow,
+    int limit = 4 * mib,
+    String accept = 'application/json',
+  }) async {
+    throw HttpDownloadError(403, rateLimited: true);
+  }
+
+  @override
+  Future<String> text(
+    Uri uri, {
+    required bool Function(Uri) allow,
+    int limit = 4 * mib,
+    String accept = 'text/plain',
+  }) async {
+    publicRequests++;
+    expect(allow(uri), isTrue);
+    expect(allow(Uri.https('unrelated.example', uri.path)), isFalse);
+    const repo = '/Dixonmura/kot-pod-rukoy/releases';
+    const tag = 'v0.1.1-test';
+    final isFeed = uri.path.endsWith('.atom');
+    if (fixtures case final String path) {
+      return File('$path/${isFeed ? 'atom' : 'assets'}').readAsString();
+    }
+    if (isFeed) {
+      return '''
+        <feed xmlns="http://www.w3.org/2005/Atom">
+          <entry><link rel="alternate" href="https://github.com$repo/tag/$tag"/></entry>
+        </feed>
+      ''';
+    }
+    expect(uri.path, '$repo/expanded_assets/$tag');
+    final apk = '$repo/download/$tag/kot-pod-rukoy-0.1.1-android-test.apk';
+    return '<ul><li><a href="$apk">APK</a><clipboard-copy value="sha256:${'a' * 64}"></clipboard-copy></li></ul>';
+  }
 }
 
 class _FixtureDownloads extends Downloads {
