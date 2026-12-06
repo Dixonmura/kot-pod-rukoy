@@ -16,6 +16,11 @@ import 'search.dart';
 import 'sources.dart';
 import 'storage.dart';
 
+typedef DocumentationPageOpener = void Function(
+  InstalledDocumentation document,
+  DocumentationLocation location,
+);
+
 void openLocalPage(
   BuildContext context,
   InstalledDocumentation document,

@@ -16,6 +16,7 @@ void openLibrarySearch(
   void Function(Uri) openLink, {
   String query = '',
   DocumentationSource? selected,
+  DocumentationPageOpener? onOpenPage,
 }) {
   Navigator.of(context).push(
     MaterialPageRoute<void>(
@@ -24,6 +25,7 @@ void openLibrarySearch(
         openLink: openLink,
         query: query,
         selected: selected,
+        onOpenPage: onOpenPage,
       ),
     ),
   );
@@ -36,12 +38,14 @@ class LibrarySearchScreen extends StatefulWidget {
     required this.openLink,
     this.query = '',
     this.selected,
+    this.onOpenPage,
   });
 
   final DocumentationLibrary library;
   final void Function(Uri) openLink;
   final String query;
   final DocumentationSource? selected;
+  final DocumentationPageOpener? onOpenPage;
 
   @override
   State<LibrarySearchScreen> createState() => _LibrarySearchScreenState();
@@ -88,6 +92,18 @@ class _LibrarySearchScreenState extends State<LibrarySearchScreen> {
     setState(() => _results = _search());
   }
 
+  void _openPage(
+    InstalledDocumentation document,
+    DocumentationLocation location,
+  ) {
+    if (widget.onOpenPage case final DocumentationPageOpener open) {
+      Navigator.of(context).pop();
+      open(document, location);
+    } else {
+      openLocalPage(context, document, location, widget.openLink);
+    }
+  }
+
   @override
   void dispose() {
     _debounce?.cancel();
@@ -132,7 +148,7 @@ class _LibrarySearchScreenState extends State<LibrarySearchScreen> {
                       items: [
                         DropdownMenuItem(
                           value: '',
-                          child: Text(context.tr('All downloaded libraries')),
+                          child: Text(context.tr('All installed libraries')),
                         ),
                         for (final doc in widget.library.installed)
                           DropdownMenuItem(
@@ -161,11 +177,9 @@ class _LibrarySearchScreenState extends State<LibrarySearchScreen> {
                                 title: Text(doc.source.label),
                                 subtitle: Text(context.tr('Table of contents')),
                                 trailing: const Icon(Icons.chevron_right),
-                                onTap: () => openLocalPage(
-                                  context,
+                                onTap: () => _openPage(
                                   doc,
                                   DocumentationLocation(doc.home),
-                                  widget.openLink,
                                 ),
                               ),
                         ],
@@ -214,12 +228,8 @@ class _LibrarySearchScreenState extends State<LibrarySearchScreen> {
                                   '${hit.document.source.label} · ${context.tr(hit.entry.context)}',
                                 ),
                                 trailing: const Icon(Icons.chevron_right),
-                                onTap: () => openLocalPage(
-                                  context,
-                                  hit.document,
-                                  hit.entry.location,
-                                  widget.openLink,
-                                ),
+                                onTap: () =>
+                                    _openPage(hit.document, hit.entry.location),
                               );
                             },
                           );

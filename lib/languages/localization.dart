@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'library_labels.dart';
 import 'packs.dart';
 
 class KotLocalization extends InheritedWidget {
@@ -34,7 +35,11 @@ extension KotText on BuildContext {
   };
 
   String tr(String source, [Map<String, Object> values = const {}]) {
-    final text = _localization?.interface?.interface[source] ?? source;
+    final pack = _localization?.interface;
+    final text =
+        pack?.interface[source] ??
+        bundledLibraryLabels[pack?.language]?[source] ??
+        source;
     if (values.isEmpty) return text;
     return text.replaceAllMapped(_placeholder, (match) {
       return values[match[1]]?.toString() ?? match[0]!;

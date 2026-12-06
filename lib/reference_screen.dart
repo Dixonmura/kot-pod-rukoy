@@ -314,7 +314,7 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
             SizedBox(width: 218, child: _rail()),
             VerticalDivider(width: 1, color: _palette.border),
             if (_section == _Section.offline)
-              Expanded(child: _offline())
+              Expanded(child: _offline(wide: true))
             else ...[
               Expanded(
                 flex: 9,
@@ -930,8 +930,8 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
     }
   }
 
-  Widget _offline() =>
-      LibraryPanel(library: widget.library, openLink: _openLink);
+  Widget _offline({bool wide = false}) =>
+      LibraryPanel(library: widget.library, openLink: _openLink, wide: wide);
 
   VoidCallback? _offlineMethod(MethodCard method) {
     final source = DocumentationSource.forLanguage(method.language);

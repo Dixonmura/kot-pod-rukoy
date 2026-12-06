@@ -42,7 +42,9 @@ class DocumentationLibrary extends ChangeNotifier {
   bool get busy => _preparing || _activity != null;
   String? get loadError => _loadError;
   LibraryActivity? get activity => _activity;
-  Iterable<InstalledDocumentation> get installed => _documents.values;
+  Iterable<InstalledDocumentation> get installed => documentationSources
+      .map((source) => this[source])
+      .whereType<InstalledDocumentation>();
   InstalledDocumentation? operator [](DocumentationSource source) =>
       _documents[source.id];
 

@@ -1,15 +1,20 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kotpodrukoy/downloads.dart';
 import 'package:kotpodrukoy/offline/library.dart';
+import 'package:kotpodrukoy/offline/reader.dart';
+import 'package:kotpodrukoy/offline/sources.dart';
+import 'package:kotpodrukoy/offline/storage.dart';
 import 'package:kotpodrukoy/catalog.dart';
 import 'package:kotpodrukoy/main.dart';
 import 'package:kotpodrukoy/profile.dart';
 import 'package:kotpodrukoy/reading_theme.dart';
 import 'package:kotpodrukoy/search_layout.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:path/path.dart' as p;
 
 void main() {
   final catalog = Catalog.fromPacks(
@@ -277,8 +282,15 @@ void main() {
 
     for (final language in Language.values) {
       final openArchive = find.byKey(ValueKey('archive-${language.name}'));
-      await tester.ensureVisible(openArchive);
+      await tester.scrollUntilVisible(
+        openArchive,
+        120,
+        scrollable: _libraryScroll,
+        continuous: true,
+      );
+      await tester.pumpAndSettle();
       await tester.tap(openArchive);
+      await tester.pumpAndSettle();
     }
     expect(links.map((uri) => uri.toString()), [
       'https://docs.python.org/3.12/download.html',
@@ -341,8 +353,9 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Offline'));
     await tester.pumpAndSettle();
-    expect(find.text('Needs ≈ 180 MiB'), findsOneWidget);
     final download = find.byKey(const ValueKey('download-python'));
+    await tester.scrollUntilVisible(download, 200, scrollable: _libraryScroll);
+    expect(find.text('Needs ≈ 180 MiB'), findsOneWidget);
     await tester.tap(download);
     await tester.pumpAndSettle();
     expect(find.text('Download Python 3.12 documentation?'), findsOneWidget);
@@ -351,4 +364,113 @@ void main() {
     await tester.pumpAndSettle();
     expect(requests, 0);
   });
+
+  testWidgets('six libraries share navigation on mobile and wide screens', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(390, 810));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final sources = [
+      ...bundledDocumentationSources,
+      ...documentationSources
+          .where((source) => source.bundledAsset == null)
+          .take(3),
+    ];
+    final root = (await tester.runAsync(
+      () => Directory.systemTemp.createTemp('kot-six-libraries-'),
+    ))!;
+    addTearDown(() => root.delete(recursive: true));
+    final library = DocumentationLibrary(directory: () async => root);
+    await tester.runAsync(() async {
+      for (final source in sources) {
+        final target = Directory(
+          p.join(root.path, 'offline-docs', directoryKey(source.id)),
+        );
+        final content = documentationFile(target, source.defaultHome);
+        await content.parent.create(recursive: true);
+        await content.writeAsString(
+          '<main><p>${source.label} reference</p></main>',
+        );
+        await File(p.join(target.path, 'manifest.json')).writeAsString(
+          jsonEncode({
+            'home': source.defaultHome,
+            'format': source.format.name,
+            'bytes': 48,
+          }),
+        );
+      }
+      await library.initialize();
+    });
+    await tester.pumpWidget(
+      App(
+        catalog: Future.value(catalog),
+        openDocs: (_) async => true,
+        library: library,
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Offline'));
+    await tester.pumpAndSettle();
+    expect(find.byType(NavigationDestination), findsNWidgets(3));
+    expect(find.text('Git and terminal'), findsOneWidget);
+
+    await tester.tap(find.text('Search libraries'));
+    await tester.pumpAndSettle();
+    final picker = tester.widget<DropdownButton<String>>(
+      find.byType(DropdownButton<String>),
+    );
+    expect(picker.items!.map((item) => item.value), [
+      '',
+      ...sources.map((source) => source.id),
+    ]);
+    expect(find.text('All installed libraries'), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+
+    final sixth = find.byKey(ValueKey('open-library-${sources.last.id}'));
+    await tester.scrollUntilVisible(sixth, 160, scrollable: _libraryScroll);
+    await tester.pumpAndSettle();
+    expect(sixth.hitTestable(), findsOneWidget);
+    final position = tester
+        .state<ScrollableState>(_libraryScroll)
+        .position
+        .pixels;
+    expect(position, greaterThan(0));
+    await tester.tap(sixth);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 350));
+    expect(find.byType(DocumentationReader), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(
+      tester.state<ScrollableState>(_libraryScroll).position.pixels,
+      closeTo(position, 1),
+    );
+
+    await tester.binding.setSurfaceSize(const Size(1280, 760));
+    await tester.pumpAndSettle();
+    expect(find.text('Select a library from the list'), findsOneWidget);
+    await tester.scrollUntilVisible(sixth, 160, scrollable: _libraryScroll);
+    await tester.pumpAndSettle();
+    expect(sixth.hitTestable(), findsOneWidget);
+    await tester.tap(sixth);
+    await tester.pump();
+    final reader = find.byType(DocumentationReader);
+    expect(reader, findsOneWidget);
+    expect(
+      tester.widget<DocumentationReader>(reader).document.source,
+      sources.last,
+    );
+    expect(
+      tester.getRect(reader).left,
+      greaterThanOrEqualTo(tester.getRect(_libraryList).right),
+    );
+    expect(tester.takeException(), isNull);
+  });
 }
+
+final _libraryList = find.byKey(const PageStorageKey('offline-library-list'));
+final _libraryScroll = find.descendant(
+  of: _libraryList,
+  matching: find.byType(Scrollable),
+);

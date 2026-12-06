@@ -9,24 +9,152 @@ import 'reader.dart';
 import 'search.dart';
 import 'search_screen.dart';
 import 'sources.dart';
+import 'storage.dart';
 
-class LibraryPanel extends StatelessWidget {
+class LibraryPanel extends StatefulWidget {
   const LibraryPanel({
     super.key,
     required this.library,
     required this.openLink,
+    this.wide = false,
   });
 
   final DocumentationLibrary? library;
   final void Function(Uri) openLink;
+  final bool wide;
+
+  @override
+  State<LibraryPanel> createState() => _LibraryPanelState();
+}
+
+class _LibraryPanelState extends State<LibraryPanel> {
+  ({InstalledDocumentation document, DocumentationLocation location})? _page;
+  int _readerRevision = 0;
+
+  void _openPage(
+    InstalledDocumentation document,
+    DocumentationLocation location,
+  ) {
+    if (!mounted) return;
+    if (!widget.wide) {
+      openLocalPage(context, document, location, widget.openLink);
+      return;
+    }
+    setState(() {
+      _page = (document: document, location: location);
+      _readerRevision++;
+    });
+  }
+
+  void _openContents(InstalledDocumentation document) =>
+      _openPage(document, DocumentationLocation(document.home));
+
+  void _search([DocumentationSource? selection]) => openLibrarySearch(
+    context,
+    widget.library!,
+    widget.openLink,
+    selected: selection,
+    onOpenPage: widget.wide ? _openPage : null,
+  );
 
   @override
   Widget build(BuildContext context) {
-    final storage = library;
+    final storage = widget.library;
     return ListenableBuilder(
       listenable: storage ?? const AlwaysStoppedAnimation(false),
-      builder: (context, child) => ListView(
-        padding: const EdgeInsets.all(16),
+      builder: (context, child) {
+        final page = _page;
+        final active =
+            page != null &&
+                identical(storage?[page.document.source], page.document)
+            ? page
+            : null;
+        final catalog = _catalog(
+          context,
+          storage,
+          selected: widget.wide ? active?.document.source : null,
+        );
+        if (!widget.wide) return catalog;
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SizedBox(width: 340, child: catalog),
+            const VerticalDivider(width: 1),
+            Expanded(
+              child: active == null
+                  ? Center(
+                      child: Text(context.tr('Select a library from the list')),
+                    )
+                  : Navigator(
+                      key: ValueKey(_readerRevision),
+                      onGenerateRoute: (settings) => MaterialPageRoute<void>(
+                        settings: settings,
+                        builder: (context) => DocumentationReader(
+                          document: active.document,
+                          location: active.location,
+                          openLink: widget.openLink,
+                        ),
+                      ),
+                    ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _catalog(
+    BuildContext context,
+    DocumentationLibrary? storage, {
+    required DocumentationSource? selected,
+  }) {
+    final others = documentationSources.where(
+      (source) => source.bundledAsset == null,
+    );
+    final installed = others.where((source) => storage?[source] != null);
+    final available = others.where((source) => storage?[source] == null);
+    final rows = <Object>[
+      'Git and terminal',
+      ...bundledDocumentationSources,
+      if (installed.isNotEmpty) ...['Installed libraries', ...installed],
+      if (available.isNotEmpty) ...['Available to download', ...available],
+    ];
+    return ListView.builder(
+      key: const PageStorageKey('offline-library-list'),
+      primary: false,
+      padding: const EdgeInsets.all(16),
+      itemCount: rows.length + 1,
+      itemBuilder: (context, index) {
+        if (index == 0) return _catalogHeader(context, storage);
+        return switch (rows[index - 1]) {
+          final DocumentationSource source => _LibraryCard(
+            key: ValueKey(source.id),
+            source: source,
+            library: storage,
+            selected: source == selected,
+            openContents: _openContents,
+            searchDocument: _search,
+            openLink: widget.openLink,
+          ),
+          final String heading => Padding(
+            padding: const EdgeInsets.fromLTRB(5, 16, 5, 5),
+            child: Semantics(
+              header: true,
+              child: Text(
+                context.tr(heading),
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+            ),
+          ),
+          _ => const SizedBox.shrink(),
+        };
+      },
+    );
+  }
+
+  Widget _catalogHeader(BuildContext context, DocumentationLibrary? storage) =>
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             context.tr('Offline libraries'),
@@ -38,6 +166,12 @@ class LibraryPanel extends StatelessWidget {
               'Download a library to read and search it on this device without internet access.',
             ),
           ),
+          if (storage?.preparing ?? false) ...[
+            const SizedBox(height: 10),
+            Text(context.tr('Preparing documents…')),
+            const SizedBox(height: 5),
+            const LinearProgressIndicator(),
+          ],
           if (storage?.loadError case final String error)
             ListTile(
               title: Text(context.tr(error)),
@@ -47,32 +181,31 @@ class LibraryPanel extends StatelessWidget {
               ),
             ),
           if (storage?.installed.isNotEmpty ?? false)
-            Align(
-              alignment: Alignment.centerLeft,
-              child: TextButton.icon(
-                icon: const Icon(Icons.search),
-                label: Text(context.tr('Search libraries')),
-                onPressed: () => openLibrarySearch(context, storage!, openLink),
-              ),
+            TextButton.icon(
+              icon: const Icon(Icons.search),
+              label: Text(context.tr('Search libraries')),
+              onPressed: _search,
             ),
-          const SizedBox(height: 10),
-          for (final source in documentationSources)
-            _LibraryCard(source: source, library: storage, openLink: openLink),
         ],
-      ),
-    );
-  }
+      );
 }
 
 class _LibraryCard extends StatelessWidget {
   const _LibraryCard({
+    super.key,
     required this.source,
     required this.library,
+    required this.selected,
+    required this.openContents,
+    required this.searchDocument,
     required this.openLink,
   });
 
   final DocumentationSource source;
   final DocumentationLibrary? library;
+  final bool selected;
+  final ValueChanged<InstalledDocumentation> openContents;
+  final ValueChanged<DocumentationSource> searchDocument;
   final void Function(Uri) openLink;
 
   Future<bool> _confirm(
@@ -171,7 +304,9 @@ class _LibraryCard extends StatelessWidget {
         'language': source.label,
       }),
       description: context.tr(
-        'The downloaded documentation will be removed from this device.',
+        source.bundledAsset == null
+            ? 'The downloaded documentation will be removed from this device.'
+            : 'The installed copy will be removed from this device.',
       ),
       action: context.tr('Remove'),
     );
@@ -199,6 +334,7 @@ class _LibraryCard extends StatelessWidget {
               }),
     };
     return Card(
+      color: selected ? scheme.surfaceContainer : null,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(13, 8, 8, 5),
         child: Column(
@@ -207,18 +343,28 @@ class _LibraryCard extends StatelessWidget {
             Row(
               children: [
                 Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        source.label,
-                        style: Theme.of(context).textTheme.titleMedium,
+                  child: InkWell(
+                    key: ValueKey('open-library-${source.id}'),
+                    onTap: installed == null
+                        ? null
+                        : () => openContents(installed),
+                    borderRadius: BorderRadius.circular(6),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 5),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            source.label,
+                            style: Theme.of(context).textTheme.titleMedium,
+                          ),
+                          Text(
+                            state,
+                            style: TextStyle(color: scheme.onSurfaceVariant),
+                          ),
+                        ],
                       ),
-                      Text(
-                        state,
-                        style: TextStyle(color: scheme.onSurfaceVariant),
-                      ),
-                    ],
+                    ),
                   ),
                 ),
                 if (current == null)
@@ -265,22 +411,12 @@ class _LibraryCard extends StatelessWidget {
               children: [
                 if (installed != null) ...[
                   TextButton.icon(
-                    onPressed: () => openLocalPage(
-                      context,
-                      installed,
-                      DocumentationLocation(installed.home),
-                      openLink,
-                    ),
+                    onPressed: () => openContents(installed),
                     icon: const Icon(Icons.menu_book_outlined, size: 17),
                     label: Text(context.tr('Table of contents')),
                   ),
                   TextButton.icon(
-                    onPressed: () => openLibrarySearch(
-                      context,
-                      library!,
-                      openLink,
-                      selected: source,
-                    ),
+                    onPressed: () => searchDocument(source),
                     icon: const Icon(Icons.search, size: 17),
                     label: Text(context.tr('Search')),
                   ),
