@@ -29,6 +29,9 @@ class UpdateScreen extends StatefulWidget {
 enum _UpdateOperation { check, download, install }
 
 class _UpdateScreenState extends State<UpdateScreen> {
+  static const _permissionInstructions =
+      'Android requires permission to install from this app. Grant permission, then return and tap Install.';
+
   late final _device = widget.device();
   AppUpdate? _update;
   File? _file;
@@ -157,9 +160,7 @@ class _UpdateScreenState extends State<UpdateScreen> {
       setState(() {
         _permission = result == InstallRequest.permissionRequired;
         _status = _permission
-            ? context.tr(
-                'Android requires permission to install from this app. Grant permission, then return and tap Install.',
-              )
+            ? null
             : context.tr('The system installer is open.');
       });
     });
@@ -169,6 +170,7 @@ class _UpdateScreenState extends State<UpdateScreen> {
   Widget build(BuildContext context) {
     final current = _update;
     final idle = _operation == null;
+    final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(title: Text(context.tr('Updates'))),
       body: SafeArea(
@@ -187,7 +189,7 @@ class _UpdateScreenState extends State<UpdateScreen> {
                         : context.tr('Installed version {version}', {
                             'version': snapshot.data!.version,
                           }),
-                    style: Theme.of(context).textTheme.titleLarge,
+                    style: theme.textTheme.titleLarge,
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -230,40 +232,43 @@ class _UpdateScreenState extends State<UpdateScreen> {
                             context.tr('Version {version}', {
                               'version': current.version,
                             }),
-                            style: Theme.of(context).textTheme.titleMedium,
+                            style: theme.textTheme.titleMedium,
                           ),
                           if (current.prerelease)
                             Text(context.tr('Pre-release')),
                           if (current.bytes case final int bytes)
                             Text(megabytes(bytes)),
                           const SizedBox(height: 8),
-                          Wrap(
-                            spacing: 8,
-                            runSpacing: 4,
-                            children: [
-                              if (_permission)
-                                OutlinedButton(
-                                  onPressed: idle
-                                      ? () => _run(
-                                          _UpdateOperation.install,
-                                          openInstallPermission,
-                                        )
-                                      : null,
-                                  child: Text(context.tr('Android permission')),
-                                ),
-                              FilledButton(
-                                onPressed: !idle
-                                    ? null
-                                    : _file == null
-                                    ? () => _download(current)
-                                    : _install,
-                                child: Text(
-                                  _file == null
-                                      ? context.tr('Download')
-                                      : context.tr('Install'),
-                                ),
+                          if (_permission) ...[
+                            OutlinedButton(
+                              onPressed: idle
+                                  ? () => _run(
+                                      _UpdateOperation.install,
+                                      openInstallPermission,
+                                    )
+                                  : null,
+                              child: Text(context.tr('Android permission')),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              '(${context.tr(_permissionInstructions)})',
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: theme.colorScheme.onSurfaceVariant,
                               ),
-                            ],
+                            ),
+                            const SizedBox(height: 14),
+                          ],
+                          FilledButton(
+                            onPressed: !idle
+                                ? null
+                                : _file == null
+                                ? () => _download(current)
+                                : _install,
+                            child: Text(
+                              _file == null
+                                  ? context.tr('Download')
+                                  : context.tr('Install'),
+                            ),
                           ),
                         ],
                       ),
