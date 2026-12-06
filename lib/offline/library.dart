@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
@@ -22,18 +23,23 @@ class DocumentationLibrary extends ChangeNotifier {
   DocumentationLibrary({
     this.directory = getApplicationSupportDirectory,
     this.downloads = const Downloads(),
+    this.bundledAssets,
   });
 
   final Future<Directory> Function() directory;
   final Downloads downloads;
+  final AssetBundle? bundledAssets;
   final _documents = <String, InstalledDocumentation>{};
   Future<void>? _initializing;
   bool _closed = false;
   LibraryActivity? _activity;
   bool _ready = false;
+  bool _preparing = false;
   String? _loadError;
 
-  bool get ready => _ready;
+  bool get ready => _ready && !_preparing;
+  bool get preparing => _preparing;
+  bool get busy => _preparing || _activity != null;
   String? get loadError => _loadError;
   LibraryActivity? get activity => _activity;
   Iterable<InstalledDocumentation> get installed => _documents.values;
@@ -50,22 +56,61 @@ class DocumentationLibrary extends ChangeNotifier {
 
   Future<void> _initialize() async {
     _loadError = null;
+    _preparing = true;
     try {
       final root = await _root();
-      for (final source in documentationSources) {
-        final doc = await InstalledDocumentation.read(
-          Directory(p.join(root.path, directoryKey(source.id))),
-          source,
-        );
-        if (doc != null) _documents[source.id] = doc;
-      }
+      _notify();
+      await _withLock(root, () async {
+        await _recover(root);
+        _documents.clear();
+        for (final source in documentationSources) {
+          final doc = await InstalledDocumentation.read(
+            Directory(p.join(root.path, directoryKey(source.id))),
+            source,
+          );
+          if (doc != null) _documents[source.id] = doc;
+        }
+        if (bundledAssets case final AssetBundle assets) {
+          await _prepareBundled(root, assets);
+        }
+      });
       _ready = true;
     } on Exception {
       _loadError = 'Could not open library storage.';
-      _initializing = null;
+    } finally {
+      if (_loadError != null) _initializing = null;
+      _preparing = false;
+      _notify();
     }
-    _notify();
   }
+
+  Future<void> _prepareBundled(Directory root, AssetBundle assets) async {
+    for (final source in bundledDocumentationSources) {
+      final marker = _bundledMarker(root, source);
+      try {
+        if (await marker.exists()) continue;
+        if (!_documents.containsKey(source.id)) {
+          await _installIn(root, source, source.format, (target) async {
+            final archive = await assets.load(source.bundledAsset!);
+            await target.writeAsBytes(
+              archive.buffer.asUint8List(
+                archive.offsetInBytes,
+                archive.lengthInBytes,
+              ),
+              flush: true,
+            );
+          });
+        }
+        await marker.create();
+      } on Object {
+        _loadError = 'Could not read the archive contents.';
+      }
+    }
+  }
+
+  // A marker survives library removal and an application upgrade.
+  File _bundledMarker(Directory root, DocumentationSource source) =>
+      File(p.join(root.path, '.bundled-${source.id}'));
 
   Future<void> download(DocumentationSource source) => _install(
     source,
@@ -114,12 +159,31 @@ class DocumentationLibrary extends ChangeNotifier {
     DocumentationSource source,
     DocumentationFormat format,
     Future<void> Function(File target) populate,
-  ) => _run(source, LibraryOperation.download, (root) async {
+  ) => _run(
+    source,
+    LibraryOperation.download,
+    (root) => _installIn(
+      root,
+      source,
+      format,
+      populate,
+      onUnpack: () =>
+          _setActivity(LibraryActivity(source, LibraryOperation.unpack)),
+    ),
+  );
+
+  Future<void> _installIn(
+    Directory root,
+    DocumentationSource source,
+    DocumentationFormat format,
+    Future<void> Function(File target) populate, {
+    VoidCallback? onUnpack,
+  }) async {
     final stage = await root.createTemp('.staging-');
     try {
       final archive = File(p.join(stage.path, 'source'));
       await populate(archive);
-      _setActivity(LibraryActivity(source, LibraryOperation.unpack));
+      onUnpack?.call();
       final prepared = Directory(p.join(stage.path, 'pack'));
       await prepared.create();
       final archivePath = archive.path;
@@ -149,10 +213,13 @@ class DocumentationLibrary extends ChangeNotifier {
     } finally {
       await _cleanup(stage);
     }
-  });
+  }
 
   Future<void> remove(DocumentationSource source) =>
       _run(source, LibraryOperation.remove, (root) async {
+        if (source.bundledAsset != null) {
+          await _bundledMarker(root, source).create();
+        }
         final target = Directory(p.join(root.path, directoryKey(source.id)));
         if (await target.exists()) {
           final trash = await root.createTemp('.staging-');
@@ -171,22 +238,27 @@ class DocumentationLibrary extends ChangeNotifier {
       throw const DownloadError('Wait for the library operation to finish.');
     }
     _setActivity(LibraryActivity(source, operation));
-    RandomAccessFile? lock;
     try {
       await initialize();
       final root = await _root();
-      lock = await File(p.join(root.path, '.library.lock'))
-          .open(mode: FileMode.append);
-      await lock.lock();
-      await _recover(root);
-      await run(root);
+      await _withLock(root, () async {
+        await _recover(root);
+        await run(root);
+      });
     } finally {
-      try {
-        await lock?.close();
-      } finally {
-        _activity = null;
-        _notify();
-      }
+      _activity = null;
+      _notify();
+    }
+  }
+
+  Future<void> _withLock(Directory root, Future<void> Function() action) async {
+    final lock = await File(p.join(root.path, '.library.lock'))
+        .open(mode: FileMode.append);
+    try {
+      await lock.lock();
+      await action();
+    } finally {
+      await lock.close();
     }
   }
 

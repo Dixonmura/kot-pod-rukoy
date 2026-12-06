@@ -94,7 +94,7 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
         builder: (routeContext) => SettingsScreen(
           profile: widget.profile,
           languages: widget.languages,
-          libraryIdle: () => widget.library?.activity == null,
+          libraryIdle: () => !(widget.library?.busy ?? false),
           openLibrary: () {
             Navigator.pop(routeContext);
             _selectSection(_Section.offline.index);

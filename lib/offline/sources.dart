@@ -22,6 +22,7 @@ class DocumentationSource {
     this.checksum,
     this.exactSize,
     this.markdownRoot,
+    this.bundledAsset,
     this.defaultHome = 'index.html',
   });
 
@@ -36,6 +37,7 @@ class DocumentationSource {
   final String? checksum;
   final int? exactSize;
   final String? markdownRoot;
+  final String? bundledAsset;
   final String defaultHome;
 
   Uri get uri => Uri.parse(download);
@@ -74,7 +76,47 @@ const javaDocs = DocumentationSource(
   checksum: '06789da9c12c7767712edaf5088f62af49b37a0757112f2519e311ee354fd686',
 );
 
+const gitDocs = DocumentationSource(
+  id: 'git',
+  label: 'Git',
+  website: 'https://git-scm.com/docs',
+  download: 'https://downloads.devdocs.io/git.tar.gz',
+  format: DocumentationFormat.devDocsTar,
+  edition: 'Git command reference · DevDocs',
+  archiveMiB: 3,
+  freeMiB: 20,
+  bundledAsset: 'assets/offline/git.tar.gz',
+);
+
+const bashDocs = DocumentationSource(
+  id: 'bash',
+  label: 'Bash',
+  website: 'https://www.gnu.org/software/bash/manual/',
+  download: 'https://downloads.devdocs.io/bash.tar.gz',
+  format: DocumentationFormat.devDocsTar,
+  edition: 'GNU Bash manual · DevDocs',
+  archiveMiB: 1,
+  freeMiB: 10,
+  bundledAsset: 'assets/offline/bash.tar.gz',
+);
+
+const powerShellDocs = DocumentationSource(
+  id: 'powershell',
+  label: 'PowerShell 7.6',
+  website: 'https://learn.microsoft.com/powershell/',
+  download: 'https://downloads.devdocs.io/powershell~7.6.tar.gz',
+  format: DocumentationFormat.devDocsTar,
+  edition: 'PowerShell commands and modules · DevDocs',
+  archiveMiB: 3,
+  freeMiB: 20,
+  defaultHome: 'microsoft.powershell.core/about/about.html',
+  bundledAsset: 'assets/offline/powershell.tar.gz',
+);
+
+const bundledDocumentationSources = [gitDocs, bashDocs, powerShellDocs];
+
 const documentationSources = [
+  ...bundledDocumentationSources,
   pythonDocs,
   javaDocs,
   DocumentationSource(
@@ -197,27 +239,6 @@ const documentationSources = [
     edition: 'MDN CSS reference · DevDocs',
     archiveMiB: 5,
     freeMiB: 35,
-  ),
-  DocumentationSource(
-    id: 'bash',
-    label: 'Bash',
-    website: 'https://www.gnu.org/software/bash/manual/',
-    download: 'https://downloads.devdocs.io/bash.tar.gz',
-    format: DocumentationFormat.devDocsTar,
-    edition: 'GNU Bash manual · DevDocs',
-    archiveMiB: 1,
-    freeMiB: 10,
-  ),
-  DocumentationSource(
-    id: 'powershell',
-    label: 'PowerShell 7.6',
-    website: 'https://learn.microsoft.com/powershell/',
-    download: 'https://downloads.devdocs.io/powershell~7.6.tar.gz',
-    format: DocumentationFormat.devDocsTar,
-    edition: 'PowerShell commands and modules · DevDocs',
-    archiveMiB: 3,
-    freeMiB: 20,
-    defaultHome: 'microsoft.powershell.core/about/about.html',
   ),
   DocumentationSource(
     id: 'csharp',

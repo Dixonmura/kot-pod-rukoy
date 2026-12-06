@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:archive/archive.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kotpodrukoy/downloads.dart';
 import 'package:kotpodrukoy/offline/library.dart';
@@ -12,6 +13,75 @@ import 'package:kotpodrukoy/offline/storage.dart';
 import 'package:path/path.dart' as p;
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  test(
+    'built-in packs survive upgrade and honor removal and reinstall',
+    () async {
+      final root = await Directory.systemTemp.createTemp(
+        'kot-bundled-library-',
+      );
+      addTearDown(() => root.delete(recursive: true));
+      final git = await rootBundle.load(gitDocs.bundledAsset!);
+      final downloads = _GitArchiveDownload(
+        git.buffer.asUint8List(git.offsetInBytes, git.lengthInBytes),
+      );
+      DocumentationLibrary open() {
+        final library = DocumentationLibrary(
+          directory: () async => root,
+          bundledAssets: rootBundle,
+          downloads: downloads,
+        );
+        addTearDown(library.dispose);
+        return library;
+      }
+
+      final first = open();
+      await first.initialize();
+      expect(first.ready, isTrue);
+      expect(first.loadError, isNull);
+      expect(
+        first.installed.map((doc) => doc.source),
+        bundledDocumentationSources,
+      );
+      expect(downloads.count, 0);
+
+      for (final (source, query) in [
+        (gitDocs, 'merge'),
+        (bashDocs, 'Shell Expansions'),
+        (powerShellDocs, 'Get-ChildItem'),
+      ]) {
+        final document = first[source]!;
+        final index = await readDocumentationIndex(document);
+        final hits = searchDocumentation({document: index}, query);
+        expect(hits, isNotEmpty);
+        expect(
+          document.content(hits.first.entry.location.path).existsSync(),
+          isTrue,
+        );
+      }
+
+      final removed = first[gitDocs]!;
+      await first.remove(gitDocs);
+      expect(first[gitDocs], isNull);
+      expect(await removed.directory.exists(), isFalse);
+
+      final upgraded = open();
+      await upgraded.initialize();
+      expect(upgraded[gitDocs], isNull);
+      expect(upgraded[bashDocs], isNotNull);
+      expect(upgraded[powerShellDocs], isNotNull);
+      expect(downloads.count, 0);
+      await upgraded.download(gitDocs);
+      expect(upgraded[gitDocs], isNotNull);
+      expect(downloads.count, 1);
+
+      final reopened = open();
+      await reopened.initialize();
+      expect(reopened[gitDocs], isNotNull);
+      expect(downloads.count, 1);
+    },
+  );
   test('pack install, failed replacement, restart and removal', () async {
     final root = await Directory.systemTemp.createTemp('kot-library-test-');
     addTearDown(() => root.delete(recursive: true));
@@ -107,7 +177,7 @@ void main() {
             'swift' => 'swift.zip',
             _ => '${source.id}.tgz',
           };
-          final archive = File(p.join(fixtures, name));
+          final archive = File(source.bundledAsset ?? p.join(fixtures, name));
           if (source.checksum case final String sum) {
             expect(await fileSha256(archive), sum);
           }
@@ -122,6 +192,7 @@ void main() {
             'typescript' => 'Generics',
             'swift' => 'Functions',
             'csharp' => 'Arrays',
+            'git' => 'merge',
             'sql' => 'SELECT',
             _ => entries.first.title,
           };
@@ -157,5 +228,28 @@ void main() {
         timeout: const Timeout(Duration(minutes: 3)),
       );
     }
+  }
+}
+
+class _GitArchiveDownload extends Downloads {
+  _GitArchiveDownload(this.archive);
+  final List<int> archive;
+  int count = 0;
+
+  @override
+  Future<int> save(
+    Uri uri,
+    File target, {
+    required bool Function(Uri) allow,
+    required int limit,
+    String? checksum,
+    int? exactSize,
+    DownloadProgress? progress,
+  }) async {
+    expect(uri, gitDocs.uri);
+    expect(allow(uri), isTrue);
+    count++;
+    await target.writeAsBytes(archive, flush: true);
+    return archive.length;
   }
 }

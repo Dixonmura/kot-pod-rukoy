@@ -24,7 +24,7 @@ Future<void> main() async {
   runApp(
     App(
       catalog: Catalog.load(),
-      library: DocumentationLibrary(),
+      library: DocumentationLibrary(bundledAssets: rootBundle),
       languages: LanguagePacks(),
       openDocs: openDocumentation,
       initialProfile: initialProfile,

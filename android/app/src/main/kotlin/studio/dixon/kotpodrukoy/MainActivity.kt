@@ -126,7 +126,7 @@ class MainActivity : FlutterActivity() {
             "go.dev", "pkg.go.dev", "doc.rust-lang.org", "kotlinlang.org",
             "www.php.net", "docs.ruby-lang.org", "www.postgresql.org",
             "www.gnu.org", "learn.microsoft.com", "docs.swift.org",
-            "www.swift.org", "tc39.es",
+            "www.swift.org", "tc39.es", "git-scm.com",
         )
         val oracleArchive = uri.host == "www.oracle.com" &&
             uri.path == "/java/technologies/javase-jdk21-doc-downloads.html"
