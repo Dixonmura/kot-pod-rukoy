@@ -34,7 +34,7 @@ class ReadingColors {
     required this.ink,
     required this.muted,
     required this.accent,
-    required this.border,
+    required this.baseBorder,
     required this.glow,
     required this.glowEnd,
     required this.codeInk,
@@ -47,7 +47,7 @@ class ReadingColors {
   final Color ink;
   final Color muted;
   final Color accent;
-  final Color border;
+  final Color baseBorder;
   final Color glow;
   final Color glowEnd;
   final Color codeInk;
@@ -72,7 +72,7 @@ class ReadingColors {
       ink: base.ink,
       muted: base.muted,
       accent: isDay ? accent.dayInk : accent.swatch,
-      border: Color.lerp(base.border, accent.swatch, intensity * .5)!,
+      baseBorder: Color.lerp(base.baseBorder, accent.swatch, intensity * .5)!,
       glow: Color.lerp(base.background, accent.swatch, intensity * 1.25)!,
       glowEnd: base.glowEnd,
       codeInk: base.codeInk,
@@ -88,7 +88,7 @@ class ReadingColors {
       ink: Color(0xFF28243A),
       muted: Color(0xFF59536C),
       accent: Color(0xFF594184),
-      border: Color(0xFFE1DAEC),
+      baseBorder: Color(0xFFE1DAEC),
       glow: Color(0xFFE9DFFC),
       glowEnd: Color(0xFFDFEEE9),
       codeInk: Color(0xFF246148),
@@ -101,7 +101,7 @@ class ReadingColors {
       ink: Color(0xFFF8EFFB),
       muted: Color(0xFFD2C4DA),
       accent: Color(0xFFE6CFF8),
-      border: Color(0xFF60516A),
+      baseBorder: Color(0xFF60516A),
       glow: Color(0xFF554056),
       glowEnd: Color(0xFF3B5255),
       codeInk: Color(0xFFBBE6CF),
@@ -114,16 +114,18 @@ class ReadingColors {
       ink: Color(0xFFF0F1FA),
       muted: Color(0xFFC0C5D9),
       accent: Color(0xFFCCC5FF),
-      border: Color(0xFF384054),
+      baseBorder: Color(0xFF384054),
       glow: Color(0xFF262B42),
       glowEnd: Color(0xFF202E36),
       codeInk: Color(0xFFA3D7C5),
     ),
   };
 
-  Color get codeSurface => Color.lerp(surface, accent, .12)!;
+  Color get border => Color.lerp(baseBorder, accent, .09)!;
 
-  Color get codeBorder => Color.lerp(codeSurface, accent, .74)!;
+  Color get codeSurface => Color.lerp(surface, accent, .14)!;
+
+  Color get codeBorder => Color.lerp(codeSurface, accent, .84)!;
 
   LinearGradient get gradient => LinearGradient(
     colors: [glow, tint, glowEnd],
@@ -153,6 +155,12 @@ class ReadingColors {
       colorScheme: colors,
       scaffoldBackgroundColor: background,
       dividerColor: border,
+      cardTheme: CardThemeData(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+          side: BorderSide(color: border),
+        ),
+      ),
       fontFamily: defaultTargetPlatform == TargetPlatform.windows
           ? 'Segoe UI'
           : null,
