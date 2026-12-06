@@ -1,0 +1,903 @@
+{
+  "schema": 1,
+  "language": "bn",
+  "interface": {
+    "{count} cards": "{count}টি কার্ড",
+    "{type} methods": "{type}-এর মেথড",
+    "A method card ID is duplicated.": "একাধিক মেথড কার্ডের আইডি একই।",
+    "About {size} KiB": "প্রায় {size} KiB",
+    "About {size} KiB for the interface and method cards.": "ইন্টারফেস ও মেথড কার্ডের জন্য প্রায় {size} KiB।",
+    "Accent color": "অ্যাকসেন্টের রং",
+    "Add": "যোগ করুন",
+    "Add to favorites": "পছন্দের তালিকায় যোগ করুন",
+    "All classes": "সব ক্লাস",
+    "All downloaded libraries": "ডাউনলোড করা সব লাইব্রেরি",
+    "All languages": "সব প্রোগ্রামিং ভাষা",
+    "An archived file is damaged.": "আর্কাইভের একটি ফাইল নষ্ট হয়েছে।",
+    "Android could not open the APK installer.": "Android APK ইনস্টলার খুলতে পারেনি।",
+    "Android permission": "Android-এ ইনস্টল করার অনুমতি",
+    "Android requires permission to install from this app. Grant permission, then return and tap Install.": "Android-এর সেটিংসে এই অ্যাপ থেকে ইনস্টল করার অনুমতি দিন। তারপর ফিরে এসে «ইনস্টল করুন» চাপুন।",
+    "Appearance": "চেহারা",
+    "Archive on the website": "ওয়েবসাইটে আর্কাইভ",
+    "Blue": "নীল",
+    "Bookmark a method from its details": "মেথডের বিবরণ থেকে সেটি পছন্দের তালিকায় যোগ করুন",
+    "Bottom": "নিচে",
+    "Built in": "অ্যাপেই রয়েছে",
+    "C language and standard library · DevDocs": "C ভাষা ও স্ট্যান্ডার্ড লাইব্রেরি · DevDocs",
+    "C# language specification · v8 edition": "C# ভাষার স্পেসিফিকেশন · সংস্করণ ৮",
+    "C++ language and standard library · DevDocs": "C++ ভাষা ও স্ট্যান্ডার্ড লাইব্রেরি · DevDocs",
+    "Cancel": "বাতিল",
+    "Check for updates": "আপডেট দেখুন",
+    "Check the connection and available device space.": "সংযোগ ও ডিভাইসে খালি জায়গা দেখুন।",
+    "Checks published versions on GitHub.": "GitHub-এ প্রকাশিত সংস্করণ খোঁজে।",
+    "Class": "ক্লাস",
+    "Classes": "ক্লাসসমূহ",
+    "Clear search": "অনুসন্ধান মুছুন",
+    "Code from another device": "অন্য ডিভাইসের কোড",
+    "Collapse search": "অনুসন্ধান গুটিয়ে নিন",
+    "Confirm installation in Android to finish.": "শেষ করতে Android-এ ইনস্টল নিশ্চিত করুন।",
+    "Copied": "কপি হয়েছে",
+    "Copy example": "উদাহরণ কপি করুন",
+    "Copy favorites": "পছন্দের তালিকা কপি করুন",
+    "Copy link": "লিংক কপি করুন",
+    "Copy method card": "মেথড কার্ড কপি করুন",
+    "Copy output": "আউটপুট কপি করুন",
+    "Copy transfer code": "স্থানান্তর কোড কপি করুন",
+    "Could not change the language pack. Try again.": "ভাষা প্যাক বদলানো যায়নি। আবার চেষ্টা করুন।",
+    "Could not check releases. Check the GitHub connection.": "রিলিজ খোঁজা যায়নি। GitHub-এর সঙ্গে সংযোগ দেখুন।",
+    "Could not copy": "কপি করা যায়নি",
+    "Could not determine the app version.": "অ্যাপের সংস্করণ জানা যায়নি।",
+    "Could not download the update. Check the connection and free space.": "আপডেট ডাউনলোড করা যায়নি। সংযোগ ও খালি জায়গা দেখুন।",
+    "Could not open library storage.": "লাইব্রেরির স্টোরেজ খোলা যায়নি।",
+    "Could not open the browser": "ব্রাউজার খোলা যায়নি",
+    "Could not open the reference": "রেফারেন্স খোলা যায়নি",
+    "Could not open the system installer.": "সিস্টেম ইনস্টলার খোলা যায়নি।",
+    "Could not read the archive contents.": "আর্কাইভের বিষয়বস্তু পড়া যায়নি।",
+    "Could not read the index. Retry": "সূচি পড়া যায়নি। আবার চেষ্টা করুন",
+    "Could not read the OpenJDK package.": "OpenJDK প্যাকেজ পড়া যায়নি।",
+    "Could not read the page": "পৃষ্ঠা পড়া যায়নি",
+    "Could not save the appearance settings": "চেহারার সেটিংস সংরক্ষণ করা যায়নি",
+    "Could not save the changes": "পরিবর্তন সংরক্ষণ করা যায়নি",
+    "Could not save the reference settings.": "রেফারেন্সের সেটিংস সংরক্ষণ করা যায়নি।",
+    "Day": "দিন",
+    "Documentation language": "ডকুমেন্টেশনের ভাষা",
+    "Documentation on the website": "ওয়েবসাইটে ডকুমেন্টেশন",
+    "Download": "ডাউনলোড করুন",
+    "Download {language}": "{language} ডাউনলোড করুন",
+    "Download {language} documentation?": "{language}-এর ডকুমেন্টেশন ডাউনলোড করবেন?",
+    "Download {language}?": "{language} ডাউনলোড করবেন?",
+    "Download a library to read and search it on this device without internet access.": "এই ডিভাইসে ইন্টারনেট ছাড়া পড়তে ও খুঁজতে লাইব্রেরি ডাউনলোড করুন।",
+    "Download size {size}.": "ডাউনলোডের আকার {size}।",
+    "Download version {version}?": "সংস্করণ {version} ডাউনলোড করবেন?",
+    "Downloading…": "ডাউনলোড হচ্ছে…",
+    "Evening": "সন্ধ্যা",
+    "Example": "উদাহরণ",
+    "Favorites": "পছন্দের তালিকা",
+    "Favorites updated": "পছন্দের তালিকা আপডেট হয়েছে",
+    "Full page": "পুরো পৃষ্ঠা",
+    "Function": "ফাংশন",
+    "GitHub rejected the request (HTTP 403). Open GitHub releases or try another network.": "GitHub অনুরোধ প্রত্যাখ্যান করেছে (HTTP 403)। GitHub রিলিজ খুলুন বা অন্য নেটওয়ার্ক ব্যবহার করুন।",
+    "GitHub returned an unknown release format.": "GitHub অজানা রিলিজ ফরম্যাট পাঠিয়েছে।",
+    "GitHub temporarily limited requests. Try again later or open GitHub releases.": "GitHub সাময়িকভাবে অনুরোধ সীমিত করেছে। পরে চেষ্টা করুন বা GitHub রিলিজ খুলুন।",
+    "GNU Bash manual · DevDocs": "GNU Bash ম্যানুয়াল · DevDocs",
+    "Go guide and standard library · DevDocs": "Go গাইড ও স্ট্যান্ডার্ড লাইব্রেরি · DevDocs",
+    "HTML ZIP archive": "HTML-এর ZIP আর্কাইভ",
+    "If this language is active, the app will switch that setting to English.": "এই ভাষা চালু থাকলে সংশ্লিষ্ট সেটিং ইংরেজিতে ফিরে যাবে।",
+    "Import transfer code": "স্থানান্তর কোড আমদানি করুন",
+    "Import ZIP": "ZIP আমদানি করুন",
+    "Install": "ইনস্টল করুন",
+    "Install the {language} archive?": "{language}-এর আর্কাইভ ইনস্টল করবেন?",
+    "Install version {version}?": "সংস্করণ {version} ইনস্টল করবেন?",
+    "Installation is unavailable on this platform.": "এই প্ল্যাটফর্মে ইনস্টল করা যায় না।",
+    "Installed · {size}": "ইনস্টল করা আছে · {size}",
+    "Installed · {size} KiB": "ইনস্টল করা আছে · {size} KiB",
+    "Installed version {version}": "ইনস্টল করা সংস্করণ {version}",
+    "Interface language": "ইন্টারফেসের ভাষা",
+    "Invalid documentation path.": "ডকুমেন্টেশনের পথ অবৈধ।",
+    "Kotlin guide and API · DevDocs": "Kotlin গাইড ও API · DevDocs",
+    "Language": "ভাষা",
+    "Languages": "ভাষাসমূহ",
+    "Later": "পরে",
+    "Lavender": "ল্যাভেন্ডার",
+    "Library search": "লাইব্রেরিতে অনুসন্ধান",
+    "MDN CSS reference · DevDocs": "MDN CSS রেফারেন্স · DevDocs",
+    "MDN HTML reference · DevDocs": "MDN HTML রেফারেন্স · DevDocs",
+    "MDN JavaScript reference · DevDocs": "MDN JavaScript রেফারেন্স · DevDocs",
+    "Method details": "মেথডের বিবরণ",
+    "Method, class, or section": "মেথড, ক্লাস বা বিভাগ",
+    "Method, class, or task": "মেথড, ক্লাস বা কাজ",
+    "Methods": "মেথডসমূহ",
+    "Mint": "মিন্ট",
+    "Module": "মডিউল",
+    "Needs ≈ {size} MiB": "প্রায় {size} MiB লাগবে",
+    "Night": "রাত",
+    "No matches in the downloaded libraries": "ডাউনলোড করা লাইব্রেরিতে কোনো মিল নেই",
+    "No methods match these filters": "এই ফিল্টারের সঙ্গে কোনো মেথড মেলে না",
+    "No newer build is available for this device.": "এই ডিভাইসের জন্য নতুন সংস্করণ পাওয়া যায়নি।",
+    "Official book The Swift Programming Language": "অফিসিয়াল বই The Swift Programming Language",
+    "Official documentation": "অফিসিয়াল ডকুমেন্টেশন",
+    "Offline": "অফলাইন",
+    "Offline libraries": "অফলাইন লাইব্রেরি",
+    "On demand": "প্রয়োজনে",
+    "Open GitHub releases": "GitHub রিলিজ খুলুন",
+    "Open search": "অনুসন্ধান খুলুন",
+    "OpenJDK 21 API reference from Debian": "Debian-এর OpenJDK 21 API রেফারেন্স",
+    "Output": "আউটপুট",
+    "Package": "প্যাকেজ",
+    "Paste the code copied from the app.": "অ্যাপ থেকে কপি করা কোড পেস্ট করুন।",
+    "Peach": "পিচ",
+    "PHP guide and reference · DevDocs": "PHP গাইড ও রেফারেন্স · DevDocs",
+    "PostgreSQL guide with SQL commands · DevDocs": "SQL কমান্ডসহ PostgreSQL গাইড · DevDocs",
+    "PowerShell commands and modules · DevDocs": "PowerShell কমান্ড ও মডিউল · DevDocs",
+    "Pre-release": "প্রি-রিলিজ",
+    "Preparing documents…": "ডকুমেন্ট প্রস্তুত হচ্ছে…",
+    "Python guide and standard library": "Python গাইড ও স্ট্যান্ডার্ড লাইব্রেরি",
+    "Read offline": "অফলাইনে পড়ুন",
+    "Reference": "রেফারেন্স",
+    "Remove": "সরান",
+    "Remove {language}": "{language} সরান",
+    "Remove {language}?": "{language} সরাবেন?",
+    "Remove from favorites": "পছন্দের তালিকা থেকে সরান",
+    "Remove the {language} library?": "{language}-এর লাইব্রেরি সরাবেন?",
+    "Removing…": "সরানো হচ্ছে…",
+    "Results": "ফলাফল",
+    "Retry": "আবার চেষ্টা করুন",
+    "Ruby language and standard library · DevDocs": "Ruby ভাষা ও স্ট্যান্ডার্ড লাইব্রেরি · DevDocs",
+    "Rust reference and standard library · DevDocs": "Rust রেফারেন্স ও স্ট্যান্ডার্ড লাইব্রেরি · DevDocs",
+    "Search": "অনুসন্ধান করুন",
+    "Search all languages and classes": "সব প্রোগ্রামিং ভাষা ও ক্লাসে খুঁজুন",
+    "Search layout": "অনুসন্ধানের অবস্থান",
+    "Search libraries": "লাইব্রেরিতে খুঁজুন",
+    "Search offline libraries": "অফলাইন লাইব্রেরিতে খুঁজুন",
+    "Section": "বিভাগ",
+    "Select a method from the list": "তালিকা থেকে একটি মেথড বেছে নিন",
+    "Settings": "সেটিংস",
+    "Some cards from this code are missing from the reference.": "এই কোডের কিছু কার্ড রেফারেন্সে নেই।",
+    "Table of contents": "সূচিপত্র",
+    "The APK build number must exceed the installed one.": "APK-এর বিল্ড নম্বর ইনস্টল করা বিল্ডের চেয়ে বড় হতে হবে।",
+    "The APK signature differs from the installed version.": "APK-এর স্বাক্ষর ইনস্টল করা সংস্করণের স্বাক্ষর থেকে আলাদা।",
+    "The app did not recognize the transfer format.": "অ্যাপ স্থানান্তরের ফরম্যাট চিনতে পারেনি।",
+    "The app will close and Windows Installer will open.": "অ্যাপ বন্ধ হবে এবং Windows Installer খুলবে।",
+    "The archive contains invalid files.": "আর্কাইভে অবৈধ ফাইল রয়েছে।",
+    "The archive does not contain the required documentation version.": "আর্কাইভে ডকুমেন্টেশনের প্রয়োজনীয় সংস্করণটি নেই।",
+    "The archive is too large.": "আর্কাইভটি খুব বড়।",
+    "The download had too many redirects.": "ডাউনলোডে অতিরিক্ত রিডাইরেক্ট হয়েছে।",
+    "The download is about {archive} MiB. Installation needs about {space} MiB free.": "ডাউনলোডে প্রায় {archive} MiB, ইনস্টলে প্রায় {space} MiB খালি জায়গা লাগবে।",
+    "The download link is unsupported.": "এই ডাউনলোড লিংক সমর্থিত নয়।",
+    "The downloaded documentation will be removed from this device.": "ডাউনলোড করা ডকুমেন্টেশন এই ডিভাইস থেকে সরানো হবে।",
+    "The file checksum did not match.": "ফাইলের চেকসাম মেলেনি।",
+    "The file download is incomplete.": "ফাইল ডাউনলোড সম্পূর্ণ হয়নি।",
+    "The file size differs from the expected size.": "ফাইলের আকার প্রত্যাশিত আকারের সঙ্গে মেলেনি।",
+    "The GitHub reply did not contain the release feed.": "GitHub-এর উত্তরে রিলিজ ফিড ছিল না।",
+    "The language pack contains an invalid label.": "ভাষা প্যাকে একটি অবৈধ লেবেল রয়েছে।",
+    "The language pack contains an invalid method.": "ভাষা প্যাকে একটি অবৈধ মেথড রয়েছে।",
+    "The language pack could not be read.": "ভাষা প্যাক পড়া যায়নি।",
+    "The OpenJDK package has no HTML archive.": "OpenJDK প্যাকেজে HTML আর্কাইভ নেই।",
+    "The Python index is damaged.": "Python-এর সূচি নষ্ট হয়েছে।",
+    "The selected documentation index is missing from the archive.": "নির্বাচিত ডকুমেন্টেশনের সূচি আর্কাইভে নেই।",
+    "The server response is too large.": "সার্ভারের উত্তর খুব বড়।",
+    "The server returned HTTP {status}.": "সার্ভার HTTP {status} ফিরিয়েছে।",
+    "The size will appear when the download starts.": "ডাউনলোড শুরু হলে আকার দেখা যাবে।",
+    "The system installer is open.": "সিস্টেম ইনস্টলার খোলা হয়েছে।",
+    "The transfer code is too long.": "স্থানান্তর কোড খুব দীর্ঘ।",
+    "Theme": "থিম",
+    "This APK is for a different app package.": "এই APK অন্য অ্যাপ প্যাকেজের জন্য।",
+    "This page is missing from the downloaded library": "ডাউনলোড করা লাইব্রেরিতে এই পৃষ্ঠা নেই",
+    "This page is missing from the package": "প্যাকেজে এই পৃষ্ঠা নেই",
+    "Top": "উপরে",
+    "Transfer between devices": "ডিভাইসের মধ্যে স্থানান্তর",
+    "Transfer code copied": "স্থানান্তর কোড কপি হয়েছে",
+    "Transfer favorites": "পছন্দের তালিকা স্থানান্তর করুন",
+    "Type · {package}": "টাইপ · {package}",
+    "Types": "টাইপসমূহ",
+    "TypeScript guide and reference · DevDocs": "TypeScript গাইড ও রেফারেন্স · DevDocs",
+    "Updates": "আপডেট",
+    "Updates are available on Android and Windows.": "Android ও Windows-এ আপডেট করা যায়।",
+    "Version {version}": "সংস্করণ {version}",
+    "Wait for the library operation to finish.": "লাইব্রেরির কাজ শেষ হওয়া পর্যন্ত অপেক্ষা করুন।",
+    "Wait for the offline library operation to finish.": "অফলাইন লাইব্রেরির কাজ শেষ হওয়া পর্যন্ত অপেক্ষা করুন।",
+    "Short explanation · {language}": "সংক্ষিপ্ত ব্যাখ্যা · {language}"
+  },
+  "methods": {
+    "py.str.split": [
+      "স্ট্রিংকে ভাগ করা",
+      "sep না দিলে একটানা হোয়াইটস্পেসকে একটি বিভাজক ধরা হয়। sep দিলে খালি অংশ আসতে পারে। খালি বিভাজক ValueError দেয়।",
+      ""
+    ],
+    "py.str.strip": [
+      "দুই প্রান্ত থেকে অক্ষর বাদ দেওয়া",
+      "ডিফল্টে হোয়াইটস্পেস বাদ পড়ে। chars-এর আলাদা অক্ষরগুলো দুই প্রান্ত থেকে বারবার বাদ দেওয়া হয়।",
+      ""
+    ],
+    "py.str.replace": [
+      "সাবস্ট্রিং প্রতিস্থাপন করা",
+      "নতুন স্ট্রিং ফেরত দেয়। অঋণাত্মক count বাম দিকের প্রথম মিলগুলোতে প্রতিস্থাপন সীমিত করে।",
+      ""
+    ],
+    "py.str.startswith": [
+      "স্ট্রিংয়ের শুরু পরীক্ষা করা",
+      "prefix স্ট্রিং বা স্ট্রিংয়ের টাপল হতে পারে। start ও end স্লাইসের মতো সীমা নির্ধারণ করে।",
+      ""
+    ],
+    "py.str.endswith": [
+      "স্ট্রিংয়ের শেষ পরীক্ষা করা",
+      "টাপলের যেকোনো প্রত্যয় মিলতে পারে। start ও end পরীক্ষার সীমা নির্ধারণ করে।",
+      ""
+    ],
+    "py.str.join": [
+      "বিভাজক দিয়ে স্ট্রিং জোড়া",
+      "মেথডের বাম দিকের স্ট্রিংটি বিভাজক। iterable-এর প্রতিটি আইটেম স্ট্রিং হতে হবে, নইলে TypeError হয়।",
+      ""
+    ],
+    "py.str.find": [
+      "প্রথম সাবস্ট্রিং খোঁজা",
+      "মূল স্ট্রিংয়ের ইনডেক্স ফেরত দেয়। মিল না থাকলে -1 ফেরত দেয়।",
+      ""
+    ],
+    "py.str.rfind": [
+      "শেষ সাবস্ট্রিং খোঁজা",
+      "সবচেয়ে ডান দিকের মিলের ইনডেক্স বা -1 ফেরত দেয়। start ও end স্লাইসের মতো অনুসন্ধানের সীমা স্থির করে।",
+      ""
+    ],
+    "py.str.index": [
+      "সাবস্ট্রিংয়ের ইনডেক্স খোঁজা",
+      "find-এর মতো প্রথম মিল খোঁজে এবং মিল না পেলে ValueError দেয়।",
+      ""
+    ],
+    "py.str.rindex": [
+      "সাবস্ট্রিংয়ের শেষ ইনডেক্স খোঁজা",
+      "rfind-এর মতো ডান দিকের শেষ মিল খোঁজে এবং মিল না পেলে ValueError দেয়।",
+      ""
+    ],
+    "py.str.count": [
+      "সাবস্ট্রিংয়ের মিল গোনা",
+      "মিলগুলো একটির ওপর আরেকটি পড়ে না। খালি স্ট্রিংয়ের মিলের সংখ্যা নির্বাচিত অংশের দৈর্ঘ্যের চেয়ে এক বেশি।",
+      ""
+    ],
+    "py.str.rsplit": [
+      "ডান দিক থেকে স্ট্রিং ভাগ করা",
+      "maxsplit সীমিত হলে ডান দিক থেকে বিভাজকের অবস্থান বেছে নেয়। অংশগুলোর মূল ক্রম বজায় থাকে।",
+      ""
+    ],
+    "py.str.splitlines": [
+      "লেখাকে লাইনে ভাগ করা",
+      "CRLF-সহ বিভিন্ন লাইন সমাপ্তি চেনে। সমাপ্তি রেখে দিতে keepends=True ব্যবহার করুন।",
+      ""
+    ],
+    "py.str.partition": [
+      "প্রথম বিভাজকে ভাগ করা",
+      "বিভাজকের আগের লেখা, বিভাজক ও পরের লেখা ফেরত দেয়। বিভাজক না পেলে মূল স্ট্রিংয়ের পর দুটি খালি স্ট্রিং দেয়।",
+      ""
+    ],
+    "py.str.rpartition": [
+      "শেষ বিভাজকে ভাগ করা",
+      "বিভাজকের আগের লেখা, বিভাজক ও পরের লেখা ফেরত দেয়। বিভাজক না পেলে দুটি খালি স্ট্রিংয়ের পর মূল স্ট্রিং দেয়।",
+      ""
+    ],
+    "py.str.removeprefix": [
+      "নির্দিষ্ট উপসর্গ বাদ দেওয়া",
+      "স্ট্রিং prefix দিয়ে শুরু হলে একবার ওই উপসর্গ বাদ দেয়।",
+      ""
+    ],
+    "py.str.removesuffix": [
+      "নির্দিষ্ট প্রত্যয় বাদ দেওয়া",
+      "স্ট্রিংটি নির্দিষ্ট অখালি প্রত্যয়ে শেষ হলে একবার প্রত্যয়টি বাদ দেয়।",
+      ""
+    ],
+    "py.str.lstrip": [
+      "বাম প্রান্ত থেকে অক্ষর বাদ দেওয়া",
+      "ডিফল্টে শুরুতে থাকা হোয়াইটস্পেস বাদ পড়ে। chars আলাদা অক্ষরের সেট।",
+      ""
+    ],
+    "py.str.rstrip": [
+      "ডান প্রান্ত থেকে অক্ষর বাদ দেওয়া",
+      "ডিফল্টে শেষের হোয়াইটস্পেস বাদ পড়ে। নির্দিষ্ট প্রত্যয় বাদ দিতে removesuffix ব্যবহার করুন।",
+      ""
+    ],
+    "py.str.lower": [
+      "অক্ষর ছোট হাতের করা",
+      "Unicode-এর ছোট হাতের নিয়ম অনুসরণ করে। হাতের ভেদ ছাড়া তুলনা করতে casefold ব্যবহার করুন।",
+      ""
+    ],
+    "py.str.upper": [
+      "অক্ষর বড় হাতের করা",
+      "একটি অক্ষর থেকে একাধিক অক্ষর হতে পারে। যেমন ß থেকে SS হয়।",
+      ""
+    ],
+    "py.str.casefold": [
+      "অক্ষরের হাত উপেক্ষা করে তুলনার প্রস্তুতি",
+      "Unicode কেস ফোল্ডিং ব্যবহার করে, ফলে ß এবং ss সমান হিসেবে তুলনা করা যায়।",
+      ""
+    ],
+    "py.str.capitalize": [
+      "প্রথম অক্ষর টাইটেলকেসে রূপান্তর করা",
+      "প্রথম অক্ষর টাইটেলকেসে এবং বাকিগুলো ছোট হাতের করে। খালি স্ট্রিং অপরিবর্তিত থাকে।",
+      ""
+    ],
+    "py.str.title": [
+      "প্রতিটি শব্দের শুরু বড় হাতের করা",
+      "প্রতিটি বর্ণগুচ্ছের শুরু বড় হাতের করে। অ্যাপস্ট্রফি শব্দের সীমানা হতে পারে।",
+      ""
+    ],
+    "py.str.swapcase": [
+      "বড় ও ছোট হাতের রূপ অদলবদল করা",
+      "ছোট হাতের অক্ষর বড় এবং বড় হাতের অক্ষর ছোট করে। কিছু Unicode রূপান্তর উল্টানো যায় না।",
+      ""
+    ],
+    "py.str.center": [
+      "স্ট্রিং মাঝখানে রাখা",
+      "দুই পাশে পূরণ করে width পর্যন্ত নিয়ে যায়। width দৈর্ঘ্যের চেয়ে বড় না হলে স্ট্রিং বদলায় না।",
+      ""
+    ],
+    "py.str.ljust": [
+      "স্ট্রিং বামে সাজানো",
+      "চাওয়া প্রস্থ পর্যন্ত ডান দিকে একই fillchar অক্ষর দিয়ে পূরণ করে।",
+      ""
+    ],
+    "py.str.rjust": [
+      "স্ট্রিং ডানে সাজানো",
+      "চাওয়া প্রস্থ পর্যন্ত বাম দিকে একই fillchar অক্ষর দিয়ে পূরণ করে।",
+      ""
+    ],
+    "py.str.zfill": [
+      "শুরুতে শূন্য দিয়ে পূরণ করা",
+      "শুরুতে যোগ বা বিয়োগ চিহ্ন থাকলে তার পর শূন্য বসায়। প্রস্থের মধ্যে চিহ্নটিও ধরা হয়।",
+      ""
+    ],
+    "py.str.expandtabs": [
+      "ট্যাবকে স্পেসে রূপান্তর করা",
+      "প্রতিটি ট্যাব পরের ট্যাব স্টপ পর্যন্ত যায়। নতুন লাইন বা ক্যারেজ রিটার্ন কলামের অবস্থান রিসেট করে।",
+      ""
+    ],
+    "py.str.encode": [
+      "লেখা বাইটে এনকোড করা",
+      "নির্বাচিত এনকোডিংয়ে bytes ফেরত দেয়। কঠোর মোডে অসমর্থিত অক্ষর এনকোডিং ত্রুটি দেয়।",
+      ""
+    ],
+    "py.str.format": [
+      "ফরম্যাট টেমপ্লেট পূরণ করা",
+      "কার্লি ব্রেসের ভেতরের ক্ষেত্র ক্রম বা নামের ভিত্তিতে আর্গুমেন্ট নেয়। জোড়া ব্রেস থেকে আক্ষরিক ব্রেস আসে।",
+      ""
+    ],
+    "py.str.format_map": [
+      "ম্যাপিং থেকে টেমপ্লেট পূরণ করা",
+      "সরাসরি ম্যাপিং ব্যবহার করে, যার মধ্যে কী অনুপস্থিত থাকলে কী করতে হবে তার নিয়মও রয়েছে।",
+      ""
+    ],
+    "py.str.maketrans": [
+      "অক্ষর রূপান্তরের টেবিল তৈরি করা",
+      "সমান দৈর্ঘ্যের দুই স্ট্রিংয়ের অক্ষর অবস্থান অনুযায়ী জোড়া হয়। তৃতীয় স্ট্রিংয়ের অক্ষর মুছে ফেলার জন্য চিহ্নিত হয়।",
+      ""
+    ],
+    "py.str.translate": [
+      "টেবিল দিয়ে অক্ষর রূপান্তর করা",
+      "table-এ অক্ষরের কোড খোঁজে। মান None হলে অক্ষর মুছে যায়, কী না থাকলে অক্ষর থাকে।",
+      ""
+    ],
+    "py.str.isalnum": [
+      "লেখায় শুধু বর্ণ বা সংখ্যাসূচক অক্ষর আছে কি না দেখা",
+      "অখালি লেখার সব অক্ষর Unicode বর্ণ বা সংখ্যাসূচক অক্ষর হলে True দেয়।",
+      ""
+    ],
+    "py.str.isalpha": [
+      "শুধু বর্ণ আছে কি না দেখা",
+      "অন্তত একটি অক্ষর দরকার। Unicode বিভাগ নির্ধারণ করে কোন অক্ষর বর্ণ।",
+      ""
+    ],
+    "py.str.isascii": [
+      "শুধু ASCII অক্ষর আছে কি না দেখা",
+      "খালি স্ট্রিং বা শুধু U+0000 থেকে U+007F-এর মধ্যে অক্ষর থাকলে True দেয়।",
+      ""
+    ],
+    "py.str.isdecimal": [
+      "শুধু দশমিক অঙ্ক আছে কি না দেখা",
+      "Unicode-এর Nd বিভাগ গ্রহণ করে। খালি স্ট্রিং, চিহ্ন বা দশমিক বিভাজক গ্রহণ করে না।",
+      ""
+    ],
+    "py.str.isdigit": [
+      "শুধু অঙ্ক আছে কি না দেখা",
+      "দশমিক অঙ্কের সঙ্গে আরও কিছু Unicode অঙ্ক, যেমন সুপারস্ক্রিপ্ট, গ্রহণ করে।",
+      ""
+    ],
+    "py.str.isnumeric": [
+      "সংখ্যাসূচক অক্ষর পরীক্ষা করা",
+      "দশমিক অঙ্ক এবং ½-এর মতো অন্য Unicode সংখ্যাসূচক অক্ষরও অন্তর্ভুক্ত।",
+      ""
+    ],
+    "py.str.isidentifier": [
+      "Python আইডেন্টিফায়ারের গঠন পরীক্ষা করা",
+      "লেখাটি আইডেন্টিফায়ার হিসেবে লেখা যায় কি না পরীক্ষা করে। সংরক্ষিত শব্দ দেখতে keyword.iskeyword ব্যবহার করুন।",
+      ""
+    ],
+    "py.str.islower": [
+      "অক্ষর ছোট হাতের কি না দেখা",
+      "অন্তত একটি বড়-ছোট রূপযুক্ত অক্ষর থাকতে হবে এবং এ ধরনের সব অক্ষর ছোট হাতের হতে হবে।",
+      ""
+    ],
+    "py.str.isupper": [
+      "অক্ষর বড় হাতের কি না দেখা",
+      "অন্তত একটি বড়-ছোট রূপযুক্ত অক্ষর থাকতে হবে এবং এ ধরনের সব অক্ষর বড় হাতের হতে হবে।",
+      ""
+    ],
+    "py.str.istitle": [
+      "টাইটেলকেস পরীক্ষা করা",
+      "বড়-ছোট রূপযুক্ত অন্তত একটি অক্ষর দরকার। প্রতিটি গুচ্ছ বড় হাতের দিয়ে শুরু হয়ে ছোট হাতের অক্ষরে চলতে থাকে।",
+      ""
+    ],
+    "py.str.isspace": [
+      "শুধু হোয়াইটস্পেস আছে কি না দেখা",
+      "স্পেস, ট্যাব ও নতুন লাইন হোয়াইটস্পেস। খালি স্ট্রিং False দেয়।",
+      ""
+    ],
+    "py.str.isprintable": [
+      "অক্ষর ছাপার যোগ্য কি না দেখা",
+      "repr-এর Unicode নিয়ম অনুসরণ করে। খালি স্ট্রিং ও সাধারণ স্পেস গ্রহণ করে, ট্যাব ও নতুন লাইন গ্রহণ করে না।",
+      ""
+    ],
+    "py.list.append": [
+      "একটি আইটেম যোগ করা",
+      "x-কে একটি আইটেম হিসেবে শেষে যোগ করে, মূল লিস্ট বদলায় এবং None ফেরত দেয়।",
+      ""
+    ],
+    "py.list.extend": [
+      "ইটারেবল থেকে আইটেম যোগ করা",
+      "ইটারেবলের আলাদা আইটেমগুলো বর্তমান লিস্টে যোগ করে।",
+      ""
+    ],
+    "py.list.insert": [
+      "ইনডেক্সের আগে আইটেম ঢোকানো",
+      "ওই ইনডেক্স এবং তার পরের আইটেমগুলো ডানে সরায় ও None ফেরত দেয়।",
+      ""
+    ],
+    "py.list.remove": [
+      "প্রথম সমান আইটেম বাদ দেওয়া",
+      "আইটেমগুলো সমতা দিয়ে তুলনা করে। x না থাকলে ValueError দেয়।",
+      ""
+    ],
+    "py.list.pop": [
+      "ইনডেক্সের আইটেম বাদ দিয়ে ফেরত দেওয়া",
+      "ডিফল্টে শেষের আইটেম সরায়। খালি লিস্ট বা অবৈধ ইনডেক্সে IndexError হয়।",
+      ""
+    ],
+    "py.list.clear": [
+      "লিস্ট খালি করা",
+      "মূল লিস্টের সব আইটেম বাদ দেয়। একই লিস্টের অন্য রেফারেন্সেও পরিবর্তন দেখা যায়।",
+      ""
+    ],
+    "py.list.index": [
+      "প্রথম মিলের ইনডেক্স খোঁজা",
+      "মূল লিস্টের ইনডেক্স ফেরত দেয়। মানটি না থাকলে ValueError হয়।",
+      ""
+    ],
+    "py.list.count": [
+      "সমান আইটেম গোনা",
+      "x-এর সমান আইটেমের সংখ্যা ফেরত দেয়।",
+      ""
+    ],
+    "py.list.sort": [
+      "একই লিস্টে সাজানো",
+      "সাজানো স্থিতিশীল। key প্রতিটি আইটেমের কী হিসাব করে। মূল লিস্ট বদলায় এবং None ফেরত দেয়।",
+      ""
+    ],
+    "py.list.reverse": [
+      "একই লিস্টের ক্রম উল্টানো",
+      "একই লিস্টে আইটেমের ক্রম উল্টায় এবং None ফেরত দেয়।",
+      ""
+    ],
+    "py.list.copy": [
+      "লিস্টের শ্যালো কপি করা",
+      "নতুন বাইরের লিস্ট তৈরি হয়। ভেতরের পরিবর্তনযোগ্য অবজেক্টগুলো একই থাকতে পারে।",
+      ""
+    ],
+    "py.dict.get": [
+      "ডিফল্টসহ মান নেওয়া",
+      "কী না থাকলে default ফেরত দেয়। কী থাকলে ও মান None হলে None-ই ফেরত দেয়।",
+      ""
+    ],
+    "py.dict.setdefault": [
+      "মান নেওয়া বা ডিফল্ট বসানো",
+      "কী অনুপস্থিত হলে default দিয়ে যোগ করে ও মান ফেরত দেয়। আগের মান থাকে।",
+      ""
+    ],
+    "py.dict.update": [
+      "অন্য উৎস থেকে ডিকশনারি আপডেট করা",
+      "ম্যাপিং, কী-মান জোড়া ও নামযুক্ত আর্গুমেন্ট নেয়। একই কীর পুরোনো মান নতুনটিতে বদলে যায়।",
+      ""
+    ],
+    "py.dict.pop": [
+      "কী সরিয়ে তার মান ফেরত দেওয়া",
+      "কী না থাকলে দেওয়া ডিফল্ট ফেরত দেয়। ডিফল্ট না দিলে KeyError হয়।",
+      ""
+    ],
+    "py.dict.popitem": [
+      "সবশেষে যোগ করা এন্ট্রি সরানো",
+      "LIFO ক্রমে কী-মান টাপল ফেরত দেয়। খালি ডিকশনারিতে KeyError হয়।",
+      ""
+    ],
+    "py.dict.keys": [
+      "কীগুলোর ভিউ নেওয়া",
+      "ভিউতে ডিকশনারির পরিবর্তন দেখা যায় এবং যোগ করার ক্রমে কী পাওয়া যায়।",
+      ""
+    ],
+    "py.dict.values": [
+      "মানগুলোর ভিউ নেওয়া",
+      "কী যোগ করার ক্রমে মান পাওয়া যায়। ভিউ পরের পরিবর্তনগুলো দেখায়।",
+      ""
+    ],
+    "py.dict.items": [
+      "কী-মান জোড়ার ভিউ নেওয়া",
+      "ইটারেশনে টাপল জোড়া পাওয়া যায়। ভিউতে ডিকশনারির পরিবর্তন দেখা যায়।",
+      ""
+    ],
+    "py.dict.copy": [
+      "ডিকশনারির শ্যালো কপি করা",
+      "কপির এন্ট্রি আলাদা করা যায়, কিন্তু আগের পরিবর্তনযোগ্য মানগুলো একই থাকতে পারে।",
+      ""
+    ],
+    "py.dict.clear": [
+      "ডিকশনারি খালি করা",
+      "মূল ডিকশনারি খালি হয়। আগে থেকে থাকা কী ও মানের ভিউও খালি হয়।",
+      ""
+    ],
+    "py.dict.fromkeys": [
+      "কী থেকে ডিকশনারি তৈরি করা",
+      "সব কীর জন্য একই মান অবজেক্ট ব্যবহৃত হয়। আলাদা পরিবর্তনযোগ্য মান বানাতে কম্প্রিহেনশন ব্যবহার করুন।",
+      ""
+    ],
+    "py.set.add": [
+      "সেটে আইটেম যোগ করা",
+      "সমান মানের ডুপ্লিকেট তৈরি হয় না। আইটেমগুলো হ্যাশযোগ্য হতে হবে।",
+      ""
+    ],
+    "py.set.remove": [
+      "সেটে থাকা আইটেম সরানো",
+      "আইটেম না থাকলে KeyError হয়। অনুপস্থিত আইটেম উপেক্ষা করতে discard ব্যবহার করুন।",
+      ""
+    ],
+    "py.set.discard": [
+      "থাকলে সেট থেকে আইটেম সরানো",
+      "আইটেম না থাকলে সেট বদলায় না।",
+      ""
+    ],
+    "py.set.union": [
+      "সেটের ইউনিয়ন বের করা",
+      "মূল সেট এবং দেওয়া সব ইটারেবলের আইটেমসহ নতুন সেট দেয়।",
+      ""
+    ],
+    "py.set.intersection": [
+      "সেটের ছেদ বের করা",
+      "মূল সেট এবং দেওয়া প্রতিটি ইটারেবলের সাধারণ আইটেম নিয়ে নতুন সেট দেয়।",
+      ""
+    ],
+    "py.set.difference": [
+      "সেটের পার্থক্য বের করা",
+      "মূল সেটের শুধু সেই আইটেমগুলো রাখে, যেগুলো দেওয়া কোনো ইটারেবলে নেই।",
+      ""
+    ],
+    "py.set.symmetric_difference": [
+      "সেটের প্রতিসম পার্থক্য বের করা",
+      "দুই পাশের ঠিক একটিতে থাকা আইটেমগুলো রাখে।",
+      ""
+    ],
+    "py.set.isdisjoint": [
+      "দুটি সেটে কোনো সাধারণ আইটেম নেই কি না দেখা",
+      "other-এর সঙ্গে ছেদ খালি হলে True দেয়।",
+      ""
+    ],
+    "py.set.issubset": [
+      "একটি সেট উপসেট কি না দেখা",
+      "মূল সেটের প্রতিটি আইটেম other-এ থাকলে True দেয়। সমান সেটও এই শর্ত পূরণ করে।",
+      ""
+    ],
+    "py.set.issuperset": [
+      "একটি সেট সুপারসেট কি না দেখা",
+      "মূল সেটে other-এর প্রতিটি আইটেম থাকলে True দেয়। সমান সেটও এই শর্ত পূরণ করে।",
+      ""
+    ],
+    "py.set.copy": [
+      "সেটের শ্যালো কপি করা",
+      "নতুন সেট ফেরত দেয়। কপিতে আইটেম যোগ বা বাদ দিলে মূল সেট বদলায় না।",
+      ""
+    ],
+    "py.set.pop": [
+      "ইচ্ছামতো একটি আইটেম সরিয়ে ফেরত দেওয়া",
+      "নির্বাচনের ক্রম নির্দিষ্ট নয়। খালি সেটে KeyError হয়।",
+      ""
+    ],
+    "py.set.clear": [
+      "সেট খালি করা",
+      "পরিবর্তনযোগ্য সেটের সব আইটেম বাদ দেয় এবং None ফেরত দেয়।",
+      ""
+    ],
+    "py.set.update": [
+      "বর্তমান সেটে আইটেম যোগ করা",
+      "মূল সেট বদলে দেওয়া সব ইটারেবলের আইটেম অন্তর্ভুক্ত করে।",
+      ""
+    ],
+    "py.set.intersection_update": [
+      "শুধু সাধারণ আইটেম রাখা",
+      "দেওয়া প্রতিটি ইটারেবলে যে আইটেম আছে, শুধু সেগুলো রেখে মূল সেট বদলায়।",
+      ""
+    ],
+    "py.set.difference_update": [
+      "অন্য সেটে পাওয়া আইটেম বাদ দেওয়া",
+      "দেওয়া যেকোনো ইটারেবলে পাওয়া আইটেম মূল সেট থেকে বাদ দেয়।",
+      ""
+    ],
+    "py.set.symmetric_difference_update": [
+      "সেটকে তার প্রতিসম পার্থক্য দিয়ে বদলানো",
+      "মূল সেটে শুধু ঠিক এক পাশে থাকা আইটেমগুলো রাখে।",
+      ""
+    ],
+    "py.tuple.count": [
+      "টাপলে সমান আইটেম গোনা",
+      "টাপলের কতগুলো আইটেম x-এর সমান তা গুনে ফেরত দেয়।",
+      ""
+    ],
+    "py.tuple.index": [
+      "টাপলে প্রথম মিল খোঁজা",
+      "মূল টাপলের শুরু থেকে গণনা করা ইনডেক্স দেয়। মানটি না থাকলে ValueError হয়।",
+      ""
+    ],
+    "java.String.split(java.lang.String)": [
+      "রেগুলার এক্সপ্রেশন দিয়ে স্ট্রিং ভাগ করা",
+      "বিভাজকটি রেগুলার এক্সপ্রেশন। এই ওভারলোড শেষের খালি স্ট্রিং বাদ দেয়।",
+      ""
+    ],
+    "java.String.split(java.lang.String,int)": [
+      "সীমা দিয়ে স্ট্রিং ভাগ করা",
+      "ধনাত্মক limit অংশের সংখ্যা সীমিত করে। ঋণাত্মক limit শেষের খালি অংশগুলো রাখে।",
+      ""
+    ],
+    "java.String.strip()": [
+      "দুই প্রান্ত থেকে হোয়াইটস্পেস বাদ দেওয়া",
+      "Character.isWhitespace ব্যবহার করে। দুই প্রান্তে বাদ দেওয়ার কিছু না থাকলে একই স্ট্রিং ফেরত দেয়।",
+      ""
+    ],
+    "java.String.trim()": [
+      "প্রান্ত থেকে U+0020 পর্যন্ত অক্ষর বাদ দেওয়া",
+      "দুই প্রান্তে U+0020 বা তার কম মানের অক্ষর বাদ দেয়। Character.isWhitespace-এর নিয়মের জন্য strip ব্যবহার করুন।",
+      ""
+    ],
+    "java.String.replace(java.lang.CharSequence,java.lang.CharSequence)": [
+      "আক্ষরিক সাবস্ট্রিং প্রতিস্থাপন করা",
+      "লক্ষ্য ও প্রতিস্থাপনকে আক্ষরিক লেখার মতো ধরে। বাম থেকে ডানে মিল খোঁজে এবং মিলগুলো একটির ওপর আরেকটি পড়ে না।",
+      ""
+    ],
+    "java.String.replace(char,char)": [
+      "একটি char-এর সব মিল প্রতিস্থাপন করা",
+      "আলাদা char মান নিয়ে কাজ করে। String অবজেক্ট পরিবর্তন করা যায় না।",
+      ""
+    ],
+    "java.String.replaceAll(java.lang.String,java.lang.String)": [
+      "রেগুলার এক্সপ্রেশনের মিল প্রতিস্থাপন করা",
+      "এক্সপ্রেশন Pattern-এর নিয়ম মেনে চলে। প্রতিস্থাপনে ডলার চিহ্ন দিয়ে ক্যাপচার গ্রুপ উল্লেখ করা যায়।",
+      ""
+    ],
+    "java.String.contains(java.lang.CharSequence)": [
+      "আক্ষরিক সাবস্ট্রিং আছে কি না দেখা",
+      "অনুসন্ধান বড়-ছোট হাতের পার্থক্য মানে এবং আর্গুমেন্টকে আক্ষরিক লেখা ধরে।",
+      ""
+    ],
+    "java.String.substring(int)": [
+      "ইনডেক্স থেকে সাবস্ট্রিং নেওয়া",
+      "শুরুর ইনডেক্স অন্তর্ভুক্ত এবং UTF-16 কোড ইউনিটে গোনা হয়।",
+      ""
+    ],
+    "java.String.substring(int,int)": [
+      "দুটি ইনডেক্সের মধ্যের সাবস্ট্রিং নেওয়া",
+      "শুরু অন্তর্ভুক্ত, শেষ অন্তর্ভুক্ত নয়। ইনডেক্স দুটি সমান হলে খালি স্ট্রিং পাওয়া যায়।",
+      ""
+    ],
+    "java.String.indexOf(java.lang.String)": [
+      "সাবস্ট্রিংয়ের প্রথম মিল খোঁজা",
+      "UTF-16 কোড ইউনিটের ইনডেক্স দেয়। মিল না থাকলে -1 দেয়।",
+      ""
+    ],
+    "java.String.indexOf(java.lang.String,int)": [
+      "একটি অবস্থান থেকে সাবস্ট্রিং খোঁজা",
+      "পুরো স্ট্রিংয়ের সাপেক্ষে ইনডেক্স দেয়। ঋণাত্মক fromIndex-কে 0 ধরে।",
+      ""
+    ],
+    "java.String.lastIndexOf(java.lang.String)": [
+      "সাবস্ট্রিংয়ের শেষ মিল খোঁজা",
+      "ডান থেকে খুঁজে মিলের শুরুর ইনডেক্স দেয়। মিল না থাকলে -1 দেয়।",
+      ""
+    ],
+    "java.String.startsWith(java.lang.String)": [
+      "স্ট্রিংয়ের উপসর্গ পরীক্ষা করা",
+      "শুরু থেকে অক্ষর তুলনা করে। খালি উপসর্গ প্রতিটি স্ট্রিংয়ের সঙ্গে মেলে।",
+      ""
+    ],
+    "java.String.endsWith(java.lang.String)": [
+      "স্ট্রিংয়ের প্রত্যয় পরীক্ষা করা",
+      "শেষ দিকের অক্ষর তুলনা করে। খালি প্রত্যয় প্রতিটি স্ট্রিংয়ের সঙ্গে মেলে।",
+      ""
+    ],
+    "java.String.equals(java.lang.Object)": [
+      "স্ট্রিংয়ের বিষয়বস্তু তুলনা করা",
+      "অক্ষরগুলোর ক্রম একই হলে স্ট্রিং সমান। null বা অন্য ধরনের অবজেক্টে false দেয়।",
+      ""
+    ],
+    "java.String.equalsIgnoreCase(java.lang.String)": [
+      "বড়-ছোট হাত উপেক্ষা করে তুলনা করা",
+      "লোকেল উপেক্ষা করে ও সমান দৈর্ঘ্য চায়, এমনকি হাত বদলালে এক অক্ষর থেকে দুই অক্ষর হলেও।",
+      ""
+    ],
+    "java.String.isBlank()": [
+      "স্ট্রিং খালি বা শুধু হোয়াইটস্পেস কি না দেখা",
+      "খালি হলে বা প্রতিটি কোড পয়েন্ট Character.isWhitespace মেনে চললে true দেয়।",
+      ""
+    ],
+    "java.String.isEmpty()": [
+      "স্ট্রিংয়ের দৈর্ঘ্য শূন্য কি না দেখা",
+      "স্পেস ও নতুন লাইনও দৈর্ঘ্যে ধরা হয়। সেগুলো থাকলে স্ট্রিং খালি নয়।",
+      ""
+    ],
+    "java.String.length()": [
+      "UTF-16 কোড ইউনিট গোনা",
+      "একটি সম্পূরক Unicode অক্ষরের জন্য দুই char লাগতে পারে। কোড পয়েন্ট গুনতে codePointCount ব্যবহার করুন।",
+      ""
+    ],
+    "java.String.charAt(int)": [
+      "ইনডেক্স থেকে UTF-16 কোড ইউনিট নেওয়া",
+      "একটি char ফেরত দেয়, যা সারোগেট জোড়ার অর্ধেক হতে পারে। বৈধ ইনডেক্স 0 থেকে length() বাদ 1 পর্যন্ত।",
+      ""
+    ],
+    "java.String.lines()": [
+      "স্ট্রিংয়ের লাইনগুলোর স্ট্রিম নেওয়া",
+      "LF, CR ও CRLF চেনে। শেষে লাইন সমাপ্তি থাকলে অতিরিক্ত খালি লাইন যোগ হয় না।",
+      ""
+    ],
+    "java.String.join(java.lang.CharSequence,java.lang.Iterable)": [
+      "বিভাজক দিয়ে স্ট্রিং জোড়া",
+      "স্ট্যাটিক মেথড আইটেমগুলোর মধ্যে delimiter বসায়। null আইটেমটি null লেখা হয়ে যায়।",
+      ""
+    ],
+    "java.String.repeat(int)": [
+      "স্ট্রিং নির্দিষ্ট বার পুনরাবৃত্তি করা",
+      "শূন্য বার হলে খালি স্ট্রিং দেয়। ঋণাত্মক সংখ্যা IllegalArgumentException দেয়।",
+      ""
+    ],
+    "java.String.toLowerCase(java.util.Locale)": [
+      "লোকেল অনুযায়ী ছোট হাতের করা",
+      "ভাষা-নিরপেক্ষ আইডেন্টিফায়ারের জন্য Locale.ROOT ব্যবহার করুন। অক্ষরের হাত বদলের নিয়ম ভাষা অনুযায়ী বদলায়।",
+      ""
+    ],
+    "java.String.toUpperCase(java.util.Locale)": [
+      "লোকেল অনুযায়ী বড় হাতের করা",
+      "char মানের সংখ্যা বদলাতে পারে। যেমন Locale.ROOT-এ ß থেকে SS হয়।",
+      ""
+    ],
+    "java.String.splitWithDelimiters(java.lang.String,int)": [
+      "বিভাজক রেখে স্ট্রিং ভাগ করা",
+      "Java 21-এ যোগ হয়েছে। ফলাফলে লেখার অংশ ও মিলে যাওয়া বিভাজক পালা করে আসে।",
+      ""
+    ],
+    "java.ArrayList.add(E)": [
+      "লিস্টের শেষে আইটেম যোগ করা",
+      "একই ArrayList বদলে true দেয়। ডুপ্লিকেট ও null গ্রহণ করে।",
+      ""
+    ],
+    "java.ArrayList.add(int,E)": [
+      "ইনডেক্সে আইটেম ঢোকানো",
+      "ওই ইনডেক্সের আইটেম ও পরেরগুলো সরায়। size()-তেও ঢোকানো যায়।",
+      ""
+    ],
+    "java.ArrayList.get(int)": [
+      "ইনডেক্স দিয়ে আইটেম পড়া",
+      "বৈধ ইনডেক্স 0 থেকে size() বাদ 1 পর্যন্ত। এর বাইরে IndexOutOfBoundsException হয়।",
+      ""
+    ],
+    "java.ArrayList.set(int,E)": [
+      "আইটেম বদলে পুরোনো মান ফেরত দেওয়া",
+      "আকার বদলায় না। ওই ইনডেক্সে আগে রাখা আইটেমটি ফেরত দেয়।",
+      ""
+    ],
+    "java.ArrayList.remove(int)": [
+      "ইনডেক্স দিয়ে আইটেম বাদ দেওয়া",
+      "বাদ দেওয়া আইটেম ফেরত দেয় ও পরেরগুলো বামে সরায়। ArrayList<Integer>-এ int দিলে এই ওভারলোড বেছে নেয়।",
+      ""
+    ],
+    "java.ArrayList.remove(java.lang.Object)": [
+      "প্রথম সমান আইটেম বাদ দেওয়া",
+      "মিল সরাতে পারলে true দেয়। Integer মান অনুসারে সরাতে Integer অবজেক্ট পাঠান।",
+      ""
+    ],
+    "java.ArrayList.subList(int,int)": [
+      "লিস্টের নির্দিষ্ট অংশের ভিউ নেওয়া",
+      "শেষ ইনডেক্স অন্তর্ভুক্ত নয়। ভিউয়ের পরিবর্তন মূল লিস্টে দেখা যায়। ভিউয়ের বাইরে মূল লিস্টের কাঠামো বদলানো এড়িয়ে চলুন।",
+      ""
+    ],
+    "java.ArrayList.sort(java.util.Comparator)": [
+      "কম্প্যারেটর দিয়ে লিস্ট সাজানো",
+      "একই লিস্ট সাজায় এবং সমান আইটেমের ক্রম বজায় রাখে। null কম্প্যারেটর স্বাভাবিক ক্রম ব্যবহার করে।",
+      ""
+    ],
+    "java.ArrayList.getFirst()": [
+      "প্রথম আইটেম নেওয়া",
+      "Java 21 থেকে আছে। লিস্ট খালি হলে NoSuchElementException হয়।",
+      ""
+    ],
+    "java.ArrayList.getLast()": [
+      "শেষ আইটেম নেওয়া",
+      "Java 21 থেকে আছে। লিস্ট খালি হলে NoSuchElementException হয়।",
+      ""
+    ],
+    "java.ArrayList.removeIf(java.util.function.Predicate)": [
+      "শর্ত মেলা আইটেম বাদ দেওয়া",
+      "প্রেডিকেট যেগুলোর জন্য true দেয়, সেগুলো সরায়। ফেরত দেওয়া মান জানায় লিস্ট বদলেছে কি না।",
+      ""
+    ],
+    "java.HashMap.get(java.lang.Object)": [
+      "কী দিয়ে মান নেওয়া",
+      "কী না থাকলে বা তার মান null হলে null দেয়। পার্থক্য বুঝতে containsKey ব্যবহার করুন।",
+      ""
+    ],
+    "java.HashMap.put(K,V)": [
+      "মান যোগ করা বা বদলানো",
+      "একই কীর আগের ম্যাপিং বদলায়। পুরোনো মান বা null ফেরত দেয়।",
+      ""
+    ],
+    "java.HashMap.getOrDefault(java.lang.Object,V)": [
+      "মান বা বিকল্প মান নেওয়া",
+      "শুধু কী না থাকলে বিকল্প মান ব্যবহার করে। আগের ম্যাপিংয়ের মান null হলে null ফেরত দেয়।",
+      ""
+    ],
+    "java.HashMap.putIfAbsent(K,V)": [
+      "কী অনুপস্থিত থাকলে মান রাখা",
+      "আগের মান null হলেও নতুন মান রাখা যায়। আগের মান null না হলে সেটি রাখে ও ফেরত দেয়।",
+      ""
+    ],
+    "java.HashMap.containsKey(java.lang.Object)": [
+      "কী আছে কি না পরীক্ষা করা",
+      "রাখা মানের ওপর নির্ভর না করে কী আছে কি না পরীক্ষা করে।",
+      ""
+    ],
+    "java.HashMap.remove(java.lang.Object)": [
+      "কী দিয়ে ম্যাপিং সরানো",
+      "আগের মান ফেরত দেয়। কী না থাকলে বা আগের মান null হলে null দেয়।",
+      ""
+    ],
+    "java.HashMap.computeIfAbsent(K,java.util.function.Function)": [
+      "কী অনুপস্থিত থাকলে মান হিসাব করা",
+      "কী না থাকলে বা null-এর সঙ্গে ম্যাপ করা থাকলে ফাংশন ডাকে। ফল null হলে কোনো ম্যাপিং হয় না।",
+      ""
+    ],
+    "java.HashMap.merge(K,V,java.util.function.BiFunction)": [
+      "মান যোগ করা বা মিলিয়ে নেওয়া",
+      "আগে null ছাড়া অন্য কোনো মান না থাকলে দেওয়া মান রাখে। নইলে মার্জ ফাংশন ডাকে। তার ফল null হলে এন্ট্রি সরায়।",
+      ""
+    ],
+    "java.HashMap.entrySet()": [
+      "কী-মান এন্ট্রির ভিউ নেওয়া",
+      "ভিউ মূল ম্যাপের সঙ্গে যুক্ত থাকে। HashMap ইটারেশনের ক্রম নিশ্চিত করে না।",
+      ""
+    ],
+    "java.HashSet.add(E)": [
+      "অনন্য আইটেম যোগ করা",
+      "নতুন আইটেম যোগ হলে তবেই true দেয়। HashSet একটি null আইটেম গ্রহণ করে।",
+      ""
+    ],
+    "java.HashSet.contains(java.lang.Object)": [
+      "সেটে আইটেম আছে কি না দেখা",
+      "সমতা দিয়ে সদস্যপদ পরীক্ষা করে। কাস্টম ক্লাসে equals ও hashCode সামঞ্জস্যপূর্ণ রাখুন।",
+      ""
+    ],
+    "java.HashSet.remove(java.lang.Object)": [
+      "সেট থেকে আইটেম সরানো",
+      "আইটেমটি ছিল এবং সরানো হলে true দেয়।",
+      ""
+    ],
+    "java.HashSet.size()": [
+      "সেটের আইটেম গোনা",
+      "অনন্য আইটেমের সংখ্যা দেয়। ইটারেশনের ক্রম নির্ধারিত নয়।",
+      ""
+    ],
+    "java.HashSet.clear()": [
+      "সেটের সব আইটেম সরানো",
+      "মূল HashSet বদলায়। এরপর isEmpty true দেয়।",
+      ""
+    ]
+  }
+}

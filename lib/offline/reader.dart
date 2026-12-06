@@ -278,20 +278,23 @@ class _ArticleCode extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Align(
-              alignment: Alignment.centerRight,
+              alignment: AlignmentDirectional.centerEnd,
               child: CopyTextButton(
                 text: code,
                 tooltip: context.tr('Copy example'),
               ),
             ),
-            SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(12, 0, 12, 13),
-              scrollDirection: Axis.horizontal,
-              child: Text(
-                code,
-                style: TextStyle(
-                  fontFamily: 'monospace',
-                  color: colors.onSurface,
+            Directionality(
+              textDirection: TextDirection.ltr,
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(12, 0, 12, 13),
+                scrollDirection: Axis.horizontal,
+                child: Text(
+                  code,
+                  style: TextStyle(
+                    fontFamily: 'monospace',
+                    color: colors.onSurface,
+                  ),
                 ),
               ),
             ),

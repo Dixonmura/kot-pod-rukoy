@@ -196,7 +196,7 @@ class _UpdateScreenState extends State<UpdateScreen> {
                 Text(context.tr('Checks published versions on GitHub.')),
                 const SizedBox(height: 12),
                 Align(
-                  alignment: Alignment.centerLeft,
+                  alignment: AlignmentDirectional.centerStart,
                   child: FilledButton.tonalIcon(
                     onPressed: idle ? _check : null,
                     icon: const Icon(Icons.refresh),
@@ -204,7 +204,7 @@ class _UpdateScreenState extends State<UpdateScreen> {
                   ),
                 ),
                 Align(
-                  alignment: Alignment.centerLeft,
+                  alignment: AlignmentDirectional.centerStart,
                   child: TextButton.icon(
                     onPressed: () => openDocumentation(githubReleases),
                     icon: const Icon(Icons.open_in_new, size: 17),

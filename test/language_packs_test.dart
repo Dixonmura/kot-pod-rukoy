@@ -14,8 +14,8 @@ void main() {
     Language.values.map((language) => File(language.asset).readAsStringSync()),
   );
 
-  test('both language packs match every built-in method card', () {
-    for (final language in [AppLanguage.ru, AppLanguage.es]) {
+  test('all language packs match every built-in method card', () {
+    for (final language in AppLanguage.values.skip(1)) {
       final pack = LanguagePack.decode(language, _fixture(language.name));
       expect(
         pack.methods.keys.toSet(),
@@ -44,7 +44,7 @@ void main() {
     addTearDown(library.dispose);
     await library.download(AppLanguage.ru);
     await library.download(AppLanguage.es);
-    expect(library.available, AppLanguage.values);
+    expect(library.available, [AppLanguage.en, AppLanguage.ru, AppLanguage.es]);
 
     final reopened = LanguagePacks(supportDirectory: () async => folder);
     addTearDown(reopened.dispose);

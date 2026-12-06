@@ -1,0 +1,903 @@
+{
+  "schema": 1,
+  "language": "zh",
+  "interface": {
+    "{count} cards": "{count} 张卡片",
+    "{type} methods": "{type} 的方法",
+    "A method card ID is duplicated.": "方法卡片的 ID 重复。",
+    "About {size} KiB": "约 {size} KiB",
+    "About {size} KiB for the interface and method cards.": "界面和方法卡片约占 {size} KiB。",
+    "Accent color": "强调色",
+    "Add": "添加",
+    "Add to favorites": "添加到收藏",
+    "All classes": "所有类",
+    "All downloaded libraries": "所有已下载的文档库",
+    "All languages": "所有编程语言",
+    "An archived file is damaged.": "压缩包内的文件已损坏。",
+    "Android could not open the APK installer.": "Android 无法打开 APK 安装程序。",
+    "Android permission": "Android 安装权限",
+    "Android requires permission to install from this app. Grant permission, then return and tap Install.": "请在 Android 设置中允许从此应用安装，然后返回并点按“安装”。",
+    "Appearance": "外观",
+    "Archive on the website": "网站上的压缩包",
+    "Blue": "蓝色",
+    "Bookmark a method from its details": "在方法详情中添加收藏",
+    "Bottom": "底部",
+    "Built in": "内置",
+    "C language and standard library · DevDocs": "C 语言与标准库 · DevDocs",
+    "C# language specification · v8 edition": "C# 语言规范 · 第 8 版",
+    "C++ language and standard library · DevDocs": "C++ 语言与标准库 · DevDocs",
+    "Cancel": "取消",
+    "Check for updates": "检查更新",
+    "Check the connection and available device space.": "请检查网络连接和设备剩余空间。",
+    "Checks published versions on GitHub.": "检查 GitHub 上已发布的版本。",
+    "Class": "类",
+    "Classes": "类",
+    "Clear search": "清除搜索",
+    "Code from another device": "其他设备上的代码",
+    "Collapse search": "收起搜索",
+    "Confirm installation in Android to finish.": "请在 Android 中确认安装。",
+    "Copied": "已复制",
+    "Copy example": "复制示例",
+    "Copy favorites": "复制收藏",
+    "Copy link": "复制链接",
+    "Copy method card": "复制方法卡片",
+    "Copy output": "复制输出",
+    "Copy transfer code": "复制传输码",
+    "Could not change the language pack. Try again.": "无法更改语言包。请重试。",
+    "Could not check releases. Check the GitHub connection.": "无法检查发布版本。请检查与 GitHub 的连接。",
+    "Could not copy": "无法复制",
+    "Could not determine the app version.": "无法确定应用版本。",
+    "Could not download the update. Check the connection and free space.": "无法下载更新。请检查连接和可用空间。",
+    "Could not open library storage.": "无法打开文档库存储。",
+    "Could not open the browser": "无法打开浏览器",
+    "Could not open the reference": "无法打开参考手册",
+    "Could not open the system installer.": "无法打开系统安装程序。",
+    "Could not read the archive contents.": "无法读取压缩包内容。",
+    "Could not read the index. Retry": "无法读取索引。重试",
+    "Could not read the OpenJDK package.": "无法读取 OpenJDK 软件包。",
+    "Could not read the page": "无法读取页面",
+    "Could not save the appearance settings": "无法保存外观设置",
+    "Could not save the changes": "无法保存更改",
+    "Could not save the reference settings.": "无法保存参考手册设置。",
+    "Day": "日间",
+    "Documentation language": "文档语言",
+    "Documentation on the website": "网站上的文档",
+    "Download": "下载",
+    "Download {language}": "下载 {language}",
+    "Download {language} documentation?": "下载 {language} 文档？",
+    "Download {language}?": "下载 {language}？",
+    "Download a library to read and search it on this device without internet access.": "下载文档库后，即可在本设备上离线阅读和搜索。",
+    "Download size {size}.": "下载大小为 {size}。",
+    "Download version {version}?": "下载版本 {version}？",
+    "Downloading…": "正在下载…",
+    "Evening": "傍晚",
+    "Example": "示例",
+    "Favorites": "收藏",
+    "Favorites updated": "收藏已更新",
+    "Full page": "完整页面",
+    "Function": "函数",
+    "GitHub rejected the request (HTTP 403). Open GitHub releases or try another network.": "GitHub 拒绝了请求（HTTP 403）。请打开 GitHub 发布页面或尝试其他网络。",
+    "GitHub returned an unknown release format.": "GitHub 返回了未知的发布格式。",
+    "GitHub temporarily limited requests. Try again later or open GitHub releases.": "GitHub 暂时限制了请求。请稍后重试，或打开 GitHub 发布页面。",
+    "GNU Bash manual · DevDocs": "GNU Bash 手册 · DevDocs",
+    "Go guide and standard library · DevDocs": "Go 指南与标准库 · DevDocs",
+    "HTML ZIP archive": "HTML ZIP 压缩包",
+    "If this language is active, the app will switch that setting to English.": "如果正在使用此语言，相应设置将切换为英语。",
+    "Import transfer code": "导入传输码",
+    "Import ZIP": "导入 ZIP",
+    "Install": "安装",
+    "Install the {language} archive?": "安装 {language} 压缩包？",
+    "Install version {version}?": "安装版本 {version}？",
+    "Installation is unavailable on this platform.": "此平台不支持安装。",
+    "Installed · {size}": "已安装 · {size}",
+    "Installed · {size} KiB": "已安装 · {size} KiB",
+    "Installed version {version}": "已安装版本 {version}",
+    "Interface language": "界面语言",
+    "Invalid documentation path.": "文档路径无效。",
+    "Kotlin guide and API · DevDocs": "Kotlin 指南与 API · DevDocs",
+    "Language": "语言",
+    "Languages": "语言",
+    "Later": "稍后",
+    "Lavender": "薰衣草紫",
+    "Library search": "搜索文档库",
+    "MDN CSS reference · DevDocs": "MDN CSS 参考 · DevDocs",
+    "MDN HTML reference · DevDocs": "MDN HTML 参考 · DevDocs",
+    "MDN JavaScript reference · DevDocs": "MDN JavaScript 参考 · DevDocs",
+    "Method details": "方法详情",
+    "Method, class, or section": "方法、类或章节",
+    "Method, class, or task": "方法、类或任务",
+    "Methods": "方法",
+    "Mint": "薄荷绿",
+    "Module": "模块",
+    "Needs ≈ {size} MiB": "约需 {size} MiB",
+    "Night": "夜间",
+    "No matches in the downloaded libraries": "已下载的文档库中没有匹配项",
+    "No methods match these filters": "没有符合这些筛选条件的方法",
+    "No newer build is available for this device.": "此设备没有可用的更新版本。",
+    "Official book The Swift Programming Language": "官方书籍 The Swift Programming Language",
+    "Official documentation": "官方文档",
+    "Offline": "离线",
+    "Offline libraries": "离线文档库",
+    "On demand": "按需打开",
+    "Open GitHub releases": "打开 GitHub 发布页面",
+    "Open search": "打开搜索",
+    "OpenJDK 21 API reference from Debian": "Debian 提供的 OpenJDK 21 API 参考",
+    "Output": "输出",
+    "Package": "软件包",
+    "Paste the code copied from the app.": "粘贴从应用中复制的代码。",
+    "Peach": "蜜桃色",
+    "PHP guide and reference · DevDocs": "PHP 指南与参考 · DevDocs",
+    "PostgreSQL guide with SQL commands · DevDocs": "PostgreSQL 指南与 SQL 命令 · DevDocs",
+    "PowerShell commands and modules · DevDocs": "PowerShell 命令与模块 · DevDocs",
+    "Pre-release": "预发行版",
+    "Preparing documents…": "正在准备文档…",
+    "Python guide and standard library": "Python 指南与标准库",
+    "Read offline": "离线阅读",
+    "Reference": "参考手册",
+    "Remove": "移除",
+    "Remove {language}": "移除 {language}",
+    "Remove {language}?": "移除 {language}？",
+    "Remove from favorites": "取消收藏",
+    "Remove the {language} library?": "移除 {language} 文档库？",
+    "Removing…": "正在移除…",
+    "Results": "结果",
+    "Retry": "重试",
+    "Ruby language and standard library · DevDocs": "Ruby 语言与标准库 · DevDocs",
+    "Rust reference and standard library · DevDocs": "Rust 参考与标准库 · DevDocs",
+    "Search": "搜索",
+    "Search all languages and classes": "搜索所有编程语言和类",
+    "Search layout": "搜索框布局",
+    "Search libraries": "搜索文档库",
+    "Search offline libraries": "搜索离线文档库",
+    "Section": "章节",
+    "Select a method from the list": "在列表中选择一个方法",
+    "Settings": "设置",
+    "Some cards from this code are missing from the reference.": "参考手册中缺少此代码中的部分卡片。",
+    "Table of contents": "目录",
+    "The APK build number must exceed the installed one.": "APK 的构建编号必须大于已安装版本。",
+    "The APK signature differs from the installed version.": "APK 签名与已安装版本不同。",
+    "The app did not recognize the transfer format.": "应用无法识别传输格式。",
+    "The app will close and Windows Installer will open.": "应用将关闭，然后打开 Windows Installer。",
+    "The archive contains invalid files.": "压缩包含有无效文件。",
+    "The archive does not contain the required documentation version.": "压缩包不包含所需版本的文档。",
+    "The archive is too large.": "压缩包过大。",
+    "The download had too many redirects.": "下载重定向次数过多。",
+    "The download is about {archive} MiB. Installation needs about {space} MiB free.": "下载约需 {archive} MiB，安装约需 {space} MiB 的可用空间。",
+    "The download link is unsupported.": "不支持此下载链接。",
+    "The downloaded documentation will be removed from this device.": "已下载的文档将从本设备移除。",
+    "The file checksum did not match.": "文件校验和不匹配。",
+    "The file download is incomplete.": "文件下载不完整。",
+    "The file size differs from the expected size.": "文件大小与预期不符。",
+    "The GitHub reply did not contain the release feed.": "GitHub 的响应中没有发布订阅源。",
+    "The language pack contains an invalid label.": "语言包含有无效的标签。",
+    "The language pack contains an invalid method.": "语言包含有无效的方法条目。",
+    "The language pack could not be read.": "无法读取语言包。",
+    "The OpenJDK package has no HTML archive.": "OpenJDK 软件包内没有 HTML 压缩包。",
+    "The Python index is damaged.": "Python 索引已损坏。",
+    "The selected documentation index is missing from the archive.": "压缩包内缺少所选文档的索引。",
+    "The server response is too large.": "服务器响应过大。",
+    "The server returned HTTP {status}.": "服务器返回 HTTP {status}。",
+    "The size will appear when the download starts.": "下载开始时将显示文件大小。",
+    "The system installer is open.": "系统安装程序已打开。",
+    "The transfer code is too long.": "传输码过长。",
+    "Theme": "主题",
+    "This APK is for a different app package.": "此 APK 属于其他应用包。",
+    "This page is missing from the downloaded library": "已下载的文档库中缺少此页面",
+    "This page is missing from the package": "软件包中缺少此页面",
+    "Top": "顶部",
+    "Transfer between devices": "设备间传输",
+    "Transfer code copied": "已复制传输码",
+    "Transfer favorites": "传输收藏",
+    "Type · {package}": "类型 · {package}",
+    "Types": "类型",
+    "TypeScript guide and reference · DevDocs": "TypeScript 指南与参考 · DevDocs",
+    "Updates": "更新",
+    "Updates are available on Android and Windows.": "Android 和 Windows 支持更新。",
+    "Version {version}": "版本 {version}",
+    "Wait for the library operation to finish.": "请等待文档库操作完成。",
+    "Wait for the offline library operation to finish.": "请等待离线文档库操作完成。",
+    "Short explanation · {language}": "简要说明 · {language}"
+  },
+  "methods": {
+    "py.str.split": [
+      "将字符串拆分为多个部分",
+      "未指定 sep 时，连续空白视为一个分隔符。显式 sep 可能产生空字符串。空分隔符会引发 ValueError。",
+      ""
+    ],
+    "py.str.strip": [
+      "去除字符串两端的字符",
+      "默认去除空白。chars 指定一组单独的字符，方法会从两端反复去除其中的字符。",
+      ""
+    ],
+    "py.str.replace": [
+      "替换子字符串",
+      "返回新字符串。非负 count 限制只替换从左侧开始的前几个匹配项。",
+      ""
+    ],
+    "py.str.startswith": [
+      "检查字符串开头",
+      "prefix 可以是字符串或字符串元组。start 和 end 像切片下标一样限制检查范围。",
+      ""
+    ],
+    "py.str.endswith": [
+      "检查字符串结尾",
+      "匹配元组中的任一后缀即可。start 和 end 限制检查范围。",
+      ""
+    ],
+    "py.str.join": [
+      "使用分隔符连接字符串",
+      "调用方法的字符串就是分隔符。iterable 中的每一项必须是字符串，否则引发 TypeError。",
+      ""
+    ],
+    "py.str.find": [
+      "查找子字符串首次出现的位置",
+      "返回在原字符串中的索引，未找到时返回 -1。",
+      ""
+    ],
+    "py.str.rfind": [
+      "查找子字符串最后出现的位置",
+      "返回最靠右的匹配索引，未找到时返回 -1。start 和 end 像切片一样限制范围。",
+      ""
+    ],
+    "py.str.index": [
+      "查找子字符串的索引",
+      "像 find 一样查找首次匹配，找不到时引发 ValueError。",
+      ""
+    ],
+    "py.str.rindex": [
+      "查找子字符串的最后一个索引",
+      "像 rfind 一样查找最靠右的匹配，找不到时引发 ValueError。",
+      ""
+    ],
+    "py.str.count": [
+      "统计子字符串的出现次数",
+      "匹配不重叠。空字符串的匹配次数比所选范围的长度多一次。",
+      ""
+    ],
+    "py.str.rsplit": [
+      "从右侧拆分字符串",
+      "当 maxsplit 有限时，从右侧选择分隔位置。返回的各部分仍保持原来的顺序。",
+      ""
+    ],
+    "py.str.splitlines": [
+      "按行拆分文本",
+      "识别多种行边界，包括 CRLF。用 keepends=True 保留行尾符号。",
+      ""
+    ],
+    "py.str.partition": [
+      "在第一个分隔符处拆分",
+      "返回分隔符前的文本、分隔符和后面的文本。找不到时，返回原字符串及两个空字符串。",
+      ""
+    ],
+    "py.str.rpartition": [
+      "在最后一个分隔符处拆分",
+      "返回分隔符前的文本、分隔符和后面的文本。找不到时，返回两个空字符串及原字符串。",
+      ""
+    ],
+    "py.str.removeprefix": [
+      "移除精确匹配的前缀",
+      "如果字符串以 prefix 开头，就移除一次。",
+      ""
+    ],
+    "py.str.removesuffix": [
+      "移除精确匹配的后缀",
+      "如果字符串以该非空后缀结尾，就移除一次。",
+      ""
+    ],
+    "py.str.lstrip": [
+      "去除左端字符",
+      "默认去除开头的空白。chars 指定一组单独的字符。",
+      ""
+    ],
+    "py.str.rstrip": [
+      "去除右端字符",
+      "默认去除末尾的空白。要去除精确匹配的后缀，请用 removesuffix。",
+      ""
+    ],
+    "py.str.lower": [
+      "转为小写",
+      "按 Unicode 小写规则返回字符串。要进行不区分大小写的比较，请用 casefold。",
+      ""
+    ],
+    "py.str.upper": [
+      "转为大写",
+      "一个输入字符可能产生多个输出字符，例如 ß 变成 SS。",
+      ""
+    ],
+    "py.str.casefold": [
+      "为不区分大小写的比较准备文本",
+      "应用 Unicode 大小写折叠规则，使 ß 和 ss 可以比较为相等。",
+      ""
+    ],
+    "py.str.capitalize": [
+      "将首字符转换为标题形式",
+      "将首字符转为标题大小写，其余字符转为小写。空字符串保持为空。",
+      ""
+    ],
+    "py.str.title": [
+      "将每组字母的首字母大写",
+      "将字母组的开头转为大写。撇号可以成为词界。",
+      ""
+    ],
+    "py.str.swapcase": [
+      "交换字母大小写",
+      "将小写转为大写，反之亦然。某些 Unicode 转换不可逆。",
+      ""
+    ],
+    "py.str.center": [
+      "使字符串居中",
+      "在两侧填充至 width。width 不大于原长度时保持不变。",
+      ""
+    ],
+    "py.str.ljust": [
+      "将字符串左对齐",
+      "在右侧重复填充一个 fillchar 字符，直到达到指定宽度。",
+      ""
+    ],
+    "py.str.rjust": [
+      "将字符串右对齐",
+      "在左侧重复填充一个 fillchar 字符，直到达到指定宽度。",
+      ""
+    ],
+    "py.str.zfill": [
+      "在前面补零",
+      "如果开头有加号或减号，零插在符号之后。宽度包含符号。",
+      ""
+    ],
+    "py.str.expandtabs": [
+      "用空格展开制表符",
+      "每个制表符前进到下一个制表位。换行符或回车符将列位置重置。",
+      ""
+    ],
+    "py.str.encode": [
+      "将文本编码为字节",
+      "返回所选编码的字节。严格模式下，不支持的字符会引发编码错误。",
+      ""
+    ],
+    "py.str.format": [
+      "填充格式模板",
+      "花括号中的字段可使用位置参数或命名参数。双花括号生成字面花括号。",
+      ""
+    ],
+    "py.str.format_map": [
+      "使用映射填充模板",
+      "直接使用映射，包括它处理缺失键的规则。",
+      ""
+    ],
+    "py.str.maketrans": [
+      "创建字符转换表",
+      "两个等长字符串按字符位置对应。第三个字符串中的字符被标记为删除。",
+      ""
+    ],
+    "py.str.translate": [
+      "按表转换字符",
+      "在 table 中查找字符编码。映射到 None 时删除字符，找不到键时保留字符。",
+      ""
+    ],
+    "py.str.isalnum": [
+      "检查是否只含字母或数字字符",
+      "非空文本仅包含 Unicode 字母或数字字符时返回 True。",
+      ""
+    ],
+    "py.str.isalpha": [
+      "检查是否只含字母",
+      "至少要有一个字符。Unicode 类别决定哪些字符是字母。",
+      ""
+    ],
+    "py.str.isascii": [
+      "检查是否只含 ASCII 字符",
+      "字符串为空或只含 U+0000 到 U+007F 间的字符时返回 True。",
+      ""
+    ],
+    "py.str.isdecimal": [
+      "检查是否只含十进制数字",
+      "接受 Unicode 的 Nd 类别。空字符串、正负号及小数分隔符均不通过。",
+      ""
+    ],
+    "py.str.isdigit": [
+      "检查是否只含数字",
+      "接受十进制数字以及某些其他 Unicode 数字，例如上标数字。",
+      ""
+    ],
+    "py.str.isnumeric": [
+      "检查是否只含数值字符",
+      "包括十进制数字和其他 Unicode 数值字符，例如 ½。",
+      ""
+    ],
+    "py.str.isidentifier": [
+      "检查 Python 标识符的形式",
+      "检查文本的形式能否作为标识符。用 keyword.iskeyword 判断是否为保留字。",
+      ""
+    ],
+    "py.str.islower": [
+      "检查文本是否为小写",
+      "至少有一个有大小写的字符，且所有此类字符都是小写。",
+      ""
+    ],
+    "py.str.isupper": [
+      "检查文本是否为大写",
+      "至少有一个有大小写的字符，且所有此类字符都是大写。",
+      ""
+    ],
+    "py.str.istitle": [
+      "检查文本是否为标题格式",
+      "至少包含一个有大小写的字符。每组以大写开头，其余为小写。",
+      ""
+    ],
+    "py.str.isspace": [
+      "检查是否只含空白",
+      "空格、制表符和换行符都算空白。空字符串返回 False。",
+      ""
+    ],
+    "py.str.isprintable": [
+      "检查字符是否可打印",
+      "使用 repr 的 Unicode 规则。空字符串和普通空格通过，制表符和换行符不通过。",
+      ""
+    ],
+    "py.list.append": [
+      "追加单个元素",
+      "将 x 作为单个元素追加，更改原列表并返回 None。",
+      ""
+    ],
+    "py.list.extend": [
+      "追加可迭代对象中的元素",
+      "把可迭代对象的各个元素添加到现有列表。",
+      ""
+    ],
+    "py.list.insert": [
+      "在指定下标之前插入元素",
+      "将该下标及之后的现有元素向右移动，返回 None。",
+      ""
+    ],
+    "py.list.remove": [
+      "删除第一个相等的元素",
+      "按相等关系比较元素。找不到 x 时引发 ValueError。",
+      ""
+    ],
+    "py.list.pop": [
+      "删除并返回指定下标的元素",
+      "默认删除最后一个元素。列表为空或索引无效时引发 IndexError。",
+      ""
+    ],
+    "py.list.clear": [
+      "清空列表",
+      "移除原列表中的所有元素，其他对该列表的引用也会看到更改。",
+      ""
+    ],
+    "py.list.index": [
+      "查找首个匹配的下标",
+      "返回原列表中的下标。找不到该值时引发 ValueError。",
+      ""
+    ],
+    "py.list.count": [
+      "统计相等元素",
+      "返回与 x 相等的元素数量。",
+      ""
+    ],
+    "py.list.sort": [
+      "对列表进行原地排序",
+      "排序是稳定的。key 为每个元素计算一个键。方法修改列表并返回 None。",
+      ""
+    ],
+    "py.list.reverse": [
+      "原地反转列表",
+      "反转同一个列表的元素顺序，返回 None。",
+      ""
+    ],
+    "py.list.copy": [
+      "创建列表的浅拷贝",
+      "创建新的外层列表。嵌套的可变对象仍可能共享。",
+      ""
+    ],
+    "py.dict.get": [
+      "取值并支持默认值",
+      "键不存在时返回 default。若键存在且值为 None，则返回 None。",
+      ""
+    ],
+    "py.dict.setdefault": [
+      "获取值或插入默认值",
+      "键不存在时插入 default 并返回它，已有的值保持不变。",
+      ""
+    ],
+    "py.dict.update": [
+      "用其他数据更新字典",
+      "接受映射、键值对和关键字参数。新值会覆盖同键的现有值。",
+      ""
+    ],
+    "py.dict.pop": [
+      "删除键并返回它的值",
+      "键不存在时返回传入的默认值。若未提供默认值，则引发 KeyError。",
+      ""
+    ],
+    "py.dict.popitem": [
+      "删除最近添加的条目",
+      "按后进先出顺序返回键值元组。空字典会引发 KeyError。",
+      ""
+    ],
+    "py.dict.keys": [
+      "获取键的视图",
+      "视图会反映字典的变化，按插入顺序迭代键。",
+      ""
+    ],
+    "py.dict.values": [
+      "获取值的视图",
+      "值按键的插入顺序排列。视图会反映之后的变化。",
+      ""
+    ],
+    "py.dict.items": [
+      "获取键值对的视图",
+      "迭代会产生键值元组。视图会反映字典的变化。",
+      ""
+    ],
+    "py.dict.copy": [
+      "创建字典的浅拷贝",
+      "副本可包含独立的条目，但已有可变值仍可能共享。",
+      ""
+    ],
+    "py.dict.clear": [
+      "清空字典",
+      "清空原字典，现有的键视图和值视图也会变空。",
+      ""
+    ],
+    "py.dict.fromkeys": [
+      "用多个键创建字典",
+      "所有键共享同一个值对象。要为各键创建独立的可变值，请用字典推导式。",
+      ""
+    ],
+    "py.set.add": [
+      "向集合添加元素",
+      "相等的值不会重复添加。元素必须可哈希。",
+      ""
+    ],
+    "py.set.remove": [
+      "从集合中删除已有元素",
+      "如果不存在该元素则引发 KeyError。需要忽略缺失元素时使用 discard。",
+      ""
+    ],
+    "py.set.discard": [
+      "从集合中删除元素（如果存在）",
+      "如果集合没有该元素，集合不变。",
+      ""
+    ],
+    "py.set.union": [
+      "求集合的并集",
+      "返回新的集合，包含调用集合及所有传入可迭代对象中的元素。",
+      ""
+    ],
+    "py.set.intersection": [
+      "求集合的交集",
+      "返回新集合，包含调用集合和所有传入可迭代对象共同具有的元素。",
+      ""
+    ],
+    "py.set.difference": [
+      "求集合的差集",
+      "只保留调用集合中未出现在任何传入可迭代对象中的元素。",
+      ""
+    ],
+    "py.set.symmetric_difference": [
+      "求集合的对称差集",
+      "只保留属于两边之一的元素。",
+      ""
+    ],
+    "py.set.isdisjoint": [
+      "检查两个集合是否不相交",
+      "与 other 的交集为空时返回 True。",
+      ""
+    ],
+    "py.set.issubset": [
+      "检查是否为子集",
+      "调用集合的所有元素都在 other 中时返回 True。相等的集合也满足。",
+      ""
+    ],
+    "py.set.issuperset": [
+      "检查是否为超集",
+      "调用集合包含 other 的所有元素时返回 True。相等的集合也满足。",
+      ""
+    ],
+    "py.set.copy": [
+      "创建集合的浅拷贝",
+      "返回新集合。对副本增删元素不会影响原集合。",
+      ""
+    ],
+    "py.set.pop": [
+      "任意移除一个元素并返回它",
+      "不规定选择顺序。空集合会引发 KeyError。",
+      ""
+    ],
+    "py.set.clear": [
+      "清空集合",
+      "移除可变集合中的所有元素，返回 None。",
+      ""
+    ],
+    "py.set.update": [
+      "将元素添加到现有集合",
+      "修改调用集合，使其包含所有传入可迭代对象中的元素。",
+      ""
+    ],
+    "py.set.intersection_update": [
+      "仅保留共有的集合元素",
+      "修改集合，仅保留每个传入可迭代对象都包含的元素。",
+      ""
+    ],
+    "py.set.difference_update": [
+      "移除出现在其他集合中的元素",
+      "修改集合，删除出现在任何传入可迭代对象中的元素。",
+      ""
+    ],
+    "py.set.symmetric_difference_update": [
+      "用对称差集替换集合内容",
+      "修改原集合，仅保留属于其中一边的元素。",
+      ""
+    ],
+    "py.tuple.count": [
+      "统计元组中相等的元素",
+      "统计元组中与 x 相等的元素数量。",
+      ""
+    ],
+    "py.tuple.index": [
+      "查找元组中首个匹配项",
+      "返回从原始元组开头计数的索引。找不到时引发 ValueError。",
+      ""
+    ],
+    "java.String.split(java.lang.String)": [
+      "使用正则表达式拆分字符串",
+      "分隔符是正则表达式。此重载会丢弃末尾的空字符串。",
+      ""
+    ],
+    "java.String.split(java.lang.String,int)": [
+      "按指定限制拆分字符串",
+      "正数 limit 限制部分数量。负数 limit 会保留末尾的空元素。",
+      ""
+    ],
+    "java.String.strip()": [
+      "移除两端的空白",
+      "采用 Character.isWhitespace。两端无需处理时返回未改变的字符串。",
+      ""
+    ],
+    "java.String.trim()": [
+      "移除两端值不超过 U+0020 的字符",
+      "去掉开头和末尾值不大于 U+0020 的字符。如需按 Character.isWhitespace 判断，请用 strip。",
+      ""
+    ],
+    "java.String.replace(java.lang.CharSequence,java.lang.CharSequence)": [
+      "按字面值替换子字符串",
+      "按字面值处理目标和替换文本，从左到右查找不重叠的匹配。",
+      ""
+    ],
+    "java.String.replace(char,char)": [
+      "替换一个 char 的所有出现位置",
+      "处理单个 char 值。String 对象不可变。",
+      ""
+    ],
+    "java.String.replaceAll(java.lang.String,java.lang.String)": [
+      "替换正则表达式的匹配项",
+      "正则表达式遵循 Pattern 规则。替换项可以用美元符号引用捕获组。",
+      ""
+    ],
+    "java.String.contains(java.lang.CharSequence)": [
+      "检查是否包含字面子字符串",
+      "区分大小写，将参数作为字面值处理。",
+      ""
+    ],
+    "java.String.substring(int)": [
+      "从指定索引获取子字符串",
+      "包含起始索引，索引按 UTF-16 代码单元计数。",
+      ""
+    ],
+    "java.String.substring(int,int)": [
+      "获取两个索引之间的子字符串",
+      "包含起始索引，不包含结束索引。两个索引相等时得到空字符串。",
+      ""
+    ],
+    "java.String.indexOf(java.lang.String)": [
+      "查找子字符串的首次匹配",
+      "返回 UTF-16 代码单元的索引，找不到返回 -1。",
+      ""
+    ],
+    "java.String.indexOf(java.lang.String,int)": [
+      "从指定位置查找子字符串",
+      "返回相对于整个字符串的索引。负的 fromIndex 当作 0。",
+      ""
+    ],
+    "java.String.lastIndexOf(java.lang.String)": [
+      "查找子字符串的最后一次匹配",
+      "从右向左查找，返回匹配项的起始索引，找不到返回 -1。",
+      ""
+    ],
+    "java.String.startsWith(java.lang.String)": [
+      "检查字符串前缀",
+      "从字符串开头比较字符。空前缀匹配所有字符串。",
+      ""
+    ],
+    "java.String.endsWith(java.lang.String)": [
+      "检查字符串后缀",
+      "在字符串结尾比较字符。空后缀匹配所有字符串。",
+      ""
+    ],
+    "java.String.equals(java.lang.Object)": [
+      "比较字符串内容",
+      "字符序列相同即相等。null 或其他类型的对象返回 false。",
+      ""
+    ],
+    "java.String.equalsIgnoreCase(java.lang.String)": [
+      "忽略大小写比较字符串",
+      "不考虑区域设置且要求长度相同，即使大小写转换可能使一个字符变成两个。",
+      ""
+    ],
+    "java.String.isBlank()": [
+      "检查字符串是否为空或仅含空白",
+      "字符串为空，或每个代码点都符合 Character.isWhitespace 时返回 true。",
+      ""
+    ],
+    "java.String.isEmpty()": [
+      "检查字符串的长度是否为零",
+      "空格和换行符计入长度。含这些字符的字符串不为空。",
+      ""
+    ],
+    "java.String.length()": [
+      "统计 UTF-16 代码单元",
+      "一个 Unicode 补充字符可能占两个 char。统计代码点请用 codePointCount。",
+      ""
+    ],
+    "java.String.charAt(int)": [
+      "按索引获取 UTF-16 代码单元",
+      "返回一个 char，可能是代理对的一半。有效索引从 0 到 length() 减 1。",
+      ""
+    ],
+    "java.String.lines()": [
+      "将字符串的各行作为流返回",
+      "识别 LF、CR 和 CRLF。结尾的行终止符不会额外产生空行。",
+      ""
+    ],
+    "java.String.join(java.lang.CharSequence,java.lang.Iterable)": [
+      "用分隔符连接字符串",
+      "此静态方法在元素之间插入 delimiter。null 元素变成文本 null。",
+      ""
+    ],
+    "java.String.repeat(int)": [
+      "重复字符串指定次数",
+      "次数为零时返回空字符串，负数会引发 IllegalArgumentException。",
+      ""
+    ],
+    "java.String.toLowerCase(java.util.Locale)": [
+      "按区域设置转为小写",
+      "与语言无关的标识符可用 Locale.ROOT。不同语言的转换规则可能不同。",
+      ""
+    ],
+    "java.String.toUpperCase(java.util.Locale)": [
+      "按区域设置转为大写",
+      "char 的数量可能变化。例如在 Locale.ROOT 下，ß 变成 SS。",
+      ""
+    ],
+    "java.String.splitWithDelimiters(java.lang.String,int)": [
+      "拆分字符串并保留分隔符",
+      "Java 21 引入。结果交替包含文本片段和匹配到的分隔符。",
+      ""
+    ],
+    "java.ArrayList.add(E)": [
+      "在列表末尾添加元素",
+      "修改原 ArrayList 并返回 true。接受重复元素和 null。",
+      ""
+    ],
+    "java.ArrayList.add(int,E)": [
+      "在指定索引处插入元素",
+      "移开该索引处及其后的元素。可以在 size() 处插入。",
+      ""
+    ],
+    "java.ArrayList.get(int)": [
+      "按索引读取元素",
+      "有效索引从 0 到 size() 减 1。越界时抛出 IndexOutOfBoundsException。",
+      ""
+    ],
+    "java.ArrayList.set(int,E)": [
+      "替换元素并返回旧值",
+      "列表大小不变。返回此前存储于该索引的元素。",
+      ""
+    ],
+    "java.ArrayList.remove(int)": [
+      "按索引移除元素",
+      "返回已移除的元素，并将其后的元素左移。对 ArrayList<Integer> 传入 int 会选择此重载。",
+      ""
+    ],
+    "java.ArrayList.remove(java.lang.Object)": [
+      "移除第一个相等的元素",
+      "成功移除时返回 true。要按值移除 Integer，应传入 Integer 对象。",
+      ""
+    ],
+    "java.ArrayList.subList(int,int)": [
+      "获取列表中某个范围的视图",
+      "不包括结束索引。对视图的更改在原列表中可见。避免绕过视图修改原列表的结构。",
+      ""
+    ],
+    "java.ArrayList.sort(java.util.Comparator)": [
+      "使用比较器对列表排序",
+      "在原列表上排序，保持相等元素的相对顺序。比较器为 null 时使用自然顺序。",
+      ""
+    ],
+    "java.ArrayList.getFirst()": [
+      "获取第一个元素",
+      "自 Java 21 起可用。空列表会抛出 NoSuchElementException。",
+      ""
+    ],
+    "java.ArrayList.getLast()": [
+      "获取最后一个元素",
+      "自 Java 21 起可用。空列表会抛出 NoSuchElementException。",
+      ""
+    ],
+    "java.ArrayList.removeIf(java.util.function.Predicate)": [
+      "删除满足条件的元素",
+      "删除谓词返回 true 的元素。返回值表示列表是否改变。",
+      ""
+    ],
+    "java.HashMap.get(java.lang.Object)": [
+      "按键获取值",
+      "键不存在或映射到 null 时均返回 null。使用 containsKey 区分两种情况。",
+      ""
+    ],
+    "java.HashMap.put(K,V)": [
+      "添加或替换值",
+      "替换同一个键的已有映射。返回旧值或 null。",
+      ""
+    ],
+    "java.HashMap.getOrDefault(java.lang.Object,V)": [
+      "获取值或使用备用值",
+      "只有键不存在时才使用默认值。键已映射到 null 时返回 null。",
+      ""
+    ],
+    "java.HashMap.putIfAbsent(K,V)": [
+      "在键缺失时保存值",
+      "现有值为 null 时也允许写入。现有非空值会保留并返回。",
+      ""
+    ],
+    "java.HashMap.containsKey(java.lang.Object)": [
+      "检查键是否存在",
+      "判断是否存在该键，不受所存值影响。",
+      ""
+    ],
+    "java.HashMap.remove(java.lang.Object)": [
+      "按键删除映射",
+      "返回旧值。键不存在或原值为 null 时都返回 null。",
+      ""
+    ],
+    "java.HashMap.computeIfAbsent(K,java.util.function.Function)": [
+      "在键缺失时计算值",
+      "键不存在或映射到 null 时调用函数。结果为 null 时不建立映射。",
+      ""
+    ],
+    "java.HashMap.merge(K,V,java.util.function.BiFunction)": [
+      "添加或合并值",
+      "没有旧的非 null 值时保存传入值。否则调用合并函数，其结果为 null 时删除条目。",
+      ""
+    ],
+    "java.HashMap.entrySet()": [
+      "获取键值条目的视图",
+      "此视图与映射相连。HashMap 不保证迭代顺序。",
+      ""
+    ],
+    "java.HashSet.add(E)": [
+      "添加唯一元素",
+      "只有添加了新元素才返回 true。HashSet 允许一个 null 元素。",
+      ""
+    ],
+    "java.HashSet.contains(java.lang.Object)": [
+      "检查集合是否包含元素",
+      "按相等关系判断。自定义类的 equals 与 hashCode 必须一致。",
+      ""
+    ],
+    "java.HashSet.remove(java.lang.Object)": [
+      "从集合移除元素",
+      "元素存在且成功移除时返回 true。",
+      ""
+    ],
+    "java.HashSet.size()": [
+      "统计集合元素数量",
+      "返回唯一元素的数量。迭代顺序未指定。",
+      ""
+    ],
+    "java.HashSet.clear()": [
+      "移除集合中的全部元素",
+      "修改原 HashSet。之后 isEmpty 返回 true。",
+      ""
+    ]
+  }
+}

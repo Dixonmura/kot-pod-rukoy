@@ -1,0 +1,903 @@
+{
+  "schema": 1,
+  "language": "ja",
+  "interface": {
+    "{count} cards": "カード {count} 件",
+    "{type} methods": "{type} のメソッド",
+    "A method card ID is duplicated.": "メソッドカードの ID が重複しています。",
+    "About {size} KiB": "約 {size} KiB",
+    "About {size} KiB for the interface and method cards.": "画面表示とメソッドカードに約 {size} KiB 必要です。",
+    "Accent color": "アクセントカラー",
+    "Add": "追加",
+    "Add to favorites": "お気に入りに追加",
+    "All classes": "すべてのクラス",
+    "All downloaded libraries": "ダウンロード済みのすべてのライブラリ",
+    "All languages": "すべてのプログラミング言語",
+    "An archived file is damaged.": "アーカイブ内のファイルが破損しています。",
+    "Android could not open the APK installer.": "Android で APK インストーラーを開けませんでした。",
+    "Android permission": "Android のインストール許可",
+    "Android requires permission to install from this app. Grant permission, then return and tap Install.": "Android の設定でこのアプリからのインストールを許可してください。戻ったら「インストール」をタップします。",
+    "Appearance": "外観",
+    "Archive on the website": "ウェブサイトのアーカイブ",
+    "Blue": "ブルー",
+    "Bookmark a method from its details": "メソッドの詳細からお気に入りに追加できます",
+    "Bottom": "下部",
+    "Built in": "内蔵",
+    "C language and standard library · DevDocs": "C 言語と標準ライブラリ · DevDocs",
+    "C# language specification · v8 edition": "C# 言語仕様 · バージョン 8",
+    "C++ language and standard library · DevDocs": "C++ 言語と標準ライブラリ · DevDocs",
+    "Cancel": "キャンセル",
+    "Check for updates": "更新を確認",
+    "Check the connection and available device space.": "接続と端末の空き容量を確認してください。",
+    "Checks published versions on GitHub.": "GitHub で公開されているバージョンを確認します。",
+    "Class": "クラス",
+    "Classes": "クラス一覧",
+    "Clear search": "検索をクリア",
+    "Code from another device": "別の端末からのコード",
+    "Collapse search": "検索を折りたたむ",
+    "Confirm installation in Android to finish.": "Android でインストールを確認してください。",
+    "Copied": "コピーしました",
+    "Copy example": "例をコピー",
+    "Copy favorites": "お気に入りをコピー",
+    "Copy link": "リンクをコピー",
+    "Copy method card": "メソッドカードをコピー",
+    "Copy output": "出力をコピー",
+    "Copy transfer code": "引き継ぎコードをコピー",
+    "Could not change the language pack. Try again.": "言語パックを変更できませんでした。再試行してください。",
+    "Could not check releases. Check the GitHub connection.": "リリースを確認できませんでした。GitHub への接続を確認してください。",
+    "Could not copy": "コピーできませんでした",
+    "Could not determine the app version.": "アプリのバージョンを確認できませんでした。",
+    "Could not download the update. Check the connection and free space.": "更新をダウンロードできませんでした。接続と空き容量を確認してください。",
+    "Could not open library storage.": "ライブラリの保存先を開けませんでした。",
+    "Could not open the browser": "ブラウザーを開けませんでした",
+    "Could not open the reference": "リファレンスを開けませんでした",
+    "Could not open the system installer.": "システムのインストーラーを開けませんでした。",
+    "Could not read the archive contents.": "アーカイブの内容を読み取れませんでした。",
+    "Could not read the index. Retry": "索引を読み取れませんでした。再試行",
+    "Could not read the OpenJDK package.": "OpenJDK パッケージを読み取れませんでした。",
+    "Could not read the page": "ページを読み取れませんでした",
+    "Could not save the appearance settings": "外観の設定を保存できませんでした",
+    "Could not save the changes": "変更を保存できませんでした",
+    "Could not save the reference settings.": "リファレンスの設定を保存できませんでした。",
+    "Day": "昼",
+    "Documentation language": "ドキュメントの言語",
+    "Documentation on the website": "ウェブサイトのドキュメント",
+    "Download": "ダウンロード",
+    "Download {language}": "{language} をダウンロード",
+    "Download {language} documentation?": "{language} のドキュメントをダウンロードしますか？",
+    "Download {language}?": "{language} をダウンロードしますか？",
+    "Download a library to read and search it on this device without internet access.": "ライブラリをダウンロードすると、この端末でオフライン閲覧と検索ができます。",
+    "Download size {size}.": "ダウンロードサイズは {size} です。",
+    "Download version {version}?": "バージョン {version} をダウンロードしますか？",
+    "Downloading…": "ダウンロード中…",
+    "Evening": "夕方",
+    "Example": "例",
+    "Favorites": "お気に入り",
+    "Favorites updated": "お気に入りを更新しました",
+    "Full page": "ページ全体",
+    "Function": "関数",
+    "GitHub rejected the request (HTTP 403). Open GitHub releases or try another network.": "GitHub が要求を拒否しました（HTTP 403）。GitHub のリリースを開くか、別のネットワークでお試しください。",
+    "GitHub returned an unknown release format.": "GitHub から不明なリリース形式が返されました。",
+    "GitHub temporarily limited requests. Try again later or open GitHub releases.": "GitHub が要求数を一時的に制限しています。後で再試行するか、GitHub のリリースを開いてください。",
+    "GNU Bash manual · DevDocs": "GNU Bash マニュアル · DevDocs",
+    "Go guide and standard library · DevDocs": "Go ガイドと標準ライブラリ · DevDocs",
+    "HTML ZIP archive": "HTML の ZIP アーカイブ",
+    "If this language is active, the app will switch that setting to English.": "使用中の言語を削除すると、該当する設定が英語に戻ります。",
+    "Import transfer code": "引き継ぎコードをインポート",
+    "Import ZIP": "ZIP をインポート",
+    "Install": "インストール",
+    "Install the {language} archive?": "{language} のアーカイブをインストールしますか？",
+    "Install version {version}?": "バージョン {version} をインストールしますか？",
+    "Installation is unavailable on this platform.": "このプラットフォームではインストールできません。",
+    "Installed · {size}": "インストール済み · {size}",
+    "Installed · {size} KiB": "インストール済み · {size} KiB",
+    "Installed version {version}": "インストール済みバージョン {version}",
+    "Interface language": "表示言語",
+    "Invalid documentation path.": "ドキュメントのパスが無効です。",
+    "Kotlin guide and API · DevDocs": "Kotlin ガイドと API · DevDocs",
+    "Language": "言語",
+    "Languages": "言語設定",
+    "Later": "後で",
+    "Lavender": "ラベンダー",
+    "Library search": "ライブラリ検索",
+    "MDN CSS reference · DevDocs": "MDN CSS リファレンス · DevDocs",
+    "MDN HTML reference · DevDocs": "MDN HTML リファレンス · DevDocs",
+    "MDN JavaScript reference · DevDocs": "MDN JavaScript リファレンス · DevDocs",
+    "Method details": "メソッドの詳細",
+    "Method, class, or section": "メソッド、クラス、またはセクション",
+    "Method, class, or task": "メソッド、クラス、または作業内容",
+    "Methods": "メソッド",
+    "Mint": "ミント",
+    "Module": "モジュール",
+    "Needs ≈ {size} MiB": "約 {size} MiB が必要",
+    "Night": "夜",
+    "No matches in the downloaded libraries": "ダウンロード済みのライブラリに一致する項目がありません",
+    "No methods match these filters": "条件に一致するメソッドがありません",
+    "No newer build is available for this device.": "この端末で利用可能な新しいバージョンはありません。",
+    "Official book The Swift Programming Language": "公式書籍 The Swift Programming Language",
+    "Official documentation": "公式ドキュメント",
+    "Offline": "オフライン",
+    "Offline libraries": "オフラインライブラリ",
+    "On demand": "必要なときに表示",
+    "Open GitHub releases": "GitHub のリリースを開く",
+    "Open search": "検索を開く",
+    "OpenJDK 21 API reference from Debian": "Debian 提供の OpenJDK 21 API リファレンス",
+    "Output": "出力",
+    "Package": "パッケージ",
+    "Paste the code copied from the app.": "アプリでコピーしたコードを貼り付けてください。",
+    "Peach": "ピーチ",
+    "PHP guide and reference · DevDocs": "PHP ガイドとリファレンス · DevDocs",
+    "PostgreSQL guide with SQL commands · DevDocs": "PostgreSQL ガイドと SQL コマンド · DevDocs",
+    "PowerShell commands and modules · DevDocs": "PowerShell のコマンドとモジュール · DevDocs",
+    "Pre-release": "プレリリース",
+    "Preparing documents…": "ドキュメントを準備中…",
+    "Python guide and standard library": "Python ガイドと標準ライブラリ",
+    "Read offline": "オフラインで読む",
+    "Reference": "リファレンス",
+    "Remove": "削除",
+    "Remove {language}": "{language} を削除",
+    "Remove {language}?": "{language} を削除しますか？",
+    "Remove from favorites": "お気に入りから削除",
+    "Remove the {language} library?": "{language} のライブラリを削除しますか？",
+    "Removing…": "削除中…",
+    "Results": "検索結果",
+    "Retry": "再試行",
+    "Ruby language and standard library · DevDocs": "Ruby 言語と標準ライブラリ · DevDocs",
+    "Rust reference and standard library · DevDocs": "Rust リファレンスと標準ライブラリ · DevDocs",
+    "Search": "検索",
+    "Search all languages and classes": "すべてのプログラミング言語とクラスを検索",
+    "Search layout": "検索欄の配置",
+    "Search libraries": "ライブラリを検索",
+    "Search offline libraries": "オフラインライブラリを検索",
+    "Section": "セクション",
+    "Select a method from the list": "一覧からメソッドを選択",
+    "Settings": "設定",
+    "Some cards from this code are missing from the reference.": "このコードの一部のカードがリファレンスにありません。",
+    "Table of contents": "目次",
+    "The APK build number must exceed the installed one.": "APK のビルド番号はインストール済みの番号より大きい必要があります。",
+    "The APK signature differs from the installed version.": "APK の署名がインストール済みのバージョンと異なります。",
+    "The app did not recognize the transfer format.": "引き継ぎコードの形式を認識できませんでした。",
+    "The app will close and Windows Installer will open.": "アプリが閉じて Windows Installer が開きます。",
+    "The archive contains invalid files.": "アーカイブに無効なファイルが含まれています。",
+    "The archive does not contain the required documentation version.": "必要なバージョンのドキュメントがアーカイブにありません。",
+    "The archive is too large.": "アーカイブが大きすぎます。",
+    "The download had too many redirects.": "ダウンロード時のリダイレクトが多すぎます。",
+    "The download is about {archive} MiB. Installation needs about {space} MiB free.": "ダウンロードは約 {archive} MiB、インストールには約 {space} MiB の空き容量が必要です。",
+    "The download link is unsupported.": "このダウンロードリンクには対応していません。",
+    "The downloaded documentation will be removed from this device.": "ダウンロードしたドキュメントはこの端末から削除されます。",
+    "The file checksum did not match.": "ファイルのチェックサムが一致しません。",
+    "The file download is incomplete.": "ファイルのダウンロードが完了していません。",
+    "The file size differs from the expected size.": "ファイルのサイズが想定と異なります。",
+    "The GitHub reply did not contain the release feed.": "GitHub の応答にリリースフィードが含まれていません。",
+    "The language pack contains an invalid label.": "言語パックに無効なラベルがあります。",
+    "The language pack contains an invalid method.": "言語パックに無効なメソッドがあります。",
+    "The language pack could not be read.": "言語パックを読み取れませんでした。",
+    "The OpenJDK package has no HTML archive.": "OpenJDK パッケージに HTML アーカイブがありません。",
+    "The Python index is damaged.": "Python の索引が破損しています。",
+    "The selected documentation index is missing from the archive.": "選択したドキュメントの索引がアーカイブにありません。",
+    "The server response is too large.": "サーバーの応答が大きすぎます。",
+    "The server returned HTTP {status}.": "サーバーから HTTP {status} が返されました。",
+    "The size will appear when the download starts.": "ダウンロードの開始時にサイズを表示します。",
+    "The system installer is open.": "システムのインストーラーを開きました。",
+    "The transfer code is too long.": "引き継ぎコードが長すぎます。",
+    "Theme": "テーマ",
+    "This APK is for a different app package.": "この APK は別のアプリパッケージ用です。",
+    "This page is missing from the downloaded library": "ダウンロードしたライブラリにこのページがありません",
+    "This page is missing from the package": "パッケージにこのページがありません",
+    "Top": "上部",
+    "Transfer between devices": "端末間で引き継ぐ",
+    "Transfer code copied": "引き継ぎコードをコピーしました",
+    "Transfer favorites": "お気に入りを引き継ぐ",
+    "Type · {package}": "型 · {package}",
+    "Types": "型",
+    "TypeScript guide and reference · DevDocs": "TypeScript ガイドとリファレンス · DevDocs",
+    "Updates": "更新",
+    "Updates are available on Android and Windows.": "Android と Windows で更新できます。",
+    "Version {version}": "バージョン {version}",
+    "Wait for the library operation to finish.": "ライブラリの処理が終わるまでお待ちください。",
+    "Wait for the offline library operation to finish.": "オフラインライブラリの処理が終わるまでお待ちください。",
+    "Short explanation · {language}": "概要 · {language}"
+  },
+  "methods": {
+    "py.str.split": [
+      "文字列を複数の部分に分割する",
+      "sep を省略すると、連続する空白は 1 つの区切りになります。sep を指定すると空の要素が生じる場合があります。空の区切り文字列は ValueError になります。",
+      ""
+    ],
+    "py.str.strip": [
+      "文字列の両端から文字を取り除く",
+      "既定では空白を取り除きます。chars に含まれる個々の文字を、両端から繰り返し削除します。",
+      ""
+    ],
+    "py.str.replace": [
+      "部分文字列を置き換える",
+      "新しい文字列を返します。count が 0 以上なら左からその件数まで置換します。",
+      ""
+    ],
+    "py.str.startswith": [
+      "文字列の先頭を確認する",
+      "prefix には文字列または文字列のタプルを指定できます。start と end はスライスと同様に範囲を指定します。",
+      ""
+    ],
+    "py.str.endswith": [
+      "文字列の末尾を確認する",
+      "タプル内のどれかの接尾辞に一致すれば真になります。start と end で範囲を限定できます。",
+      ""
+    ],
+    "py.str.join": [
+      "区切り文字列で複数の文字列をつなぐ",
+      "呼び出し元の文字列が区切りになります。iterable の全要素が文字列でなければ TypeError が発生します。",
+      ""
+    ],
+    "py.str.find": [
+      "部分文字列の最初の位置を探す",
+      "元の文字列でのインデックスを返します。見つからない場合は -1 です。",
+      ""
+    ],
+    "py.str.rfind": [
+      "部分文字列の最後の位置を探す",
+      "最も右にある一致のインデックス、または -1 を返します。start と end はスライスと同様の検索範囲です。",
+      ""
+    ],
+    "py.str.index": [
+      "部分文字列のインデックスを探す",
+      "find と同様に最初の一致を探し、ない場合は ValueError を送出します。",
+      ""
+    ],
+    "py.str.rindex": [
+      "部分文字列の最後のインデックスを探す",
+      "rfind と同様に最も右の一致を探し、ない場合は ValueError を送出します。",
+      ""
+    ],
+    "py.str.count": [
+      "部分文字列の出現回数を数える",
+      "重なりを数えません。空文字列の出現回数は選択範囲の長さに 1 を足した値です。",
+      ""
+    ],
+    "py.str.rsplit": [
+      "文字列を右から分割する",
+      "maxsplit で回数を制限すると、右側の区切りから選びます。結果の並び順は変わりません。",
+      ""
+    ],
+    "py.str.splitlines": [
+      "テキストを行に分割する",
+      "CRLF など複数の改行形式を認識します。keepends=True で行末を保持します。",
+      ""
+    ],
+    "py.str.partition": [
+      "最初の区切り位置で分割する",
+      "区切りの前、区切り自体、後の順で返します。一致しなければ元の文字列と 2 つの空文字列を返します。",
+      ""
+    ],
+    "py.str.rpartition": [
+      "最後の区切り位置で分割する",
+      "区切りの前、区切り自体、後の順で返します。一致しなければ 2 つの空文字列と元の文字列を返します。",
+      ""
+    ],
+    "py.str.removeprefix": [
+      "完全に一致する接頭辞を取り除く",
+      "文字列が prefix で始まるとき、その接頭辞を 1 回だけ削除します。",
+      ""
+    ],
+    "py.str.removesuffix": [
+      "完全に一致する接尾辞を取り除く",
+      "文字列が空でない指定の接尾辞で終わるとき、その接尾辞を 1 回だけ削除します。",
+      ""
+    ],
+    "py.str.lstrip": [
+      "左端から文字を取り除く",
+      "既定では先頭の空白を取り除きます。chars は個々の文字の集合です。",
+      ""
+    ],
+    "py.str.rstrip": [
+      "右端から文字を取り除く",
+      "既定では末尾の空白を取り除きます。正確な接尾辞の除去には removesuffix を使います。",
+      ""
+    ],
+    "py.str.lower": [
+      "英字などを小文字に変換する",
+      "Unicode の小文字規則を適用します。大小文字を無視した比較には casefold を使います。",
+      ""
+    ],
+    "py.str.upper": [
+      "英字などを大文字に変換する",
+      "1 文字が複数文字に変わる場合があります。たとえば ß は SS になります。",
+      ""
+    ],
+    "py.str.casefold": [
+      "大小文字を無視して比較するために整える",
+      "Unicode のケースフォールディングを適用します。たとえば ß と ss を等しく比較できます。",
+      ""
+    ],
+    "py.str.capitalize": [
+      "先頭の文字をタイトルケースにする",
+      "先頭をタイトルケースに、残りを小文字にします。空文字列は変わりません。",
+      ""
+    ],
+    "py.str.title": [
+      "各単語の先頭を大文字にする",
+      "文字のグループの先頭を大文字にします。アポストロフィが単語の境界になることがあります。",
+      ""
+    ],
+    "py.str.swapcase": [
+      "大文字と小文字を入れ替える",
+      "小文字を大文字にし、大文字を小文字にします。一部の Unicode 変換は元に戻せません。",
+      ""
+    ],
+    "py.str.center": [
+      "文字列を中央に配置する",
+      "width まで両端を埋めます。width が元の長さ以下なら変化しません。",
+      ""
+    ],
+    "py.str.ljust": [
+      "文字列を左寄せする",
+      "指定の幅になるまで右側を 1 文字の fillchar で埋めます。",
+      ""
+    ],
+    "py.str.rjust": [
+      "文字列を右寄せする",
+      "指定の幅になるまで左側を 1 文字の fillchar で埋めます。",
+      ""
+    ],
+    "py.str.zfill": [
+      "先頭をゼロで埋める",
+      "先頭に符号があれば符号の後にゼロを付けます。幅には符号も含みます。",
+      ""
+    ],
+    "py.str.expandtabs": [
+      "タブを空白に展開する",
+      "各タブで次のタブ位置まで進めます。改行または復帰で列位置がリセットされます。",
+      ""
+    ],
+    "py.str.encode": [
+      "テキストをバイト列にエンコードする",
+      "指定した符号化方式の bytes を返します。厳密モードで未対応の文字があればエラーになります。",
+      ""
+    ],
+    "py.str.format": [
+      "書式テンプレートの項目を埋める",
+      "波括弧内の項目に位置引数または名前付き引数を使います。波括弧を重ねると文字として出力します。",
+      ""
+    ],
+    "py.str.format_map": [
+      "マッピングでテンプレートを埋める",
+      "マッピングを直接使用し、存在しないキーの扱いもその規則に従います。",
+      ""
+    ],
+    "py.str.maketrans": [
+      "文字変換テーブルを作る",
+      "同じ長さの 2 つの文字列を位置ごとに対応づけます。3 つ目に含まれる文字は削除対象にします。",
+      ""
+    ],
+    "py.str.translate": [
+      "テーブルで文字を変換する",
+      "table で文字コードを探します。None に対応する文字は削除し、キーがなければ変更しません。",
+      ""
+    ],
+    "py.str.isalnum": [
+      "英数字だけか確認する",
+      "空ではなく、すべてが Unicode の文字または数値文字なら True を返します。",
+      ""
+    ],
+    "py.str.isalpha": [
+      "文字だけか確認する",
+      "少なくとも 1 文字が必要です。Unicode のカテゴリで文字に該当するか決まります。",
+      ""
+    ],
+    "py.str.isascii": [
+      "ASCII 文字だけか確認する",
+      "空文字列、または U+0000 から U+007F の文字だけなら True を返します。",
+      ""
+    ],
+    "py.str.isdecimal": [
+      "十進数字だけか確認する",
+      "Unicode の Nd カテゴリを受け付けます。空文字列、符号、小数点は通りません。",
+      ""
+    ],
+    "py.str.isdigit": [
+      "数字だけか確認する",
+      "十進数字に加え、上付き数字など一部の Unicode 数字も受け付けます。",
+      ""
+    ],
+    "py.str.isnumeric": [
+      "数値文字だけか確認する",
+      "十進数字のほか、½ など Unicode の数値文字も対象です。",
+      ""
+    ],
+    "py.str.isidentifier": [
+      "Python 識別子の形式か確認する",
+      "テキストの形式が識別子として有効か調べます。予約語の判定には keyword.iskeyword を使います。",
+      ""
+    ],
+    "py.str.islower": [
+      "すべて小文字か確認する",
+      "大小文字の区別がある文字を 1 つ以上含み、そのようなすべての文字が小文字である必要があります。",
+      ""
+    ],
+    "py.str.isupper": [
+      "すべて大文字か確認する",
+      "大小文字の区別がある文字を 1 つ以上含み、そのようなすべての文字が大文字である必要があります。",
+      ""
+    ],
+    "py.str.istitle": [
+      "タイトルケースか確認する",
+      "大小文字の区別がある文字が必要です。各グループの先頭が大文字で、残りが小文字であることを確認します。",
+      ""
+    ],
+    "py.str.isspace": [
+      "空白だけか確認する",
+      "スペース、タブ、改行を空白として扱います。空文字列は False になります。",
+      ""
+    ],
+    "py.str.isprintable": [
+      "印字可能な文字だけか確認する",
+      "repr が使う Unicode 規則に従います。空文字列と通常のスペースは通り、タブや改行は通りません。",
+      ""
+    ],
+    "py.list.append": [
+      "要素を 1 つ追加する",
+      "x を 1 つの要素として追加し、元のリストを変更して None を返します。",
+      ""
+    ],
+    "py.list.extend": [
+      "反復可能オブジェクトの要素を追加する",
+      "各要素を既存のリストの末尾に追加します。",
+      ""
+    ],
+    "py.list.insert": [
+      "指定したインデックスの前に挿入する",
+      "指定位置以降の要素を右へずらし、None を返します。",
+      ""
+    ],
+    "py.list.remove": [
+      "最初に等しい要素を取り除く",
+      "要素を等価性で比較します。x がなければ ValueError を送出します。",
+      ""
+    ],
+    "py.list.pop": [
+      "指定位置の要素を取り除いて返す",
+      "指定しなければ最後の要素を取り除きます。空のリストや無効なインデックスは IndexError になります。",
+      ""
+    ],
+    "py.list.clear": [
+      "リストを空にする",
+      "元のリストからすべての要素を削除します。他の参照から見ても空になります。",
+      ""
+    ],
+    "py.list.index": [
+      "最初に一致するインデックスを探す",
+      "元のリスト内のインデックスを返します。値がなければ ValueError を送出します。",
+      ""
+    ],
+    "py.list.count": [
+      "等しい要素を数える",
+      "x と等しい要素の個数を返します。",
+      ""
+    ],
+    "py.list.sort": [
+      "リストをその場で並べ替える",
+      "安定ソートです。key で各要素のキーを計算します。元のリストを変更し、None を返します。",
+      ""
+    ],
+    "py.list.reverse": [
+      "リストの順番をその場で逆にする",
+      "同じリスト内で要素の順序を逆にし、None を返します。",
+      ""
+    ],
+    "py.list.copy": [
+      "リストの浅いコピーを作る",
+      "外側のリストは新しくなります。内側の可変オブジェクトは共有される場合があります。",
+      ""
+    ],
+    "py.dict.get": [
+      "値を取得し、キーがなければ既定値を返す",
+      "キーがなければ default を返します。存在するキーの値が None なら None を返します。",
+      ""
+    ],
+    "py.dict.setdefault": [
+      "値を取得し、なければ既定値を登録する",
+      "キーがなければ default を登録して返します。既存の値は変更しません。",
+      ""
+    ],
+    "py.dict.update": [
+      "別のデータから辞書を更新する",
+      "マッピング、キーと値のペア、名前付き引数を指定できます。既存の同じキーは新しい値で上書きされます。",
+      ""
+    ],
+    "py.dict.pop": [
+      "キーを削除して値を返す",
+      "キーがなければ指定した既定値を返します。既定値もなければ KeyError を送出します。",
+      ""
+    ],
+    "py.dict.popitem": [
+      "最後に追加した項目を取り除く",
+      "後入れ先出しでキーと値のタプルを返します。空の辞書は KeyError になります。",
+      ""
+    ],
+    "py.dict.keys": [
+      "キーのビューを取得する",
+      "辞書の変更を反映し、挿入順にキーを反復します。",
+      ""
+    ],
+    "py.dict.values": [
+      "値のビューを取得する",
+      "キーの挿入順に値を反復します。ビューは後からの変更を反映します。",
+      ""
+    ],
+    "py.dict.items": [
+      "キーと値のペアのビューを取得する",
+      "反復するとタプルのペアを返します。辞書の変更を反映します。",
+      ""
+    ],
+    "py.dict.copy": [
+      "辞書の浅いコピーを作る",
+      "コピーの項目は独立していますが、既存の可変な値は共有される場合があります。",
+      ""
+    ],
+    "py.dict.clear": [
+      "辞書を空にする",
+      "元の辞書を空にします。既存のキーや値のビューも空になります。",
+      ""
+    ],
+    "py.dict.fromkeys": [
+      "複数のキーから辞書を作る",
+      "すべてのキーが同じ値オブジェクトを共有します。個別の可変値が必要なら内包表記を使います。",
+      ""
+    ],
+    "py.set.add": [
+      "集合に要素を追加する",
+      "等しい値は重複しません。要素はハッシュ可能である必要があります。",
+      ""
+    ],
+    "py.set.remove": [
+      "集合から既存の要素を取り除く",
+      "要素がないと KeyError を送出します。存在しない要素を無視するには discard を使います。",
+      ""
+    ],
+    "py.set.discard": [
+      "要素があれば集合から取り除く",
+      "要素がなければ集合は変わりません。",
+      ""
+    ],
+    "py.set.union": [
+      "集合の和集合を求める",
+      "呼び出し元の集合と、渡したすべての反復可能オブジェクトの要素を含む新しい集合を返します。",
+      ""
+    ],
+    "py.set.intersection": [
+      "集合の積集合を求める",
+      "呼び出し元と、渡したすべての反復可能オブジェクトに共通する要素の集合を返します。",
+      ""
+    ],
+    "py.set.difference": [
+      "集合の差集合を求める",
+      "呼び出し元のうち、渡した反復可能オブジェクトのどれにも含まれない要素を残します。",
+      ""
+    ],
+    "py.set.symmetric_difference": [
+      "集合の対称差を求める",
+      "2 つの集合の片方にだけ属する要素を残します。",
+      ""
+    ],
+    "py.set.isdisjoint": [
+      "2 つの集合に共通要素がないか確認する",
+      "other との積集合が空なら True を返します。",
+      ""
+    ],
+    "py.set.issubset": [
+      "部分集合か確認する",
+      "呼び出し元の全要素が other に含まれるとき True を返します。同じ集合も条件を満たします。",
+      ""
+    ],
+    "py.set.issuperset": [
+      "上位集合か確認する",
+      "呼び出し元が other の全要素を含むとき True を返します。同じ集合も条件を満たします。",
+      ""
+    ],
+    "py.set.copy": [
+      "集合の浅いコピーを作る",
+      "新しい集合を返します。コピーで要素を追加または削除しても元には影響しません。",
+      ""
+    ],
+    "py.set.pop": [
+      "任意の要素を取り除いて返す",
+      "選択順序は規定されません。空の集合は KeyError になります。",
+      ""
+    ],
+    "py.set.clear": [
+      "集合を空にする",
+      "可変集合のすべての要素を削除して None を返します。",
+      ""
+    ],
+    "py.set.update": [
+      "既存の集合に要素を追加する",
+      "呼び出し元に、渡したすべての反復可能オブジェクトの要素を追加します。",
+      ""
+    ],
+    "py.set.intersection_update": [
+      "共通の要素だけを残す",
+      "渡したすべての反復可能オブジェクトに含まれる要素だけを残すように元の集合を変更します。",
+      ""
+    ],
+    "py.set.difference_update": [
+      "他の集合にある要素を取り除く",
+      "渡した反復可能オブジェクトのどれかにある要素を元の集合から削除します。",
+      ""
+    ],
+    "py.set.symmetric_difference_update": [
+      "集合を対称差で置き換える",
+      "一方にだけある要素を含むように元の集合を変更します。",
+      ""
+    ],
+    "py.tuple.count": [
+      "タプルの等しい要素を数える",
+      "タプル内で x と等しい要素の個数を返します。",
+      ""
+    ],
+    "py.tuple.index": [
+      "タプルで最初に一致する要素の位置を探す",
+      "元のタプルの先頭から数えたインデックスを返します。値がなければ ValueError を送出します。",
+      ""
+    ],
+    "java.String.split(java.lang.String)": [
+      "正規表現で文字列を分割する",
+      "区切りには正規表現を使用します。このオーバーロードは末尾の空文字列を除きます。",
+      ""
+    ],
+    "java.String.split(java.lang.String,int)": [
+      "件数を制限して文字列を分割する",
+      "limit が正なら分割結果の要素数に上限を設けます。負なら末尾の空要素も保持します。",
+      ""
+    ],
+    "java.String.strip()": [
+      "先頭と末尾の空白を除く",
+      "Character.isWhitespace に従います。除去する文字がなければ文字列を変更しません。",
+      ""
+    ],
+    "java.String.trim()": [
+      "両端から U+0020 以下の文字を除く",
+      "先頭と末尾にある値が U+0020 以下の文字を削除します。Character.isWhitespace の規則が必要なら strip を使います。",
+      ""
+    ],
+    "java.String.replace(java.lang.CharSequence,java.lang.CharSequence)": [
+      "リテラル文字列を置き換える",
+      "対象と置換文字列をリテラルとして扱い、左から右へ重なりなく処理します。",
+      ""
+    ],
+    "java.String.replace(char,char)": [
+      "指定した char をすべて置き換える",
+      "個別の char 値を扱います。String オブジェクトは不変です。",
+      ""
+    ],
+    "java.String.replaceAll(java.lang.String,java.lang.String)": [
+      "正規表現の一致箇所を置き換える",
+      "正規表現は Pattern の規則に従います。置換文字列からドル記号でキャプチャグループを参照できます。",
+      ""
+    ],
+    "java.String.contains(java.lang.CharSequence)": [
+      "リテラルの部分文字列を含むか確認する",
+      "大小文字を区別し、引数をリテラルとして検索します。",
+      ""
+    ],
+    "java.String.substring(int)": [
+      "指定したインデックスから部分文字列を取得する",
+      "開始インデックスを含みます。インデックスは UTF-16 コード単位で数えます。",
+      ""
+    ],
+    "java.String.substring(int,int)": [
+      "2 つのインデックス間の部分文字列を得る",
+      "開始位置を含み、終了位置を含みません。両者が同じなら空文字列です。",
+      ""
+    ],
+    "java.String.indexOf(java.lang.String)": [
+      "部分文字列の最初の位置を探す",
+      "UTF-16 コード単位でのインデックスを返します。一致がなければ -1 です。",
+      ""
+    ],
+    "java.String.indexOf(java.lang.String,int)": [
+      "指定位置から部分文字列を探す",
+      "文字列全体を基準としたインデックスを返します。負の fromIndex は 0 として扱います。",
+      ""
+    ],
+    "java.String.lastIndexOf(java.lang.String)": [
+      "部分文字列の最後の位置を探す",
+      "右から検索し、一致の開始インデックス、または -1 を返します。",
+      ""
+    ],
+    "java.String.startsWith(java.lang.String)": [
+      "文字列の接頭辞を確認する",
+      "先頭から順に文字を比較します。空の接頭辞はすべての文字列に一致します。",
+      ""
+    ],
+    "java.String.endsWith(java.lang.String)": [
+      "文字列の接尾辞を確認する",
+      "末尾で文字を比較します。空の接尾辞はすべての文字列に一致します。",
+      ""
+    ],
+    "java.String.equals(java.lang.Object)": [
+      "文字列の内容を比較する",
+      "文字の並びが同じ文字列は等しいと判定します。null や他の型のオブジェクトは false です。",
+      ""
+    ],
+    "java.String.equalsIgnoreCase(java.lang.String)": [
+      "大小文字を無視して文字列を比較する",
+      "ロケールを考慮せず、長さが同じことが必要です。大小の変換で 1 文字が 2 文字になる場合も同様です。",
+      ""
+    ],
+    "java.String.isBlank()": [
+      "空文字列または空白だけか確認する",
+      "空文字列、または全コードポイントが Character.isWhitespace を満たすと true を返します。",
+      ""
+    ],
+    "java.String.isEmpty()": [
+      "文字列の長さが 0 か確認する",
+      "スペースや改行も長さに含まれます。それらを含む文字列は空ではありません。",
+      ""
+    ],
+    "java.String.length()": [
+      "UTF-16 コード単位を数える",
+      "Unicode の補助文字は char を 2 つ使うことがあります。コードポイントを数えるには codePointCount を使います。",
+      ""
+    ],
+    "java.String.charAt(int)": [
+      "指定位置の UTF-16 コード単位を得る",
+      "char を返し、サロゲートペアの片方になる場合があります。インデックスは 0 から length() - 1 までです。",
+      ""
+    ],
+    "java.String.lines()": [
+      "文字列の各行をストリームとして得る",
+      "LF、CR、CRLF を認識します。末尾の改行は空行を追加しません。",
+      ""
+    ],
+    "java.String.join(java.lang.CharSequence,java.lang.Iterable)": [
+      "区切り文字列で文字列をつなぐ",
+      "静的メソッドで、要素の間に delimiter を入れます。null の要素はテキストの null になります。",
+      ""
+    ],
+    "java.String.repeat(int)": [
+      "文字列を指定回数繰り返す",
+      "0 回で空文字列になります。負の回数は IllegalArgumentException になります。",
+      ""
+    ],
+    "java.String.toLowerCase(java.util.Locale)": [
+      "ロケールを指定して小文字にする",
+      "言語に依存しない識別子には Locale.ROOT を使います。変換規則は言語により異なります。",
+      ""
+    ],
+    "java.String.toUpperCase(java.util.Locale)": [
+      "ロケールを指定して大文字にする",
+      "char の数が変わることがあります。たとえば Locale.ROOT では ß が SS になります。",
+      ""
+    ],
+    "java.String.splitWithDelimiters(java.lang.String,int)": [
+      "区切り文字列を残して分割する",
+      "Java 21 で追加されました。結果にはテキストの部分と一致した区切りが交互に並びます。",
+      ""
+    ],
+    "java.ArrayList.add(E)": [
+      "リストの末尾に要素を追加する",
+      "同じ ArrayList を変更し、true を返します。重複や null も許容します。",
+      ""
+    ],
+    "java.ArrayList.add(int,E)": [
+      "指定した位置に要素を挿入する",
+      "指定位置以降にある要素をずらします。size() の位置にも挿入できます。",
+      ""
+    ],
+    "java.ArrayList.get(int)": [
+      "インデックスで要素を取得する",
+      "有効な範囲は 0 から size() - 1 までです。範囲外は IndexOutOfBoundsException になります。",
+      ""
+    ],
+    "java.ArrayList.set(int,E)": [
+      "要素を置換して元の値を返す",
+      "サイズは変わりません。指定位置にあった要素を返します。",
+      ""
+    ],
+    "java.ArrayList.remove(int)": [
+      "インデックスで要素を取り除く",
+      "削除した要素を返し、後続の要素を左にずらします。ArrayList<Integer> に int を渡すとこのオーバーロードが選ばれます。",
+      ""
+    ],
+    "java.ArrayList.remove(java.lang.Object)": [
+      "最初に等しい要素を取り除く",
+      "削除できたとき true を返します。Integer を値で削除するときは Integer オブジェクトを渡します。",
+      ""
+    ],
+    "java.ArrayList.subList(int,int)": [
+      "リストの範囲のビューを得る",
+      "終了インデックスを含みません。ビューでの変更は元のリストに反映されます。ビューを介さない元リストの構造変更は避けてください。",
+      ""
+    ],
+    "java.ArrayList.sort(java.util.Comparator)": [
+      "比較器を使ってリストを並べ替える",
+      "元のリストを並べ替え、等しい要素の元の順序を保ちます。比較器が null なら自然順序を使います。",
+      ""
+    ],
+    "java.ArrayList.getFirst()": [
+      "最初の要素を取得する",
+      "Java 21 から使用できます。空のリストは NoSuchElementException になります。",
+      ""
+    ],
+    "java.ArrayList.getLast()": [
+      "最後の要素を取得する",
+      "Java 21 から使用できます。空のリストは NoSuchElementException になります。",
+      ""
+    ],
+    "java.ArrayList.removeIf(java.util.function.Predicate)": [
+      "条件を満たす要素を取り除く",
+      "述語が true になる要素を削除します。戻り値はリストに変更があったかを表します。",
+      ""
+    ],
+    "java.HashMap.get(java.lang.Object)": [
+      "キーから値を取得する",
+      "キーがないときや、対応する値が null のときは null を返します。両者の区別には containsKey を使います。",
+      ""
+    ],
+    "java.HashMap.put(K,V)": [
+      "値を登録または上書きする",
+      "同じキーの以前の対応を置き換えます。元の値または null を返します。",
+      ""
+    ],
+    "java.HashMap.getOrDefault(java.lang.Object,V)": [
+      "値または代替値を取得する",
+      "キーがない場合のみ既定値を使います。既存のキーの値が null なら null を返します。",
+      ""
+    ],
+    "java.HashMap.putIfAbsent(K,V)": [
+      "キーがなければ値を登録する",
+      "既存の値が null の場合も登録できます。既存の非 null 値は保持され、その値を返します。",
+      ""
+    ],
+    "java.HashMap.containsKey(java.lang.Object)": [
+      "キーが存在するか確認する",
+      "格納されている値とは無関係にキーの有無を確認します。",
+      ""
+    ],
+    "java.HashMap.remove(java.lang.Object)": [
+      "キーで対応を取り除く",
+      "以前の値を返します。キーがない場合も以前の値が null の場合も null です。",
+      ""
+    ],
+    "java.HashMap.computeIfAbsent(K,java.util.function.Function)": [
+      "キーがなければ値を計算する",
+      "キーがないか、対応する値が null の場合に関数を呼び出します。結果が null なら登録しません。",
+      ""
+    ],
+    "java.HashMap.merge(K,V,java.util.function.BiFunction)": [
+      "値を追加または結合する",
+      "既存の非 null 値がなければ指定値を登録します。値があれば結合関数を呼び、その結果が null なら項目を削除します。",
+      ""
+    ],
+    "java.HashMap.entrySet()": [
+      "キーと値のエントリのビューを得る",
+      "ビューは元のマップに連動します。HashMap は反復順を保証しません。",
+      ""
+    ],
+    "java.HashSet.add(E)": [
+      "重複しない要素を追加する",
+      "新しい要素を追加した場合だけ true を返します。HashSet は null を 1 つ許容します。",
+      ""
+    ],
+    "java.HashSet.contains(java.lang.Object)": [
+      "集合に要素があるか確認する",
+      "等価性で要素を探します。独自クラスでは equals と hashCode の整合性を保ってください。",
+      ""
+    ],
+    "java.HashSet.remove(java.lang.Object)": [
+      "集合から要素を取り除く",
+      "要素が存在し、削除できたとき true を返します。",
+      ""
+    ],
+    "java.HashSet.size()": [
+      "集合の要素数を数える",
+      "重複のない要素の数を返します。反復順序は規定されません。",
+      ""
+    ],
+    "java.HashSet.clear()": [
+      "集合の全要素を取り除く",
+      "元の HashSet を変更します。その後は isEmpty が true を返します。",
+      ""
+    ]
+  }
+}

@@ -50,6 +50,7 @@ class MethodDetails extends StatelessWidget {
                 header: true,
                 child: Text(
                   method.qualifiedName,
+                  textDirection: TextDirection.ltr,
                   style: palette.mono(size: 26, weight: FontWeight.w700),
                 ),
               ),
@@ -71,12 +72,14 @@ class MethodDetails extends StatelessWidget {
           ),
           child: SelectableText(
             method.signature,
+            textDirection: TextDirection.ltr,
             style: palette.mono(color: palette.accent, size: 13),
           ),
         ),
         const SizedBox(height: 17),
         Text(
           method.summary,
+          textDirection: context.documentationDirection,
           style: TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.w700,
@@ -86,6 +89,7 @@ class MethodDetails extends StatelessWidget {
         const SizedBox(height: 6),
         Text(
           method.detail,
+          textDirection: context.documentationDirection,
           style: TextStyle(color: palette.muted, height: 1.55, fontSize: 14),
         ),
         const SizedBox(height: 22),
@@ -118,10 +122,13 @@ class _Example extends StatelessWidget {
   final MethodCard method;
   final ReadingColors palette;
 
-  Widget _code(String text, Color color) => SingleChildScrollView(
-    scrollDirection: Axis.horizontal,
-    padding: const EdgeInsets.fromLTRB(13, 0, 13, 12),
-    child: SelectableText(text, style: palette.mono(size: 13, color: color)),
+  Widget _code(String text, Color color) => Directionality(
+    textDirection: TextDirection.ltr,
+    child: SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.fromLTRB(13, 0, 13, 12),
+      child: SelectableText(text, style: palette.mono(size: 13, color: color)),
+    ),
   );
 
   @override

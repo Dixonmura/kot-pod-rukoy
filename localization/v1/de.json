@@ -1,0 +1,903 @@
+{
+  "schema": 1,
+  "language": "de",
+  "interface": {
+    "{count} cards": "{count} Karten",
+    "{type} methods": "Methoden von {type}",
+    "A method card ID is duplicated.": "Eine Methodenkarte hat eine doppelte Kennung.",
+    "About {size} KiB": "Ca. {size} KiB",
+    "About {size} KiB for the interface and method cards.": "Ca. {size} KiB für Oberfläche und Methodenkarten.",
+    "Accent color": "Akzentfarbe",
+    "Add": "Hinzufügen",
+    "Add to favorites": "Zu Favoriten hinzufügen",
+    "All classes": "Alle Klassen",
+    "All downloaded libraries": "Alle heruntergeladenen Bibliotheken",
+    "All languages": "Alle Programmiersprachen",
+    "An archived file is damaged.": "Eine Datei im Archiv ist beschädigt.",
+    "Android could not open the APK installer.": "Android konnte das APK-Installationsprogramm nicht öffnen.",
+    "Android permission": "Android-Berechtigung",
+    "Android requires permission to install from this app. Grant permission, then return and tap Install.": "Erlaube in den Android-Einstellungen die Installation aus dieser App. Kehre dann zurück und tippe auf Installieren.",
+    "Appearance": "Darstellung",
+    "Archive on the website": "Archiv auf der Website",
+    "Blue": "Blau",
+    "Bookmark a method from its details": "Speichere eine Methode in ihrer Detailansicht als Favorit",
+    "Bottom": "Unten",
+    "Built in": "Integriert",
+    "C language and standard library · DevDocs": "Sprache C und Standardbibliothek · DevDocs",
+    "C# language specification · v8 edition": "Spezifikation der Sprache C# · Version 8",
+    "C++ language and standard library · DevDocs": "Sprache C++ und Standardbibliothek · DevDocs",
+    "Cancel": "Abbrechen",
+    "Check for updates": "Auf Updates prüfen",
+    "Check the connection and available device space.": "Prüfe die Verbindung und den freien Gerätespeicher.",
+    "Checks published versions on GitHub.": "Prüft auf veröffentlichte Versionen bei GitHub.",
+    "Class": "Klasse",
+    "Classes": "Klassen",
+    "Clear search": "Suche leeren",
+    "Code from another device": "Code von einem anderen Gerät",
+    "Collapse search": "Suche einklappen",
+    "Confirm installation in Android to finish.": "Bestätige die Installation in Android.",
+    "Copied": "Kopiert",
+    "Copy example": "Beispiel kopieren",
+    "Copy favorites": "Favoriten kopieren",
+    "Copy link": "Link kopieren",
+    "Copy method card": "Methodenkarte kopieren",
+    "Copy output": "Ausgabe kopieren",
+    "Copy transfer code": "Übertragungscode kopieren",
+    "Could not change the language pack. Try again.": "Das Sprachpaket konnte nicht geändert werden. Versuche es erneut.",
+    "Could not check releases. Check the GitHub connection.": "Die Releases konnten nicht geprüft werden. Prüfe die Verbindung zu GitHub.",
+    "Could not copy": "Kopieren fehlgeschlagen",
+    "Could not determine the app version.": "Die App-Version konnte nicht ermittelt werden.",
+    "Could not download the update. Check the connection and free space.": "Das Update konnte nicht heruntergeladen werden. Prüfe Verbindung und freien Speicher.",
+    "Could not open library storage.": "Der Bibliotheksspeicher konnte nicht geöffnet werden.",
+    "Could not open the browser": "Browser konnte nicht geöffnet werden",
+    "Could not open the reference": "Referenz konnte nicht geöffnet werden",
+    "Could not open the system installer.": "Das Systeminstallationsprogramm konnte nicht geöffnet werden.",
+    "Could not read the archive contents.": "Der Archivinhalt konnte nicht gelesen werden.",
+    "Could not read the index. Retry": "Index konnte nicht gelesen werden. Erneut versuchen",
+    "Could not read the OpenJDK package.": "Das OpenJDK-Paket konnte nicht gelesen werden.",
+    "Could not read the page": "Seite konnte nicht gelesen werden",
+    "Could not save the appearance settings": "Darstellung konnte nicht gespeichert werden",
+    "Could not save the changes": "Änderungen konnten nicht gespeichert werden",
+    "Could not save the reference settings.": "Die Einstellungen der Referenz konnten nicht gespeichert werden.",
+    "Day": "Tag",
+    "Documentation language": "Sprache der Dokumentation",
+    "Documentation on the website": "Dokumentation auf der Website",
+    "Download": "Herunterladen",
+    "Download {language}": "{language} herunterladen",
+    "Download {language} documentation?": "Dokumentation für {language} herunterladen?",
+    "Download {language}?": "{language} herunterladen?",
+    "Download a library to read and search it on this device without internet access.": "Lade eine Bibliothek herunter, um sie auf diesem Gerät offline zu lesen und zu durchsuchen.",
+    "Download size {size}.": "Downloadgröße: {size}.",
+    "Download version {version}?": "Version {version} herunterladen?",
+    "Downloading…": "Wird heruntergeladen…",
+    "Evening": "Abend",
+    "Example": "Beispiel",
+    "Favorites": "Favoriten",
+    "Favorites updated": "Favoriten aktualisiert",
+    "Full page": "Ganze Seite",
+    "Function": "Funktion",
+    "GitHub rejected the request (HTTP 403). Open GitHub releases or try another network.": "GitHub hat die Anfrage abgelehnt (HTTP 403). Öffne die GitHub-Releases oder versuche es in einem anderen Netzwerk.",
+    "GitHub returned an unknown release format.": "GitHub hat ein unbekanntes Release-Format geliefert.",
+    "GitHub temporarily limited requests. Try again later or open GitHub releases.": "GitHub hat Anfragen vorübergehend begrenzt. Versuche es später erneut oder öffne die GitHub-Releases.",
+    "GNU Bash manual · DevDocs": "GNU-Bash-Handbuch · DevDocs",
+    "Go guide and standard library · DevDocs": "Go-Leitfaden und Standardbibliothek · DevDocs",
+    "HTML ZIP archive": "HTML-ZIP-Archiv",
+    "If this language is active, the app will switch that setting to English.": "Falls diese Sprache aktiv ist, stellt die App diese Einstellung auf Englisch um.",
+    "Import transfer code": "Übertragungscode importieren",
+    "Import ZIP": "ZIP importieren",
+    "Install": "Installieren",
+    "Install the {language} archive?": "Archiv für {language} installieren?",
+    "Install version {version}?": "Version {version} installieren?",
+    "Installation is unavailable on this platform.": "Die Installation ist auf dieser Plattform nicht verfügbar.",
+    "Installed · {size}": "Installiert · {size}",
+    "Installed · {size} KiB": "Installiert · {size} KiB",
+    "Installed version {version}": "Installierte Version {version}",
+    "Interface language": "Sprache der Oberfläche",
+    "Invalid documentation path.": "Ungültiger Dokumentationspfad.",
+    "Kotlin guide and API · DevDocs": "Kotlin-Leitfaden und API · DevDocs",
+    "Language": "Sprache",
+    "Languages": "Sprachen",
+    "Later": "Später",
+    "Lavender": "Lavendel",
+    "Library search": "Bibliothekssuche",
+    "MDN CSS reference · DevDocs": "MDN-CSS-Referenz · DevDocs",
+    "MDN HTML reference · DevDocs": "MDN-HTML-Referenz · DevDocs",
+    "MDN JavaScript reference · DevDocs": "MDN-JavaScript-Referenz · DevDocs",
+    "Method details": "Methodendetails",
+    "Method, class, or section": "Methode, Klasse oder Abschnitt",
+    "Method, class, or task": "Methode, Klasse oder Aufgabe",
+    "Methods": "Methoden",
+    "Mint": "Minze",
+    "Module": "Modul",
+    "Needs ≈ {size} MiB": "Benötigt ca. {size} MiB",
+    "Night": "Nacht",
+    "No matches in the downloaded libraries": "Keine Treffer in den heruntergeladenen Bibliotheken",
+    "No methods match these filters": "Keine Methode passt zu diesen Filtern",
+    "No newer build is available for this device.": "Für dieses Gerät ist keine neuere Version verfügbar.",
+    "Official book The Swift Programming Language": "Offizielles Buch The Swift Programming Language",
+    "Official documentation": "Offizielle Dokumentation",
+    "Offline": "Offline",
+    "Offline libraries": "Offline-Bibliotheken",
+    "On demand": "Bei Bedarf",
+    "Open GitHub releases": "GitHub-Releases öffnen",
+    "Open search": "Suche öffnen",
+    "OpenJDK 21 API reference from Debian": "OpenJDK-21-API-Referenz aus Debian",
+    "Output": "Ausgabe",
+    "Package": "Paket",
+    "Paste the code copied from the app.": "Füge den aus der App kopierten Code ein.",
+    "Peach": "Pfirsich",
+    "PHP guide and reference · DevDocs": "PHP-Leitfaden und Referenz · DevDocs",
+    "PostgreSQL guide with SQL commands · DevDocs": "PostgreSQL-Leitfaden mit SQL-Befehlen · DevDocs",
+    "PowerShell commands and modules · DevDocs": "PowerShell-Befehle und -Module · DevDocs",
+    "Pre-release": "Vorabversion",
+    "Preparing documents…": "Dokumente werden vorbereitet…",
+    "Python guide and standard library": "Python-Leitfaden und Standardbibliothek",
+    "Read offline": "Offline lesen",
+    "Reference": "Referenz",
+    "Remove": "Entfernen",
+    "Remove {language}": "{language} entfernen",
+    "Remove {language}?": "{language} entfernen?",
+    "Remove from favorites": "Aus Favoriten entfernen",
+    "Remove the {language} library?": "Bibliothek für {language} entfernen?",
+    "Removing…": "Wird entfernt…",
+    "Results": "Ergebnisse",
+    "Retry": "Erneut versuchen",
+    "Ruby language and standard library · DevDocs": "Sprache Ruby und Standardbibliothek · DevDocs",
+    "Rust reference and standard library · DevDocs": "Rust-Referenz und Standardbibliothek · DevDocs",
+    "Search": "Suchen",
+    "Search all languages and classes": "In allen Programmiersprachen und Klassen suchen",
+    "Search layout": "Position der Suche",
+    "Search libraries": "Bibliotheken durchsuchen",
+    "Search offline libraries": "Offline-Bibliotheken durchsuchen",
+    "Section": "Abschnitt",
+    "Select a method from the list": "Wähle eine Methode aus der Liste",
+    "Settings": "Einstellungen",
+    "Some cards from this code are missing from the reference.": "Einige Karten aus diesem Code fehlen in der Referenz.",
+    "Table of contents": "Inhaltsverzeichnis",
+    "The APK build number must exceed the installed one.": "Die APK-Buildnummer muss höher als die installierte sein.",
+    "The APK signature differs from the installed version.": "Die APK-Signatur unterscheidet sich von der installierten Version.",
+    "The app did not recognize the transfer format.": "Die App konnte das Übertragungsformat nicht erkennen.",
+    "The app will close and Windows Installer will open.": "Die App wird geschlossen und Windows Installer wird geöffnet.",
+    "The archive contains invalid files.": "Das Archiv enthält ungültige Dateien.",
+    "The archive does not contain the required documentation version.": "Das Archiv enthält nicht die benötigte Dokumentationsversion.",
+    "The archive is too large.": "Das Archiv ist zu groß.",
+    "The download had too many redirects.": "Zu viele Weiterleitungen beim Download.",
+    "The download is about {archive} MiB. Installation needs about {space} MiB free.": "Der Download ist ca. {archive} MiB groß. Die Installation benötigt ca. {space} MiB freien Speicher.",
+    "The download link is unsupported.": "Dieser Downloadlink wird nicht unterstützt.",
+    "The downloaded documentation will be removed from this device.": "Die heruntergeladene Dokumentation wird von diesem Gerät entfernt.",
+    "The file checksum did not match.": "Die Prüfsumme der Datei stimmt nicht überein.",
+    "The file download is incomplete.": "Der Download der Datei ist unvollständig.",
+    "The file size differs from the expected size.": "Die Dateigröße weicht von der erwarteten Größe ab.",
+    "The GitHub reply did not contain the release feed.": "Die Antwort von GitHub enthielt keinen Release-Feed.",
+    "The language pack contains an invalid label.": "Das Sprachpaket enthält eine ungültige Beschriftung.",
+    "The language pack contains an invalid method.": "Das Sprachpaket enthält eine ungültige Methode.",
+    "The language pack could not be read.": "Das Sprachpaket konnte nicht gelesen werden.",
+    "The OpenJDK package has no HTML archive.": "Das OpenJDK-Paket enthält kein HTML-Archiv.",
+    "The Python index is damaged.": "Der Python-Index ist beschädigt.",
+    "The selected documentation index is missing from the archive.": "Der ausgewählte Dokumentationsindex fehlt im Archiv.",
+    "The server response is too large.": "Die Serverantwort ist zu groß.",
+    "The server returned HTTP {status}.": "Der Server antwortete mit HTTP {status}.",
+    "The size will appear when the download starts.": "Die Größe wird beim Start des Downloads angezeigt.",
+    "The system installer is open.": "Das Systeminstallationsprogramm ist geöffnet.",
+    "The transfer code is too long.": "Der Übertragungscode ist zu lang.",
+    "Theme": "Farbschema",
+    "This APK is for a different app package.": "Diese APK gehört zu einem anderen App-Paket.",
+    "This page is missing from the downloaded library": "Diese Seite fehlt in der heruntergeladenen Bibliothek",
+    "This page is missing from the package": "Diese Seite fehlt im Paket",
+    "Top": "Oben",
+    "Transfer between devices": "Zwischen Geräten übertragen",
+    "Transfer code copied": "Übertragungscode kopiert",
+    "Transfer favorites": "Favoriten übertragen",
+    "Type · {package}": "Typ · {package}",
+    "Types": "Typen",
+    "TypeScript guide and reference · DevDocs": "TypeScript-Leitfaden und Referenz · DevDocs",
+    "Updates": "Updates",
+    "Updates are available on Android and Windows.": "Updates sind für Android und Windows verfügbar.",
+    "Version {version}": "Version {version}",
+    "Wait for the library operation to finish.": "Warte, bis der Bibliotheksvorgang abgeschlossen ist.",
+    "Wait for the offline library operation to finish.": "Warte, bis der Vorgang der Offline-Bibliothek abgeschlossen ist.",
+    "Short explanation · {language}": "Kurzerklärung · {language}"
+  },
+  "methods": {
+    "py.str.split": [
+      "Eine Zeichenkette aufteilen",
+      "Ohne sep zählt jede Folge von Leerraum als ein Trennzeichen. Ein festes sep kann leere Teile erzeugen. Ein leeres sep löst ValueError aus.",
+      ""
+    ],
+    "py.str.strip": [
+      "Zeichen an beiden Enden entfernen",
+      "Standardmäßig wird Leerraum entfernt. chars bezeichnet einzelne Zeichen, die wiederholt an den Enden entfernt werden.",
+      ""
+    ],
+    "py.str.replace": [
+      "Eine Teilzeichenkette ersetzen",
+      "Gibt eine neue Zeichenkette zurück. Ein nichtnegatives count begrenzt die Ersetzungen auf die ersten Treffer von links.",
+      ""
+    ],
+    "py.str.startswith": [
+      "Den Anfang einer Zeichenkette prüfen",
+      "prefix kann eine Zeichenkette oder ein Tupel daraus sein. start und end begrenzen den Bereich wie bei einem Slice.",
+      ""
+    ],
+    "py.str.endswith": [
+      "Das Ende einer Zeichenkette prüfen",
+      "Ein beliebiges Suffix aus dem Tupel kann passen. start und end begrenzen den geprüften Bereich.",
+      ""
+    ],
+    "py.str.join": [
+      "Zeichenketten mit einem Trenner verbinden",
+      "Die aufrufende Zeichenkette ist der Trenner. Jedes Element von iterable muss eine Zeichenkette sein, sonst wird TypeError ausgelöst.",
+      ""
+    ],
+    "py.str.find": [
+      "Den ersten Teilstringtreffer finden",
+      "Gibt den Index in der ursprünglichen Zeichenkette oder -1 zurück.",
+      ""
+    ],
+    "py.str.rfind": [
+      "Den letzten Teilstringtreffer finden",
+      "Gibt den am weitesten rechts liegenden Index oder -1 zurück. start und end begrenzen die Suche wie ein Slice.",
+      ""
+    ],
+    "py.str.index": [
+      "Den Index einer Teilzeichenkette ermitteln",
+      "Sucht den ersten Treffer wie find. Ohne Treffer wird ValueError ausgelöst.",
+      ""
+    ],
+    "py.str.rindex": [
+      "Den letzten Index einer Teilzeichenkette ermitteln",
+      "Sucht den letzten Treffer wie rfind. Ohne Treffer wird ValueError ausgelöst.",
+      ""
+    ],
+    "py.str.count": [
+      "Teilstringtreffer zählen",
+      "Treffer überlappen sich nicht. Der leere String trifft einmal häufiger als die Länge des gewählten Ausschnitts.",
+      ""
+    ],
+    "py.str.rsplit": [
+      "Eine Zeichenkette von rechts aufteilen",
+      "Bei begrenztem maxsplit werden Trennstellen von rechts gewählt. Die Teile behalten ihre Reihenfolge.",
+      ""
+    ],
+    "py.str.splitlines": [
+      "Text in Zeilen aufteilen",
+      "Erkennt mehrere Zeilenenden, darunter CRLF. keepends=True behält die Zeilenenden bei.",
+      ""
+    ],
+    "py.str.partition": [
+      "Am ersten Trennzeichen aufteilen",
+      "Gibt den Text davor, den Trenner und den Text danach zurück. Fehlt der Trenner, folgen auf den Originalstring zwei leere Strings.",
+      ""
+    ],
+    "py.str.rpartition": [
+      "Am letzten Trennzeichen aufteilen",
+      "Gibt den Text davor, den Trenner und den Text danach zurück. Fehlt der Trenner, stehen vor dem Originalstring zwei leere Strings.",
+      ""
+    ],
+    "py.str.removeprefix": [
+      "Ein exaktes Präfix entfernen",
+      "Entfernt prefix einmal, wenn die Zeichenkette damit beginnt.",
+      ""
+    ],
+    "py.str.removesuffix": [
+      "Ein exaktes Suffix entfernen",
+      "Entfernt ein nichtleeres Suffix einmal, wenn die Zeichenkette damit endet.",
+      ""
+    ],
+    "py.str.lstrip": [
+      "Zeichen am Anfang entfernen",
+      "Standardmäßig wird führender Leerraum entfernt. chars bezeichnet einzelne Zeichen.",
+      ""
+    ],
+    "py.str.rstrip": [
+      "Zeichen am Ende entfernen",
+      "Standardmäßig wird abschließender Leerraum entfernt. Für ein exaktes Suffix nutze removesuffix.",
+      ""
+    ],
+    "py.str.lower": [
+      "In Kleinbuchstaben umwandeln",
+      "Verwendet die Unicode-Regeln für Kleinbuchstaben. Für einen Vergleich ohne Groß-/Kleinschreibung nutze casefold.",
+      ""
+    ],
+    "py.str.upper": [
+      "In Großbuchstaben umwandeln",
+      "Ein Zeichen kann mehrere Zeichen ergeben. Aus ß wird zum Beispiel SS.",
+      ""
+    ],
+    "py.str.casefold": [
+      "Text für Vergleich ohne Groß-/Kleinschreibung vorbereiten",
+      "Verwendet Unicode-Casefolding, wodurch etwa ß und ss gleich verglichen werden können.",
+      ""
+    ],
+    "py.str.capitalize": [
+      "Das erste Zeichen großschreiben",
+      "Wandelt das erste Zeichen in Titel- und den Rest in Kleinschreibung um. Ein leerer String bleibt leer.",
+      ""
+    ],
+    "py.str.title": [
+      "Wortanfänge großschreiben",
+      "Schreibt den Beginn jeder Buchstabengruppe groß. Ein Apostroph kann als Wortgrenze gelten.",
+      ""
+    ],
+    "py.str.swapcase": [
+      "Groß- und Kleinschreibung vertauschen",
+      "Kleinbuchstaben werden groß und umgekehrt. Manche Unicode-Abbildungen sind nicht umkehrbar.",
+      ""
+    ],
+    "py.str.center": [
+      "Eine Zeichenkette zentrieren",
+      "Füllt beide Seiten bis width auf. Ist width höchstens so groß wie die Länge, bleibt der String gleich.",
+      ""
+    ],
+    "py.str.ljust": [
+      "Eine Zeichenkette linksbündig ausrichten",
+      "Füllt rechts mit dem einzelnen Zeichen fillchar bis zur gewünschten Breite auf.",
+      ""
+    ],
+    "py.str.rjust": [
+      "Eine Zeichenkette rechtsbündig ausrichten",
+      "Füllt links mit dem einzelnen Zeichen fillchar bis zur gewünschten Breite auf.",
+      ""
+    ],
+    "py.str.zfill": [
+      "Führende Nullen auffüllen",
+      "Fügt Nullen nach einem führenden Plus- oder Minuszeichen hinzu. Die Breite schließt das Vorzeichen ein.",
+      ""
+    ],
+    "py.str.expandtabs": [
+      "Tabulatoren durch Leerzeichen ersetzen",
+      "Jeder Tab rückt zum nächsten Tabulatorstopp. Zeilenumbruch und Wagenrücklauf setzen die Spalte zurück.",
+      ""
+    ],
+    "py.str.encode": [
+      "Text als Bytes kodieren",
+      "Gibt Bytes in der gewählten Kodierung zurück. Nicht darstellbare Zeichen verursachen im strengen Modus einen Fehler.",
+      ""
+    ],
+    "py.str.format": [
+      "Eine Formatvorlage ausfüllen",
+      "Felder in geschweiften Klammern nutzen Positions- oder Schlüsselwortargumente. Doppelte Klammern ergeben wörtliche Klammern.",
+      ""
+    ],
+    "py.str.format_map": [
+      "Eine Vorlage aus einer Zuordnung ausfüllen",
+      "Verwendet die Zuordnung direkt, einschließlich ihrer Behandlung fehlender Schlüssel.",
+      ""
+    ],
+    "py.str.maketrans": [
+      "Eine Zeichentabelle erstellen",
+      "Zwei gleich lange Strings werden positionsweise zugeordnet. Zeichen eines dritten Strings werden zum Löschen markiert.",
+      ""
+    ],
+    "py.str.translate": [
+      "Zeichen anhand einer Tabelle umwandeln",
+      "Sucht Zeichencodes in table. None löscht das Zeichen, ein fehlender Schlüssel lässt es unverändert.",
+      ""
+    ],
+    "py.str.isalnum": [
+      "Auf alphanumerische Zeichen prüfen",
+      "Gibt True für nichtleeren Text aus Unicode-Buchstaben oder numerischen Zeichen zurück.",
+      ""
+    ],
+    "py.str.isalpha": [
+      "Auf ausschließlich Buchstaben prüfen",
+      "Erfordert mindestens ein Zeichen. Die Unicode-Kategorien bestimmen, welche Zeichen Buchstaben sind.",
+      ""
+    ],
+    "py.str.isascii": [
+      "Auf ASCII-Zeichen prüfen",
+      "Gibt True für eine leere Zeichenkette oder Zeichen ausschließlich im Bereich U+0000 bis U+007F zurück.",
+      ""
+    ],
+    "py.str.isdecimal": [
+      "Auf Dezimalziffern prüfen",
+      "Akzeptiert die Unicode-Kategorie Nd. Leerer String, Vorzeichen oder Dezimaltrennzeichen werden abgelehnt.",
+      ""
+    ],
+    "py.str.isdigit": [
+      "Auf Ziffern prüfen",
+      "Akzeptiert Dezimalziffern und manche weiteren Unicode-Ziffern, etwa hochgestellte Ziffern.",
+      ""
+    ],
+    "py.str.isnumeric": [
+      "Auf numerische Zeichen prüfen",
+      "Umfasst Dezimalziffern und andere numerische Unicode-Zeichen wie ½.",
+      ""
+    ],
+    "py.str.isidentifier": [
+      "Die Form eines Python-Bezeichners prüfen",
+      "Prüft, ob der Text als Bezeichner geschrieben werden kann. keyword.iskeyword prüft reservierte Wörter.",
+      ""
+    ],
+    "py.str.islower": [
+      "Auf kleingeschriebenen Text prüfen",
+      "Mindestens ein Zeichen muss eine Groß-/Kleinschreibung haben. Alle solchen Zeichen müssen kleingeschrieben sein.",
+      ""
+    ],
+    "py.str.isupper": [
+      "Auf großgeschriebenen Text prüfen",
+      "Mindestens ein Zeichen muss eine Groß-/Kleinschreibung haben. Alle solchen Zeichen müssen großgeschrieben sein.",
+      ""
+    ],
+    "py.str.istitle": [
+      "Auf Titelgroßschreibung prüfen",
+      "Erfordert mindestens ein Zeichen mit Groß-/Kleinschreibung. Jede Gruppe beginnt groß und setzt sich klein fort.",
+      ""
+    ],
+    "py.str.isspace": [
+      "Auf ausschließlich Leerraum prüfen",
+      "Leerzeichen, Tabs und Zeilenumbrüche zählen als Leerraum. Der leere String ergibt False.",
+      ""
+    ],
+    "py.str.isprintable": [
+      "Auf druckbare Zeichen prüfen",
+      "Verwendet die Unicode-Regeln von repr. Leere Strings und gewöhnliche Leerzeichen bestehen die Prüfung, Tabs und Zeilenumbrüche nicht.",
+      ""
+    ],
+    "py.list.append": [
+      "Ein einzelnes Element anhängen",
+      "Fügt x als ein Element hinzu, verändert die Liste und gibt None zurück.",
+      ""
+    ],
+    "py.list.extend": [
+      "Elemente aus einem Iterable anhängen",
+      "Fügt die einzelnen Elemente des Iterables zur vorhandenen Liste hinzu.",
+      ""
+    ],
+    "py.list.insert": [
+      "Ein Element vor einem Index einfügen",
+      "Verschiebt die Elemente ab dem Index nach rechts und gibt None zurück.",
+      ""
+    ],
+    "py.list.remove": [
+      "Das erste gleiche Element entfernen",
+      "Vergleicht auf Gleichheit. Fehlt x, wird ValueError ausgelöst.",
+      ""
+    ],
+    "py.list.pop": [
+      "Ein Element am Index entfernen und zurückgeben",
+      "Standardmäßig wird das letzte Element entfernt. Leere Liste oder ungültiger Index löst IndexError aus.",
+      ""
+    ],
+    "py.list.clear": [
+      "Eine Liste leeren",
+      "Entfernt alle Elemente aus der ursprünglichen Liste. Andere Referenzen darauf sehen dieselbe Änderung.",
+      ""
+    ],
+    "py.list.index": [
+      "Den ersten passenden Index finden",
+      "Gibt den Index in der ursprünglichen Liste zurück. Fehlt der Wert, wird ValueError ausgelöst.",
+      ""
+    ],
+    "py.list.count": [
+      "Gleiche Elemente zählen",
+      "Gibt zurück, wie viele Elemente gleich x sind.",
+      ""
+    ],
+    "py.list.sort": [
+      "Eine Liste direkt sortieren",
+      "Sortiert stabil. key berechnet pro Element einen Schlüssel. Die Methode ändert die Liste und gibt None zurück.",
+      ""
+    ],
+    "py.list.reverse": [
+      "Eine Liste direkt umkehren",
+      "Kehrt die Reihenfolge in derselben Liste um und gibt None zurück.",
+      ""
+    ],
+    "py.list.copy": [
+      "Eine flache Listenkopie erstellen",
+      "Erzeugt eine neue äußere Liste. Verschachtelte veränderliche Objekte können geteilt bleiben.",
+      ""
+    ],
+    "py.dict.get": [
+      "Einen Wert mit Standardwert abrufen",
+      "Gibt default zurück, wenn der Schlüssel fehlt. Ein vorhandener Schlüssel mit dem Wert None ergibt None.",
+      ""
+    ],
+    "py.dict.setdefault": [
+      "Einen Wert abrufen oder den Standard einfügen",
+      "Fügt einen fehlenden Schlüssel mit default ein und gibt den Wert zurück. Vorhandene Werte bleiben erhalten.",
+      ""
+    ],
+    "py.dict.update": [
+      "Ein Dictionary aus einer anderen Quelle aktualisieren",
+      "Akzeptiert Zuordnungen, Schlüssel-Wert-Paare und Schlüsselwortargumente. Neue Werte überschreiben die bisherigen Werte gleicher Schlüssel.",
+      ""
+    ],
+    "py.dict.pop": [
+      "Einen Schlüssel entfernen und seinen Wert zurückgeben",
+      "Fehlt der Schlüssel, wird der angegebene Standardwert zurückgegeben. Ohne Standardwert wird KeyError ausgelöst.",
+      ""
+    ],
+    "py.dict.popitem": [
+      "Den zuletzt eingefügten Eintrag entfernen",
+      "Gibt ein Schlüssel-Wert-Tupel nach LIFO zurück. Ein leeres Dictionary löst KeyError aus.",
+      ""
+    ],
+    "py.dict.keys": [
+      "Eine Ansicht der Schlüssel abrufen",
+      "Die dynamische Ansicht zeigt Änderungen und durchläuft Schlüssel in Einfügereihenfolge.",
+      ""
+    ],
+    "py.dict.values": [
+      "Eine Ansicht der Werte abrufen",
+      "Werte folgen der Einfügereihenfolge ihrer Schlüssel. Spätere Änderungen bleiben sichtbar.",
+      ""
+    ],
+    "py.dict.items": [
+      "Eine Ansicht der Schlüssel-Wert-Paare abrufen",
+      "Die Iteration liefert Tupel. Änderungen am Dictionary bleiben in der Ansicht sichtbar.",
+      ""
+    ],
+    "py.dict.copy": [
+      "Eine flache Dictionary-Kopie erstellen",
+      "Die Kopie kann unabhängige Einträge haben. Bereits vorhandene veränderliche Werte können geteilt bleiben.",
+      ""
+    ],
+    "py.dict.clear": [
+      "Ein Dictionary leeren",
+      "Leert das ursprüngliche Dictionary. Vorhandene Ansichten von Schlüsseln und Werten werden ebenfalls leer.",
+      ""
+    ],
+    "py.dict.fromkeys": [
+      "Ein Dictionary aus Schlüsseln erstellen",
+      "Alle Schlüssel teilen dasselbe Wertobjekt. Separate veränderliche Werte erfordern eine Comprehension.",
+      ""
+    ],
+    "py.set.add": [
+      "Ein Element zu einer Menge hinzufügen",
+      "Ein gleiches Element erzeugt kein Duplikat. Elemente müssen hashbar sein.",
+      ""
+    ],
+    "py.set.remove": [
+      "Ein vorhandenes Mengenelement entfernen",
+      "Fehlt das Element, wird KeyError ausgelöst. Nutze discard, um ein fehlendes Element zu ignorieren.",
+      ""
+    ],
+    "py.set.discard": [
+      "Ein vorhandenes Element aus einer Menge entfernen",
+      "Fehlt das Element, bleibt die Menge unverändert.",
+      ""
+    ],
+    "py.set.union": [
+      "Die Vereinigung von Mengen bilden",
+      "Gibt eine neue Menge mit den Elementen der aufrufenden Menge und aller angegebenen Iterables zurück.",
+      ""
+    ],
+    "py.set.intersection": [
+      "Die Schnittmenge bilden",
+      "Gibt eine neue Menge mit den gemeinsamen Elementen der aufrufenden Menge und aller angegebenen Iterables zurück.",
+      ""
+    ],
+    "py.set.difference": [
+      "Die Mengendifferenz bilden",
+      "Behält nur Elemente der aufrufenden Menge, die in keinem angegebenen Iterable vorkommen.",
+      ""
+    ],
+    "py.set.symmetric_difference": [
+      "Die symmetrische Differenz bilden",
+      "Behält Elemente, die genau zu einer der beiden Seiten gehören.",
+      ""
+    ],
+    "py.set.isdisjoint": [
+      "Zwei Mengen auf Disjunktheit prüfen",
+      "Gibt True zurück, wenn die Schnittmenge mit other leer ist.",
+      ""
+    ],
+    "py.set.issubset": [
+      "Auf Teilmenge prüfen",
+      "Gibt True zurück, wenn alle Elemente des Empfängers in other vorkommen. Gleiche Mengen bestehen die Prüfung.",
+      ""
+    ],
+    "py.set.issuperset": [
+      "Auf Obermenge prüfen",
+      "Gibt True zurück, wenn der Empfänger alle Elemente von other enthält. Gleiche Mengen bestehen die Prüfung.",
+      ""
+    ],
+    "py.set.copy": [
+      "Eine flache Kopie einer Menge erstellen",
+      "Gibt eine neue Menge zurück. Hinzufügen oder Entfernen in der Kopie verändert das Original nicht.",
+      ""
+    ],
+    "py.set.pop": [
+      "Ein beliebiges Element entfernen und zurückgeben",
+      "Die Auswahlreihenfolge ist nicht festgelegt. Eine leere Menge löst KeyError aus.",
+      ""
+    ],
+    "py.set.clear": [
+      "Eine Menge leeren",
+      "Entfernt alle Elemente aus derselben veränderlichen Menge und gibt None zurück.",
+      ""
+    ],
+    "py.set.update": [
+      "Elemente zur vorhandenen Menge hinzufügen",
+      "Ändert die Menge und nimmt alle Elemente der angegebenen Iterables auf.",
+      ""
+    ],
+    "py.set.intersection_update": [
+      "Nur gemeinsame Mengenelemente behalten",
+      "Ändert die Menge und behält Elemente, die in jedem angegebenen Iterable vorkommen.",
+      ""
+    ],
+    "py.set.difference_update": [
+      "Elemente aus anderen Mengen entfernen",
+      "Ändert die Menge und entfernt Elemente, die in mindestens einem angegebenen Iterable vorkommen.",
+      ""
+    ],
+    "py.set.symmetric_difference_update": [
+      "Eine Menge durch ihre symmetrische Differenz ersetzen",
+      "Ändert die Menge und behält Elemente, die auf genau einer Seite vorkommen.",
+      ""
+    ],
+    "py.tuple.count": [
+      "Gleiche Elemente eines Tupels zählen",
+      "Zählt die Elemente des Tupels, die gleich x sind.",
+      ""
+    ],
+    "py.tuple.index": [
+      "Den ersten Tupeltreffer finden",
+      "Gibt den Index bezogen auf den Anfang des Originaltupels zurück. Fehlt der Wert, wird ValueError ausgelöst.",
+      ""
+    ],
+    "java.String.split(java.lang.String)": [
+      "Eine Zeichenkette mit regulärem Ausdruck aufteilen",
+      "Der Trenner ist ein regulärer Ausdruck. Diese Überladung verwirft leere Teile am Ende.",
+      ""
+    ],
+    "java.String.split(java.lang.String,int)": [
+      "Eine Zeichenkette mit Limit aufteilen",
+      "Ein positives Limit begrenzt die Zahl der Teile. Ein negatives Limit erhält leere Teile am Ende.",
+      ""
+    ],
+    "java.String.strip()": [
+      "Leerraum am Anfang und Ende entfernen",
+      "Verwendet Character.isWhitespace. Ohne Leerraum an den Enden bleibt die Zeichenkette unverändert.",
+      ""
+    ],
+    "java.String.trim()": [
+      "Randzeichen bis U+0020 entfernen",
+      "Entfernt am Anfang und Ende Zeichen mit einem Wert bis U+0020. Für Character.isWhitespace nutze strip.",
+      ""
+    ],
+    "java.String.replace(java.lang.CharSequence,java.lang.CharSequence)": [
+      "Wörtliche Teilzeichenketten ersetzen",
+      "Behandelt Ziel und Ersatz wörtlich und scannt von links nach rechts ohne Überlappung.",
+      ""
+    ],
+    "java.String.replace(char,char)": [
+      "Alle Vorkommen eines char ersetzen",
+      "Arbeitet mit einzelnen char-Werten. String-Objekte sind unveränderlich.",
+      ""
+    ],
+    "java.String.replaceAll(java.lang.String,java.lang.String)": [
+      "Treffer eines regulären Ausdrucks ersetzen",
+      "Der Ausdruck folgt den Regeln von Pattern. Der Ersatz kann mit Dollarzeichen auf Gruppen verweisen.",
+      ""
+    ],
+    "java.String.contains(java.lang.CharSequence)": [
+      "Auf eine wörtliche Teilzeichenkette prüfen",
+      "Unterscheidet Groß-/Kleinschreibung und behandelt das Argument wörtlich.",
+      ""
+    ],
+    "java.String.substring(int)": [
+      "Teilzeichenkette ab einem Index abrufen",
+      "Der Startindex ist eingeschlossen und wird in UTF-16-Codeeinheiten gemessen.",
+      ""
+    ],
+    "java.String.substring(int,int)": [
+      "Teilzeichenkette zwischen zwei Indizes abrufen",
+      "Schließt den Start ein und das Ende aus. Gleiche Indizes ergeben einen leeren String.",
+      ""
+    ],
+    "java.String.indexOf(java.lang.String)": [
+      "Die erste Teilzeichenkette finden",
+      "Gibt den Index in UTF-16-Codeeinheiten oder -1 zurück, wenn es keinen Treffer gibt.",
+      ""
+    ],
+    "java.String.indexOf(java.lang.String,int)": [
+      "Eine Teilzeichenkette ab einer Position suchen",
+      "Gibt den Index bezogen auf den ganzen String zurück. Negatives fromIndex wird als 0 behandelt.",
+      ""
+    ],
+    "java.String.lastIndexOf(java.lang.String)": [
+      "Die letzte Teilzeichenkette finden",
+      "Sucht von rechts und gibt die Startposition des Treffers oder -1 zurück.",
+      ""
+    ],
+    "java.String.startsWith(java.lang.String)": [
+      "Ein Stringpräfix prüfen",
+      "Vergleicht Zeichen ab dem Anfang. Ein leeres Präfix passt zu jeder Zeichenkette.",
+      ""
+    ],
+    "java.String.endsWith(java.lang.String)": [
+      "Ein Stringsuffix prüfen",
+      "Vergleicht vom Stringende aus. Ein leeres Suffix passt zu jeder Zeichenkette.",
+      ""
+    ],
+    "java.String.equals(java.lang.Object)": [
+      "Zeichenketteninhalte vergleichen",
+      "Gleiche Zeichenfolgen gelten als gleich. null und andere Objekttypen ergeben false.",
+      ""
+    ],
+    "java.String.equalsIgnoreCase(java.lang.String)": [
+      "Zeichenketten ohne Beachtung der Groß-/Kleinschreibung vergleichen",
+      "Ignoriert die Locale und verlangt gleiche Längen, auch wenn eine Umwandlung manche Zeichen verdoppeln könnte.",
+      ""
+    ],
+    "java.String.isBlank()": [
+      "Auf einen leeren String oder nur Leerraum prüfen",
+      "Gibt true zurück, wenn der String leer ist oder alle Codepunkte Character.isWhitespace erfüllen.",
+      ""
+    ],
+    "java.String.isEmpty()": [
+      "Auf die Länge null prüfen",
+      "Leerzeichen und Zeilenumbrüche zählen zur Länge. Ein String mit solchen Zeichen ist nicht leer.",
+      ""
+    ],
+    "java.String.length()": [
+      "UTF-16-Codeeinheiten zählen",
+      "Ein ergänzendes Unicode-Zeichen kann zwei char-Werte belegen. codePointCount zählt Codepunkte.",
+      ""
+    ],
+    "java.String.charAt(int)": [
+      "Eine UTF-16-Codeeinheit per Index abrufen",
+      "Gibt ein char zurück, möglicherweise die Hälfte eines Surrogatpaars. Indizes reichen von null bis length() minus eins.",
+      ""
+    ],
+    "java.String.lines()": [
+      "Einen Stream der Zeilen abrufen",
+      "Erkennt LF, CR und CRLF. Ein abschließender Zeilenumbruch erzeugt keine leere Zeile.",
+      ""
+    ],
+    "java.String.join(java.lang.CharSequence,java.lang.Iterable)": [
+      "Zeichenketten mit einem Trenner verbinden",
+      "Die statische Methode setzt delimiter zwischen die Elemente. Ein null-Element wird zum Text null.",
+      ""
+    ],
+    "java.String.repeat(int)": [
+      "Eine Zeichenkette mehrfach wiederholen",
+      "Null Wiederholungen ergeben einen leeren String. Negative Anzahl löst IllegalArgumentException aus.",
+      ""
+    ],
+    "java.String.toLowerCase(java.util.Locale)": [
+      "Mit einer Locale in Kleinbuchstaben umwandeln",
+      "Für sprachunabhängige Bezeichner nutze Locale.ROOT. Sprachabhängige Regeln können abweichen.",
+      ""
+    ],
+    "java.String.toUpperCase(java.util.Locale)": [
+      "Mit einer Locale in Großbuchstaben umwandeln",
+      "Die Anzahl der char-Werte kann sich ändern. Unter Locale.ROOT wird zum Beispiel ß zu SS.",
+      ""
+    ],
+    "java.String.splitWithDelimiters(java.lang.String,int)": [
+      "Eine Zeichenkette aufteilen und Trenner behalten",
+      "Seit Java 21 verfügbar. Das Ergebnis enthält abwechselnd Textteile und gefundene Trenner.",
+      ""
+    ],
+    "java.ArrayList.add(E)": [
+      "Ein Element an die Liste anhängen",
+      "Ändert dieselbe ArrayList und gibt true zurück. Duplikate und null sind erlaubt.",
+      ""
+    ],
+    "java.ArrayList.add(int,E)": [
+      "Element an einem Index einfügen",
+      "Verschiebt das Element an der Position und alle folgenden. Einfügen bei size() ist erlaubt.",
+      ""
+    ],
+    "java.ArrayList.get(int)": [
+      "Ein Element per Index lesen",
+      "Erlaubte Indizes reichen von null bis size() minus eins. Außerhalb wird IndexOutOfBoundsException ausgelöst.",
+      ""
+    ],
+    "java.ArrayList.set(int,E)": [
+      "Ein Element ersetzen und den alten Wert zurückgeben",
+      "Die Größe bleibt gleich. Die Methode gibt das zuvor am Index gespeicherte Element zurück.",
+      ""
+    ],
+    "java.ArrayList.remove(int)": [
+      "Ein Element per Index entfernen",
+      "Gibt das entfernte Element zurück und verschiebt die nachfolgenden nach links. Ein int wählt diese Überladung bei ArrayList<Integer>.",
+      ""
+    ],
+    "java.ArrayList.remove(java.lang.Object)": [
+      "Das erste gleiche Element entfernen",
+      "Gibt true zurück, wenn ein Treffer entfernt wurde. Für die Entfernung nach Integer-Wert übergib ein Integer-Objekt.",
+      ""
+    ],
+    "java.ArrayList.subList(int,int)": [
+      "Eine Ansicht eines Listenbereichs abrufen",
+      "Schließt den Endindex aus. Änderungen über die Ansicht spiegeln sich im Original wider. Vermeide Strukturänderungen außerhalb der Ansicht.",
+      ""
+    ],
+    "java.ArrayList.sort(java.util.Comparator)": [
+      "Eine Liste mit einem Vergleicher sortieren",
+      "Sortiert direkt und erhält die Reihenfolge gleicher Elemente. Ein null-Vergleicher verwendet die natürliche Ordnung.",
+      ""
+    ],
+    "java.ArrayList.getFirst()": [
+      "Das erste Element abrufen",
+      "Seit Java 21 verfügbar. Eine leere Liste löst NoSuchElementException aus.",
+      ""
+    ],
+    "java.ArrayList.getLast()": [
+      "Das letzte Element abrufen",
+      "Seit Java 21 verfügbar. Eine leere Liste löst NoSuchElementException aus.",
+      ""
+    ],
+    "java.ArrayList.removeIf(java.util.function.Predicate)": [
+      "Elemente mit einer Bedingung entfernen",
+      "Entfernt alle Elemente, für die das Prädikat true liefert. Der Rückgabewert zeigt eine Änderung an.",
+      ""
+    ],
+    "java.HashMap.get(java.lang.Object)": [
+      "Einen Wert per Schlüssel abrufen",
+      "Gibt null bei fehlendem Schlüssel oder einem null-Wert zurück. containsKey unterscheidet die Fälle.",
+      ""
+    ],
+    "java.HashMap.put(K,V)": [
+      "Einen Wert hinzufügen oder ersetzen",
+      "Ersetzt die bisherige Zuordnung desselben Schlüssels. Gibt den alten Wert oder null zurück.",
+      ""
+    ],
+    "java.HashMap.getOrDefault(java.lang.Object,V)": [
+      "Einen Wert oder Ersatzwert abrufen",
+      "Verwendet den Ersatzwert nur bei fehlendem Schlüssel. Ein vorhandener null-Wert ergibt null.",
+      ""
+    ],
+    "java.HashMap.putIfAbsent(K,V)": [
+      "Einen Wert bei fehlendem Schlüssel speichern",
+      "Auch ein vorhandener null-Wert erlaubt das Einfügen. Ein Wert ungleich null bleibt erhalten und wird zurückgegeben.",
+      ""
+    ],
+    "java.HashMap.containsKey(java.lang.Object)": [
+      "Das Vorhandensein eines Schlüssels prüfen",
+      "Prüft den Schlüssel unabhängig vom gespeicherten Wert.",
+      ""
+    ],
+    "java.HashMap.remove(java.lang.Object)": [
+      "Eine Zuordnung per Schlüssel entfernen",
+      "Gibt den bisherigen Wert zurück. Ein fehlender Schlüssel oder bisheriger null-Wert ergibt null.",
+      ""
+    ],
+    "java.HashMap.computeIfAbsent(K,java.util.function.Function)": [
+      "Bei fehlendem Schlüssel einen Wert berechnen",
+      "Ruft die Funktion bei fehlendem Schlüssel oder null-Wert auf. Das Ergebnis null erzeugt keine Zuordnung.",
+      ""
+    ],
+    "java.HashMap.merge(K,V,java.util.function.BiFunction)": [
+      "Einen Wert speichern oder zusammenführen",
+      "Speichert den neuen Wert, wenn kein bisheriger Wert ungleich null vorliegt. Sonst wird die Funktion aufgerufen, deren null-Ergebnis den Eintrag entfernt.",
+      ""
+    ],
+    "java.HashMap.entrySet()": [
+      "Eine Ansicht der Schlüssel-Wert-Einträge abrufen",
+      "Die Ansicht ist mit der Map verbunden. HashMap garantiert keine Iterationsreihenfolge.",
+      ""
+    ],
+    "java.HashSet.add(E)": [
+      "Ein eindeutiges Element hinzufügen",
+      "Gibt nur bei einem neuen Element true zurück. HashSet erlaubt ein null-Element.",
+      ""
+    ],
+    "java.HashSet.contains(java.lang.Object)": [
+      "Eine Menge auf ein Element prüfen",
+      "Verwendet Gleichheit zum Mitgliedschaftstest. Bei eigenen Klassen müssen equals und hashCode zusammenpassen.",
+      ""
+    ],
+    "java.HashSet.remove(java.lang.Object)": [
+      "Ein Element aus einer Menge entfernen",
+      "Gibt true zurück, wenn das Element vorhanden war und entfernt wurde.",
+      ""
+    ],
+    "java.HashSet.size()": [
+      "Mengenelemente zählen",
+      "Gibt die Anzahl eindeutiger Elemente zurück. Die Iterationsreihenfolge ist nicht festgelegt.",
+      ""
+    ],
+    "java.HashSet.clear()": [
+      "Alle Elemente der Menge entfernen",
+      "Ändert das ursprüngliche HashSet. Danach gibt isEmpty true zurück.",
+      ""
+    ]
+  }
+}

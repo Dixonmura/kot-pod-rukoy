@@ -1023,6 +1023,7 @@ class _ResultTile extends StatelessWidget {
                   children: [
                     Text(
                       method.qualifiedName,
+                      textDirection: TextDirection.ltr,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: palette.mono(size: 15, weight: FontWeight.w700),
@@ -1030,12 +1031,14 @@ class _ResultTile extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       method.summary,
+                      textDirection: context.documentationDirection,
                       style: TextStyle(color: palette.muted, fontSize: 13),
                     ),
                     if (method.language == Language.java) ...[
                       const SizedBox(height: 4),
                       Text(
                         method.signature,
+                        textDirection: TextDirection.ltr,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: palette.mono(size: 11, color: palette.muted),

@@ -28,6 +28,11 @@ extension KotText on BuildContext {
   AppLanguage get documentationLanguage =>
       _localization?.documentation?.language ?? AppLanguage.en;
 
+  TextDirection get documentationDirection => switch (documentationLanguage) {
+    AppLanguage.ar || AppLanguage.ur => TextDirection.rtl,
+    _ => TextDirection.ltr,
+  };
+
   String tr(String source, [Map<String, Object> values = const {}]) {
     final text = _localization?.interface?.interface[source] ?? source;
     if (values.isEmpty) return text;

@@ -12,7 +12,17 @@ import '../github_project.dart';
 enum AppLanguage {
   en('English', 0),
   ru('Русский', 64),
-  es('Español', 42);
+  es('Español', 42),
+  zh('简体中文', 36),
+  hi('हिन्दी', 66),
+  ar('العربية', 48),
+  fr('Français', 43),
+  bn('বাংলা', 65),
+  pt('Português (Brasil)', 40),
+  id('Bahasa Indonesia', 39),
+  ur('اردو', 51),
+  de('Deutsch', 41),
+  ja('日本語', 45);
 
   const AppLanguage(this.nativeName, this.estimatedKiB);
   final String nativeName;

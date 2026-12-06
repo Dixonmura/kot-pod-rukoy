@@ -170,7 +170,7 @@ class Catalog {
 
 final _space = RegExp(r'\s+');
 final _qualifiedQuery = RegExp(r'^[a-z_][a-z0-9_]*\.');
-final _words = RegExp(r'[\p{L}\p{N}_]+', unicode: true);
+final _words = RegExp(r'[\p{L}\p{M}\p{N}_]+', unicode: true);
 const _stopWords = {
   'как',
   'по',

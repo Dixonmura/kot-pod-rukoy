@@ -1,0 +1,903 @@
+{
+  "schema": 1,
+  "language": "pt",
+  "interface": {
+    "{count} cards": "{count} fichas",
+    "{type} methods": "Métodos de {type}",
+    "A method card ID is duplicated.": "Duas fichas de método têm o mesmo identificador.",
+    "About {size} KiB": "Cerca de {size} KiB",
+    "About {size} KiB for the interface and method cards.": "Cerca de {size} KiB para a interface e as fichas de métodos.",
+    "Accent color": "Cor de destaque",
+    "Add": "Adicionar",
+    "Add to favorites": "Adicionar aos favoritos",
+    "All classes": "Todas as classes",
+    "All downloaded libraries": "Todas as bibliotecas baixadas",
+    "All languages": "Todas as linguagens",
+    "An archived file is damaged.": "Um arquivo do pacote está corrompido.",
+    "Android could not open the APK installer.": "O Android não conseguiu abrir o instalador do APK.",
+    "Android permission": "Permissão do Android",
+    "Android requires permission to install from this app. Grant permission, then return and tap Install.": "Permita a instalação a partir deste app nas configurações do Android. Depois, volte e toque em Instalar.",
+    "Appearance": "Aparência",
+    "Archive on the website": "Arquivo no site",
+    "Blue": "Azul",
+    "Bookmark a method from its details": "Favorite um método na tela de detalhes",
+    "Bottom": "Embaixo",
+    "Built in": "Integrado",
+    "C language and standard library · DevDocs": "Linguagem C e biblioteca padrão · DevDocs",
+    "C# language specification · v8 edition": "Especificação da linguagem C# · versão 8",
+    "C++ language and standard library · DevDocs": "Linguagem C++ e biblioteca padrão · DevDocs",
+    "Cancel": "Cancelar",
+    "Check for updates": "Verificar atualizações",
+    "Check the connection and available device space.": "Verifique a conexão e o espaço disponível no dispositivo.",
+    "Checks published versions on GitHub.": "Verifica as versões publicadas no GitHub.",
+    "Class": "Classe",
+    "Classes": "Classes",
+    "Clear search": "Limpar busca",
+    "Code from another device": "Código de outro dispositivo",
+    "Collapse search": "Recolher busca",
+    "Confirm installation in Android to finish.": "Confirme a instalação no Android para concluir.",
+    "Copied": "Copiado",
+    "Copy example": "Copiar exemplo",
+    "Copy favorites": "Copiar favoritos",
+    "Copy link": "Copiar link",
+    "Copy method card": "Copiar ficha do método",
+    "Copy output": "Copiar resultado",
+    "Copy transfer code": "Copiar código de transferência",
+    "Could not change the language pack. Try again.": "Não foi possível alterar o pacote de idioma. Tente novamente.",
+    "Could not check releases. Check the GitHub connection.": "Não foi possível verificar versões. Confira a conexão com o GitHub.",
+    "Could not copy": "Não foi possível copiar",
+    "Could not determine the app version.": "Não foi possível identificar a versão do app.",
+    "Could not download the update. Check the connection and free space.": "Não foi possível baixar a atualização. Confira a conexão e o espaço livre.",
+    "Could not open library storage.": "Não foi possível abrir o armazenamento das bibliotecas.",
+    "Could not open the browser": "Não foi possível abrir o navegador",
+    "Could not open the reference": "Não foi possível abrir a referência",
+    "Could not open the system installer.": "Não foi possível abrir o instalador do sistema.",
+    "Could not read the archive contents.": "Não foi possível ler o conteúdo do arquivo.",
+    "Could not read the index. Retry": "Não foi possível ler o índice. Tente novamente",
+    "Could not read the OpenJDK package.": "Não foi possível ler o pacote OpenJDK.",
+    "Could not read the page": "Não foi possível ler a página",
+    "Could not save the appearance settings": "Não foi possível salvar as configurações de aparência",
+    "Could not save the changes": "Não foi possível salvar as alterações",
+    "Could not save the reference settings.": "Não foi possível salvar as configurações da referência.",
+    "Day": "Dia",
+    "Documentation language": "Idioma da documentação",
+    "Documentation on the website": "Documentação no site",
+    "Download": "Baixar",
+    "Download {language}": "Baixar {language}",
+    "Download {language} documentation?": "Baixar a documentação de {language}?",
+    "Download {language}?": "Baixar {language}?",
+    "Download a library to read and search it on this device without internet access.": "Baixe uma biblioteca para ler e pesquisar neste dispositivo sem internet.",
+    "Download size {size}.": "Tamanho do download: {size}.",
+    "Download version {version}?": "Baixar a versão {version}?",
+    "Downloading…": "Baixando…",
+    "Evening": "Entardecer",
+    "Example": "Exemplo",
+    "Favorites": "Favoritos",
+    "Favorites updated": "Favoritos atualizados",
+    "Full page": "Página inteira",
+    "Function": "Função",
+    "GitHub rejected the request (HTTP 403). Open GitHub releases or try another network.": "O GitHub recusou a solicitação (HTTP 403). Abra as versões no GitHub ou tente outra rede.",
+    "GitHub returned an unknown release format.": "O GitHub retornou um formato de versão desconhecido.",
+    "GitHub temporarily limited requests. Try again later or open GitHub releases.": "O GitHub limitou temporariamente as solicitações. Tente mais tarde ou abra as versões no GitHub.",
+    "GNU Bash manual · DevDocs": "Manual GNU Bash · DevDocs",
+    "Go guide and standard library · DevDocs": "Guia de Go e biblioteca padrão · DevDocs",
+    "HTML ZIP archive": "Arquivo ZIP com HTML",
+    "If this language is active, the app will switch that setting to English.": "Se este idioma estiver ativo, o app voltará a usar inglês nessa opção.",
+    "Import transfer code": "Importar código de transferência",
+    "Import ZIP": "Importar ZIP",
+    "Install": "Instalar",
+    "Install the {language} archive?": "Instalar o arquivo de {language}?",
+    "Install version {version}?": "Instalar a versão {version}?",
+    "Installation is unavailable on this platform.": "A instalação não está disponível nesta plataforma.",
+    "Installed · {size}": "Instalado · {size}",
+    "Installed · {size} KiB": "Instalado · {size} KiB",
+    "Installed version {version}": "Versão instalada {version}",
+    "Interface language": "Idioma da interface",
+    "Invalid documentation path.": "Caminho de documentação inválido.",
+    "Kotlin guide and API · DevDocs": "Guia e API de Kotlin · DevDocs",
+    "Language": "Idioma",
+    "Languages": "Idiomas",
+    "Later": "Mais tarde",
+    "Lavender": "Lavanda",
+    "Library search": "Busca nas bibliotecas",
+    "MDN CSS reference · DevDocs": "Referência CSS da MDN · DevDocs",
+    "MDN HTML reference · DevDocs": "Referência HTML da MDN · DevDocs",
+    "MDN JavaScript reference · DevDocs": "Referência JavaScript da MDN · DevDocs",
+    "Method details": "Detalhes do método",
+    "Method, class, or section": "Método, classe ou seção",
+    "Method, class, or task": "Método, classe ou tarefa",
+    "Methods": "Métodos",
+    "Mint": "Menta",
+    "Module": "Módulo",
+    "Needs ≈ {size} MiB": "Requer ≈ {size} MiB",
+    "Night": "Noite",
+    "No matches in the downloaded libraries": "Nenhum resultado nas bibliotecas baixadas",
+    "No methods match these filters": "Nenhum método corresponde a estes filtros",
+    "No newer build is available for this device.": "Não há uma versão mais recente para este dispositivo.",
+    "Official book The Swift Programming Language": "Livro oficial The Swift Programming Language",
+    "Official documentation": "Documentação oficial",
+    "Offline": "Offline",
+    "Offline libraries": "Bibliotecas offline",
+    "On demand": "Sob demanda",
+    "Open GitHub releases": "Abrir versões no GitHub",
+    "Open search": "Abrir busca",
+    "OpenJDK 21 API reference from Debian": "Referência da API OpenJDK 21 do Debian",
+    "Output": "Resultado",
+    "Package": "Pacote",
+    "Paste the code copied from the app.": "Cole o código copiado do app.",
+    "Peach": "Pêssego",
+    "PHP guide and reference · DevDocs": "Guia e referência PHP · DevDocs",
+    "PostgreSQL guide with SQL commands · DevDocs": "Guia PostgreSQL e comandos SQL · DevDocs",
+    "PowerShell commands and modules · DevDocs": "Comandos e módulos PowerShell · DevDocs",
+    "Pre-release": "Versão preliminar",
+    "Preparing documents…": "Preparando documentos…",
+    "Python guide and standard library": "Guia Python e biblioteca padrão",
+    "Read offline": "Ler offline",
+    "Reference": "Referência",
+    "Remove": "Remover",
+    "Remove {language}": "Remover {language}",
+    "Remove {language}?": "Remover {language}?",
+    "Remove from favorites": "Remover dos favoritos",
+    "Remove the {language} library?": "Remover a biblioteca de {language}?",
+    "Removing…": "Removendo…",
+    "Results": "Resultados",
+    "Retry": "Tentar novamente",
+    "Ruby language and standard library · DevDocs": "Linguagem Ruby e biblioteca padrão · DevDocs",
+    "Rust reference and standard library · DevDocs": "Referência Rust e biblioteca padrão · DevDocs",
+    "Search": "Buscar",
+    "Search all languages and classes": "Buscar em todas as linguagens e classes",
+    "Search layout": "Posição da busca",
+    "Search libraries": "Buscar nas bibliotecas",
+    "Search offline libraries": "Buscar nas bibliotecas offline",
+    "Section": "Seção",
+    "Select a method from the list": "Selecione um método na lista",
+    "Settings": "Configurações",
+    "Some cards from this code are missing from the reference.": "Algumas fichas deste código estão ausentes da referência.",
+    "Table of contents": "Índice",
+    "The APK build number must exceed the installed one.": "O número de compilação do APK precisa ser maior que o da versão instalada.",
+    "The APK signature differs from the installed version.": "A assinatura do APK difere da assinatura da versão instalada.",
+    "The app did not recognize the transfer format.": "O app não reconheceu o formato de transferência.",
+    "The app will close and Windows Installer will open.": "O app será fechado e o Windows Installer será aberto.",
+    "The archive contains invalid files.": "O pacote contém arquivos inválidos.",
+    "The archive does not contain the required documentation version.": "O pacote não contém a versão necessária da documentação.",
+    "The archive is too large.": "O arquivo é grande demais.",
+    "The download had too many redirects.": "O download teve redirecionamentos demais.",
+    "The download is about {archive} MiB. Installation needs about {space} MiB free.": "O download tem cerca de {archive} MiB. A instalação requer cerca de {space} MiB livres.",
+    "The download link is unsupported.": "O link de download não é compatível.",
+    "The downloaded documentation will be removed from this device.": "A documentação baixada será removida deste dispositivo.",
+    "The file checksum did not match.": "A soma de verificação do arquivo não corresponde.",
+    "The file download is incomplete.": "O download do arquivo está incompleto.",
+    "The file size differs from the expected size.": "O tamanho do arquivo difere do esperado.",
+    "The GitHub reply did not contain the release feed.": "A resposta do GitHub não trouxe o feed de versões.",
+    "The language pack contains an invalid label.": "O pacote de idioma contém um rótulo inválido.",
+    "The language pack contains an invalid method.": "O pacote de idioma contém um método inválido.",
+    "The language pack could not be read.": "Não foi possível ler o pacote de idioma.",
+    "The OpenJDK package has no HTML archive.": "O pacote OpenJDK não contém um arquivo HTML compactado.",
+    "The Python index is damaged.": "O índice de Python está corrompido.",
+    "The selected documentation index is missing from the archive.": "O índice da documentação selecionada está ausente do pacote.",
+    "The server response is too large.": "A resposta do servidor é grande demais.",
+    "The server returned HTTP {status}.": "O servidor retornou HTTP {status}.",
+    "The size will appear when the download starts.": "O tamanho aparecerá ao iniciar o download.",
+    "The system installer is open.": "O instalador do sistema está aberto.",
+    "The transfer code is too long.": "O código de transferência é longo demais.",
+    "Theme": "Tema",
+    "This APK is for a different app package.": "Este APK é de outro pacote de aplicativo.",
+    "This page is missing from the downloaded library": "Esta página está ausente da biblioteca baixada",
+    "This page is missing from the package": "Esta página está ausente do pacote",
+    "Top": "Em cima",
+    "Transfer between devices": "Transferir entre dispositivos",
+    "Transfer code copied": "Código de transferência copiado",
+    "Transfer favorites": "Transferir favoritos",
+    "Type · {package}": "Tipo · {package}",
+    "Types": "Tipos",
+    "TypeScript guide and reference · DevDocs": "Guia e referência TypeScript · DevDocs",
+    "Updates": "Atualizações",
+    "Updates are available on Android and Windows.": "As atualizações estão disponíveis no Android e no Windows.",
+    "Version {version}": "Versão {version}",
+    "Wait for the library operation to finish.": "Aguarde o término da operação da biblioteca.",
+    "Wait for the offline library operation to finish.": "Aguarde o término da operação da biblioteca offline.",
+    "Short explanation · {language}": "Explicação breve · {language}"
+  },
+  "methods": {
+    "py.str.split": [
+      "Dividir uma string em partes",
+      "Sem sep, cada sequência de espaços em branco é um separador. Um sep explícito pode gerar partes vazias. Um separador vazio gera ValueError.",
+      ""
+    ],
+    "py.str.strip": [
+      "Remover caracteres das duas pontas",
+      "Por padrão, remove espaços em branco. chars é um conjunto de caracteres individuais a remover repetidamente das pontas.",
+      ""
+    ],
+    "py.str.replace": [
+      "Substituir uma substring",
+      "Retorna uma nova string. Um count não negativo limita as substituições às primeiras ocorrências da esquerda.",
+      ""
+    ],
+    "py.str.startswith": [
+      "Verificar o início da string",
+      "prefix pode ser uma string ou uma tupla de strings. start e end delimitam a região como em uma fatia.",
+      ""
+    ],
+    "py.str.endswith": [
+      "Verificar o fim da string",
+      "Qualquer sufixo da tupla pode corresponder. start e end limitam a região examinada.",
+      ""
+    ],
+    "py.str.join": [
+      "Juntar strings com um separador",
+      "A string antes do método é o separador. Cada item de iterable deve ser uma string, senão ocorre TypeError.",
+      ""
+    ],
+    "py.str.find": [
+      "Encontrar a primeira ocorrência",
+      "Retorna o índice na string original ou -1 quando não há correspondência.",
+      ""
+    ],
+    "py.str.rfind": [
+      "Encontrar a última ocorrência",
+      "Retorna o índice mais à direita ou -1. start e end limitam a busca como em uma fatia.",
+      ""
+    ],
+    "py.str.index": [
+      "Obter o índice de uma substring",
+      "Busca a primeira ocorrência como find e gera ValueError se não houver.",
+      ""
+    ],
+    "py.str.rindex": [
+      "Obter o último índice de uma substring",
+      "Busca a ocorrência mais à direita como rfind e gera ValueError se não houver.",
+      ""
+    ],
+    "py.str.count": [
+      "Contar ocorrências de uma substring",
+      "As ocorrências não se sobrepõem. A string vazia corresponde uma vez a mais que o comprimento da região.",
+      ""
+    ],
+    "py.str.rsplit": [
+      "Dividir uma string a partir da direita",
+      "Com maxsplit limitado, escolhe os separadores da direita para a esquerda. As partes mantêm a ordem.",
+      ""
+    ],
+    "py.str.splitlines": [
+      "Dividir texto em linhas",
+      "Reconhece várias quebras, inclusive CRLF. Use keepends=True para manter as quebras.",
+      ""
+    ],
+    "py.str.partition": [
+      "Dividir no primeiro separador",
+      "Retorna o texto anterior, o separador e o texto posterior. Na ausência do separador, retorna a string original e duas strings vazias.",
+      ""
+    ],
+    "py.str.rpartition": [
+      "Dividir no último separador",
+      "Retorna o texto anterior, o separador e o texto posterior. Na ausência do separador, retorna duas strings vazias e a original.",
+      ""
+    ],
+    "py.str.removeprefix": [
+      "Remover um prefixo exato",
+      "Remove prefix uma vez se a string começar com ele.",
+      ""
+    ],
+    "py.str.removesuffix": [
+      "Remover um sufixo exato",
+      "Remove uma vez um sufixo não vazio se a string terminar com ele.",
+      ""
+    ],
+    "py.str.lstrip": [
+      "Remover caracteres do início",
+      "Por padrão, remove espaços em branco iniciais. chars indica caracteres individuais.",
+      ""
+    ],
+    "py.str.rstrip": [
+      "Remover caracteres do fim",
+      "Por padrão, remove espaços em branco finais. Para um sufixo exato, use removesuffix.",
+      ""
+    ],
+    "py.str.lower": [
+      "Converter letras para minúsculas",
+      "Aplica as regras Unicode de minúsculas. Para comparação sem distinção de caixa, use casefold.",
+      ""
+    ],
+    "py.str.upper": [
+      "Converter letras para maiúsculas",
+      "Um caractere pode virar vários. Por exemplo, ß vira SS.",
+      ""
+    ],
+    "py.str.casefold": [
+      "Preparar texto para comparação sem distinção de caixa",
+      "Aplica a normalização de caixa Unicode, de modo que ß e ss podem ser comparados como iguais.",
+      ""
+    ],
+    "py.str.capitalize": [
+      "Colocar o primeiro caractere em maiúscula",
+      "Converte o primeiro caractere à caixa de título e os demais para minúsculas. A string vazia permanece vazia.",
+      ""
+    ],
+    "py.str.title": [
+      "Colocar iniciais em maiúsculas",
+      "Coloca em maiúscula o início de cada grupo de letras. Um apóstrofo pode delimitar palavras.",
+      ""
+    ],
+    "py.str.swapcase": [
+      "Inverter a caixa das letras",
+      "Troca minúsculas por maiúsculas e vice-versa. Algumas conversões Unicode são irreversíveis.",
+      ""
+    ],
+    "py.str.center": [
+      "Centralizar uma string",
+      "Preenche os dois lados até width. A string fica igual se width for menor ou igual ao seu comprimento.",
+      ""
+    ],
+    "py.str.ljust": [
+      "Alinhar uma string à esquerda",
+      "Preenche à direita até a largura indicada, repetindo o caractere fillchar.",
+      ""
+    ],
+    "py.str.rjust": [
+      "Alinhar uma string à direita",
+      "Preenche à esquerda até a largura indicada, repetindo o caractere fillchar.",
+      ""
+    ],
+    "py.str.zfill": [
+      "Preencher com zeros à esquerda",
+      "Coloca os zeros após um sinal inicial de mais ou menos. A largura inclui o sinal.",
+      ""
+    ],
+    "py.str.expandtabs": [
+      "Expandir tabulações em espaços",
+      "Cada tabulação avança até a próxima parada. Uma quebra de linha ou retorno de carro reinicia a coluna.",
+      ""
+    ],
+    "py.str.encode": [
+      "Codificar texto em bytes",
+      "Retorna bytes na codificação escolhida. No modo estrito, caracteres incompatíveis geram erro de codificação.",
+      ""
+    ],
+    "py.str.format": [
+      "Preencher um modelo de formatação",
+      "Campos entre chaves usam argumentos posicionais ou nomeados. Chaves duplicadas viram chaves literais.",
+      ""
+    ],
+    "py.str.format_map": [
+      "Preencher um modelo a partir de um mapeamento",
+      "Usa o mapeamento diretamente, inclusive sua regra para chaves ausentes.",
+      ""
+    ],
+    "py.str.maketrans": [
+      "Criar uma tabela de tradução de caracteres",
+      "Mapeia duas strings de mesmo comprimento posição por posição. Caracteres da terceira são marcados para remoção.",
+      ""
+    ],
+    "py.str.translate": [
+      "Transformar caracteres por uma tabela",
+      "Consulta os códigos dos caracteres em table. None remove o caractere e uma chave ausente o mantém.",
+      ""
+    ],
+    "py.str.isalnum": [
+      "Verificar se o texto é alfanumérico",
+      "Retorna True para texto não vazio formado por letras ou caracteres numéricos Unicode.",
+      ""
+    ],
+    "py.str.isalpha": [
+      "Verificar se há apenas letras",
+      "Exige pelo menos um caractere. As categorias Unicode definem quais caracteres são letras.",
+      ""
+    ],
+    "py.str.isascii": [
+      "Verificar se os caracteres são ASCII",
+      "Retorna True para string vazia ou formada apenas por caracteres de U+0000 a U+007F.",
+      ""
+    ],
+    "py.str.isdecimal": [
+      "Verificar se há apenas dígitos decimais",
+      "Aceita a categoria Unicode Nd. Rejeita string vazia, sinal ou separador decimal.",
+      ""
+    ],
+    "py.str.isdigit": [
+      "Verificar se há apenas dígitos",
+      "Aceita dígitos decimais e outros dígitos Unicode, como sobrescritos.",
+      ""
+    ],
+    "py.str.isnumeric": [
+      "Verificar se os caracteres são numéricos",
+      "Inclui dígitos decimais e outros caracteres numéricos Unicode, como ½.",
+      ""
+    ],
+    "py.str.isidentifier": [
+      "Verificar a forma de um identificador Python",
+      "Verifica se o texto pode ser escrito como identificador. Use keyword.iskeyword para testar palavras reservadas.",
+      ""
+    ],
+    "py.str.islower": [
+      "Verificar se o texto é minúsculo",
+      "Exige pelo menos um caractere com caixa. Todos esses caracteres devem ser minúsculos.",
+      ""
+    ],
+    "py.str.isupper": [
+      "Verificar se o texto é maiúsculo",
+      "Exige pelo menos um caractere com caixa. Todos esses caracteres devem ser maiúsculos.",
+      ""
+    ],
+    "py.str.istitle": [
+      "Verificar a caixa de título",
+      "Exige pelo menos um caractere com caixa. Cada grupo começa em maiúscula e continua em minúsculas.",
+      ""
+    ],
+    "py.str.isspace": [
+      "Verificar se há apenas espaços em branco",
+      "Espaços, tabulações e quebras de linha contam. A string vazia retorna False.",
+      ""
+    ],
+    "py.str.isprintable": [
+      "Verificar se os caracteres são imprimíveis",
+      "Segue as regras Unicode de repr. Aceita string vazia e espaço comum, mas não tabulação ou quebra de linha.",
+      ""
+    ],
+    "py.list.append": [
+      "Adicionar um item ao final",
+      "Acrescenta x como um único item, modifica a lista e retorna None.",
+      ""
+    ],
+    "py.list.extend": [
+      "Adicionar itens de um iterável",
+      "Acrescenta cada item do iterável à lista existente.",
+      ""
+    ],
+    "py.list.insert": [
+      "Inserir um item antes de um índice",
+      "Desloca para a direita os itens da posição em diante e retorna None.",
+      ""
+    ],
+    "py.list.remove": [
+      "Remover o primeiro item igual",
+      "Compara os itens por igualdade. Se x não estiver presente, gera ValueError.",
+      ""
+    ],
+    "py.list.pop": [
+      "Remover e retornar um item por índice",
+      "Por padrão, remove o último item. Lista vazia ou índice inválido gera IndexError.",
+      ""
+    ],
+    "py.list.clear": [
+      "Esvaziar uma lista",
+      "Remove todos os itens da lista original, afetando também as outras referências a ela.",
+      ""
+    ],
+    "py.list.index": [
+      "Encontrar o primeiro índice correspondente",
+      "Retorna o índice na lista original. Se o valor não existir, gera ValueError.",
+      ""
+    ],
+    "py.list.count": [
+      "Contar itens iguais",
+      "Retorna quantos itens são iguais a x.",
+      ""
+    ],
+    "py.list.sort": [
+      "Ordenar uma lista no lugar",
+      "A ordenação é estável. key calcula uma chave por item. Modifica a lista e retorna None.",
+      ""
+    ],
+    "py.list.reverse": [
+      "Inverter uma lista no lugar",
+      "Inverte a ordem dos itens na mesma lista e retorna None.",
+      ""
+    ],
+    "py.list.copy": [
+      "Criar uma cópia rasa da lista",
+      "Cria uma nova lista externa. Objetos mutáveis internos podem continuar compartilhados.",
+      ""
+    ],
+    "py.dict.get": [
+      "Obter um valor com padrão",
+      "Retorna default se a chave estiver ausente. Para uma chave existente com valor None, retorna None.",
+      ""
+    ],
+    "py.dict.setdefault": [
+      "Obter um valor ou inserir o padrão",
+      "Adiciona a chave ausente com default e retorna o valor. Preserva o valor existente.",
+      ""
+    ],
+    "py.dict.update": [
+      "Atualizar um dicionário com outra fonte",
+      "Aceita mapeamentos, pares chave-valor e argumentos nomeados. Os novos valores sobrescrevem os das mesmas chaves.",
+      ""
+    ],
+    "py.dict.pop": [
+      "Remover uma chave e retornar seu valor",
+      "Se a chave estiver ausente, retorna o padrão fornecido. Sem padrão, gera KeyError.",
+      ""
+    ],
+    "py.dict.popitem": [
+      "Remover a entrada adicionada por último",
+      "Retorna uma tupla chave-valor em ordem LIFO. Dicionário vazio gera KeyError.",
+      ""
+    ],
+    "py.dict.keys": [
+      "Obter uma visão das chaves",
+      "A visão acompanha as alterações e percorre as chaves na ordem de inserção.",
+      ""
+    ],
+    "py.dict.values": [
+      "Obter uma visão dos valores",
+      "Os valores seguem a ordem de inserção das chaves. A visão acompanha alterações posteriores.",
+      ""
+    ],
+    "py.dict.items": [
+      "Obter uma visão dos pares chave-valor",
+      "A iteração fornece tuplas com os pares. A visão acompanha as alterações no dicionário.",
+      ""
+    ],
+    "py.dict.copy": [
+      "Criar uma cópia rasa do dicionário",
+      "A cópia pode ter entradas independentes. Os valores mutáveis existentes ainda podem ser compartilhados.",
+      ""
+    ],
+    "py.dict.clear": [
+      "Esvaziar um dicionário",
+      "Esvazia o dicionário original. As visões existentes de chaves e valores também ficam vazias.",
+      ""
+    ],
+    "py.dict.fromkeys": [
+      "Criar um dicionário a partir das chaves",
+      "Todas as chaves compartilham o mesmo objeto como valor. Para valores mutáveis separados, use compreensão.",
+      ""
+    ],
+    "py.set.add": [
+      "Adicionar um item a um conjunto",
+      "Um valor igual não cria duplicata. Os itens precisam ser hashable.",
+      ""
+    ],
+    "py.set.remove": [
+      "Remover um item existente do conjunto",
+      "Gera KeyError se o item estiver ausente. Para ignorar a ausência, use discard.",
+      ""
+    ],
+    "py.set.discard": [
+      "Remover um item do conjunto se existir",
+      "Se o item estiver ausente, o conjunto permanece igual.",
+      ""
+    ],
+    "py.set.union": [
+      "Calcular a união de conjuntos",
+      "Retorna um novo conjunto com os itens do conjunto receptor e de todos os iteráveis fornecidos.",
+      ""
+    ],
+    "py.set.intersection": [
+      "Calcular a interseção de conjuntos",
+      "Retorna um novo conjunto com os itens em comum entre o receptor e todos os iteráveis fornecidos.",
+      ""
+    ],
+    "py.set.difference": [
+      "Calcular a diferença de conjuntos",
+      "Mantém apenas os itens do receptor ausentes de todos os iteráveis fornecidos.",
+      ""
+    ],
+    "py.set.symmetric_difference": [
+      "Calcular a diferença simétrica",
+      "Mantém os itens que pertencem a apenas um dos dois lados.",
+      ""
+    ],
+    "py.set.isdisjoint": [
+      "Verificar se dois conjuntos são disjuntos",
+      "Retorna True quando a interseção com other é vazia.",
+      ""
+    ],
+    "py.set.issubset": [
+      "Verificar se um conjunto é subconjunto",
+      "Retorna True se todos os itens do receptor aparecem em other. Conjuntos iguais também satisfazem a condição.",
+      ""
+    ],
+    "py.set.issuperset": [
+      "Verificar se um conjunto é superconjunto",
+      "Retorna True se o receptor contém todos os itens de other. Conjuntos iguais também satisfazem a condição.",
+      ""
+    ],
+    "py.set.copy": [
+      "Criar uma cópia rasa do conjunto",
+      "Retorna um novo conjunto. Incluir ou remover membros na cópia não afeta o original.",
+      ""
+    ],
+    "py.set.pop": [
+      "Remover e retornar um item arbitrário",
+      "A ordem de escolha é indefinida. Conjunto vazio gera KeyError.",
+      ""
+    ],
+    "py.set.clear": [
+      "Esvaziar um conjunto",
+      "Remove todos os itens do conjunto mutável e retorna None.",
+      ""
+    ],
+    "py.set.update": [
+      "Incluir itens no conjunto existente",
+      "Altera o receptor para incluir os itens de todos os iteráveis fornecidos.",
+      ""
+    ],
+    "py.set.intersection_update": [
+      "Manter somente os itens em comum",
+      "Altera o conjunto para manter os itens presentes em cada iterável fornecido.",
+      ""
+    ],
+    "py.set.difference_update": [
+      "Remover itens encontrados nos outros conjuntos",
+      "Altera o conjunto removendo os itens presentes em qualquer iterável fornecido.",
+      ""
+    ],
+    "py.set.symmetric_difference_update": [
+      "Substituir o conjunto pela diferença simétrica",
+      "Modifica o conjunto para conter os itens presentes em exatamente um dos lados.",
+      ""
+    ],
+    "py.tuple.count": [
+      "Contar itens iguais em uma tupla",
+      "Conta quantos itens da tupla são iguais a x.",
+      ""
+    ],
+    "py.tuple.index": [
+      "Encontrar a primeira ocorrência em uma tupla",
+      "Retorna um índice relativo ao início da tupla original. Um valor ausente gera ValueError.",
+      ""
+    ],
+    "java.String.split(java.lang.String)": [
+      "Dividir uma string por expressão regular",
+      "O delimitador é uma expressão regular. Esta sobrecarga descarta as strings vazias finais.",
+      ""
+    ],
+    "java.String.split(java.lang.String,int)": [
+      "Dividir uma string com limite",
+      "Um limite positivo restringe o número de partes. Um limite negativo mantém os elementos vazios finais.",
+      ""
+    ],
+    "java.String.strip()": [
+      "Remover espaços em branco das pontas",
+      "Usa Character.isWhitespace. Retorna a string sem alteração se não houver o que remover.",
+      ""
+    ],
+    "java.String.trim()": [
+      "Remover caracteres até U+0020 das pontas",
+      "Remove caracteres iniciais e finais de valor até U+0020. Para seguir Character.isWhitespace, use strip.",
+      ""
+    ],
+    "java.String.replace(java.lang.CharSequence,java.lang.CharSequence)": [
+      "Substituir substrings literais",
+      "Trata alvo e substituição como texto literal e percorre da esquerda para a direita sem sobreposição.",
+      ""
+    ],
+    "java.String.replace(char,char)": [
+      "Substituir todas as ocorrências de um char",
+      "Trabalha com valores char individuais. Objetos String são imutáveis.",
+      ""
+    ],
+    "java.String.replaceAll(java.lang.String,java.lang.String)": [
+      "Substituir correspondências de expressão regular",
+      "A expressão segue as regras de Pattern. A substituição pode citar grupos capturados com o símbolo de dólar.",
+      ""
+    ],
+    "java.String.contains(java.lang.CharSequence)": [
+      "Verificar a presença de uma substring literal",
+      "A busca distingue maiúsculas de minúsculas e trata o argumento literalmente.",
+      ""
+    ],
+    "java.String.substring(int)": [
+      "Extrair substring a partir de um índice",
+      "O índice inicial é incluído e medido em unidades de código UTF-16.",
+      ""
+    ],
+    "java.String.substring(int,int)": [
+      "Extrair substring entre dois índices",
+      "Inclui o início e exclui o fim. Índices iguais produzem string vazia.",
+      ""
+    ],
+    "java.String.indexOf(java.lang.String)": [
+      "Encontrar a primeira ocorrência da substring",
+      "Retorna o índice em unidades de código UTF-16 ou -1 se não houver correspondência.",
+      ""
+    ],
+    "java.String.indexOf(java.lang.String,int)": [
+      "Buscar uma substring a partir de uma posição",
+      "Retorna o índice relativo à string inteira. Um fromIndex negativo é tratado como zero.",
+      ""
+    ],
+    "java.String.lastIndexOf(java.lang.String)": [
+      "Encontrar a última ocorrência da substring",
+      "Busca da direita para a esquerda e retorna o índice inicial da ocorrência, ou -1 se não houver.",
+      ""
+    ],
+    "java.String.startsWith(java.lang.String)": [
+      "Verificar o prefixo da string",
+      "Compara caracteres desde o início. Um prefixo vazio corresponde a toda string.",
+      ""
+    ],
+    "java.String.endsWith(java.lang.String)": [
+      "Verificar o sufixo da string",
+      "Compara caracteres no fim. Um sufixo vazio corresponde a toda string.",
+      ""
+    ],
+    "java.String.equals(java.lang.Object)": [
+      "Comparar o conteúdo de strings",
+      "Strings com sequências de caracteres iguais são iguais. null e outros tipos resultam em false.",
+      ""
+    ],
+    "java.String.equalsIgnoreCase(java.lang.String)": [
+      "Comparar strings sem distinguir a caixa",
+      "Ignora a localidade e exige comprimentos iguais, mesmo se uma letra pudesse virar duas em uma conversão de caixa.",
+      ""
+    ],
+    "java.String.isBlank()": [
+      "Verificar se a string está vazia ou em branco",
+      "Retorna true se a string estiver vazia ou se todos os pontos de código satisfizerem Character.isWhitespace.",
+      ""
+    ],
+    "java.String.isEmpty()": [
+      "Verificar se a string tem comprimento zero",
+      "Espaços e quebras de linha contam no comprimento. Uma string que os contém não está vazia.",
+      ""
+    ],
+    "java.String.length()": [
+      "Contar unidades de código UTF-16",
+      "Um caractere suplementar pode ocupar dois valores char. Para contar pontos de código, use codePointCount.",
+      ""
+    ],
+    "java.String.charAt(int)": [
+      "Obter uma unidade UTF-16 por índice",
+      "Retorna um char, que pode ser metade de um par substituto. Os índices válidos vão de zero a length() menos um.",
+      ""
+    ],
+    "java.String.lines()": [
+      "Obter um fluxo das linhas da string",
+      "Reconhece LF, CR e CRLF. Uma quebra final não cria linha vazia.",
+      ""
+    ],
+    "java.String.join(java.lang.CharSequence,java.lang.Iterable)": [
+      "Juntar strings com um delimitador",
+      "O método estático coloca delimiter entre os itens. Um item null se torna o texto null.",
+      ""
+    ],
+    "java.String.repeat(int)": [
+      "Repetir uma string",
+      "Zero produz a string vazia. Uma contagem negativa gera IllegalArgumentException.",
+      ""
+    ],
+    "java.String.toLowerCase(java.util.Locale)": [
+      "Converter para minúsculas segundo a localidade",
+      "Use Locale.ROOT para identificadores independentes de idioma. As regras variam por idioma.",
+      ""
+    ],
+    "java.String.toUpperCase(java.util.Locale)": [
+      "Converter para maiúsculas segundo a localidade",
+      "O número de valores char pode mudar. Por exemplo, com Locale.ROOT, ß se torna SS.",
+      ""
+    ],
+    "java.String.splitWithDelimiters(java.lang.String,int)": [
+      "Dividir uma string preservando delimitadores",
+      "Disponível desde Java 21. O resultado alterna trechos de texto com os delimitadores encontrados.",
+      ""
+    ],
+    "java.ArrayList.add(E)": [
+      "Adicionar um item ao final da lista",
+      "Altera a própria ArrayList e retorna true. Aceita itens duplicados e null.",
+      ""
+    ],
+    "java.ArrayList.add(int,E)": [
+      "Inserir um item em determinado índice",
+      "Desloca o item atual e os seguintes. É permitido inserir em size().",
+      ""
+    ],
+    "java.ArrayList.get(int)": [
+      "Ler um item por índice",
+      "Os índices válidos vão de zero a size() menos um. Fora desse intervalo, gera IndexOutOfBoundsException.",
+      ""
+    ],
+    "java.ArrayList.set(int,E)": [
+      "Substituir um item e retornar o valor anterior",
+      "O tamanho continua igual. Retorna o item que estava armazenado no índice.",
+      ""
+    ],
+    "java.ArrayList.remove(int)": [
+      "Remover um item pelo índice",
+      "Retorna o item removido e desloca os seguintes para a esquerda. Um int seleciona esta sobrecarga em ArrayList<Integer>.",
+      ""
+    ],
+    "java.ArrayList.remove(java.lang.Object)": [
+      "Remover o primeiro item igual",
+      "Retorna true quando remove um item igual. Para remover um Integer por valor, passe um objeto Integer.",
+      ""
+    ],
+    "java.ArrayList.subList(int,int)": [
+      "Obter uma visão de um intervalo da lista",
+      "Exclui o índice final. Alterações pela visão afetam a lista original. Evite mudanças estruturais na original fora da visão.",
+      ""
+    ],
+    "java.ArrayList.sort(java.util.Comparator)": [
+      "Ordenar uma lista com um comparador",
+      "Ordena no lugar sem mudar a ordem relativa dos itens iguais. Comparador null usa a ordem natural.",
+      ""
+    ],
+    "java.ArrayList.getFirst()": [
+      "Obter o primeiro item",
+      "Disponível desde Java 21. Uma lista vazia gera NoSuchElementException.",
+      ""
+    ],
+    "java.ArrayList.getLast()": [
+      "Obter o último item",
+      "Disponível desde Java 21. Uma lista vazia gera NoSuchElementException.",
+      ""
+    ],
+    "java.ArrayList.removeIf(java.util.function.Predicate)": [
+      "Remover itens que satisfazem uma condição",
+      "Remove itens para os quais o predicado retorna true. O retorno indica se a lista mudou.",
+      ""
+    ],
+    "java.HashMap.get(java.lang.Object)": [
+      "Obter um valor pela chave",
+      "Retorna null se a chave não existir ou estiver associada a null. Use containsKey para distinguir os casos.",
+      ""
+    ],
+    "java.HashMap.put(K,V)": [
+      "Adicionar ou substituir um valor",
+      "Troca o valor anterior da mesma chave. Retorna o valor anterior ou null.",
+      ""
+    ],
+    "java.HashMap.getOrDefault(java.lang.Object,V)": [
+      "Obter um valor ou um padrão",
+      "Usa o padrão apenas quando a chave está ausente. Uma associação existente a null retorna null.",
+      ""
+    ],
+    "java.HashMap.putIfAbsent(K,V)": [
+      "Guardar um valor para chave ausente",
+      "Um valor existente null também permite inserir. O valor não nulo é preservado e retornado.",
+      ""
+    ],
+    "java.HashMap.containsKey(java.lang.Object)": [
+      "Verificar se uma chave existe",
+      "Testa a presença da chave independentemente do valor armazenado.",
+      ""
+    ],
+    "java.HashMap.remove(java.lang.Object)": [
+      "Remover uma associação pela chave",
+      "Retorna o valor anterior. Uma chave ausente ou ligada a null retorna null.",
+      ""
+    ],
+    "java.HashMap.computeIfAbsent(K,java.util.function.Function)": [
+      "Calcular um valor para chave ausente",
+      "Chama a função se a chave estiver ausente ou ligada a null. Resultado null não cria associação.",
+      ""
+    ],
+    "java.HashMap.merge(K,V,java.util.function.BiFunction)": [
+      "Adicionar ou combinar valores",
+      "Guarda o valor fornecido quando não há valor anterior não nulo. Caso contrário, chama a função de combinação, cujo retorno null remove a entrada.",
+      ""
+    ],
+    "java.HashMap.entrySet()": [
+      "Obter uma visão das entradas chave-valor",
+      "A visão é vinculada ao mapa. HashMap não garante a ordem de iteração.",
+      ""
+    ],
+    "java.HashSet.add(E)": [
+      "Adicionar um item único",
+      "Retorna true só ao adicionar um item novo. HashSet aceita um elemento null.",
+      ""
+    ],
+    "java.HashSet.contains(java.lang.Object)": [
+      "Verificar se o conjunto contém um item",
+      "Usa igualdade para testar pertinência. Para classes personalizadas, mantenha equals e hashCode consistentes.",
+      ""
+    ],
+    "java.HashSet.remove(java.lang.Object)": [
+      "Remover um item do conjunto",
+      "Retorna true se o item existia e foi removido.",
+      ""
+    ],
+    "java.HashSet.size()": [
+      "Contar os itens do conjunto",
+      "Retorna o número de itens únicos. A ordem de iteração é indefinida.",
+      ""
+    ],
+    "java.HashSet.clear()": [
+      "Esvaziar o conjunto",
+      "Altera o próprio HashSet. Depois, isEmpty retorna true.",
+      ""
+    ]
+  }
+}

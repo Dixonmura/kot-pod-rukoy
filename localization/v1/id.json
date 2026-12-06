@@ -1,0 +1,903 @@
+{
+  "schema": 1,
+  "language": "id",
+  "interface": {
+    "{count} cards": "{count} kartu",
+    "{type} methods": "Metode {type}",
+    "A method card ID is duplicated.": "Ada ID kartu metode yang sama.",
+    "About {size} KiB": "Sekitar {size} KiB",
+    "About {size} KiB for the interface and method cards.": "Sekitar {size} KiB untuk antarmuka dan kartu metode.",
+    "Accent color": "Warna aksen",
+    "Add": "Tambah",
+    "Add to favorites": "Tambahkan ke favorit",
+    "All classes": "Semua kelas",
+    "All downloaded libraries": "Semua pustaka yang diunduh",
+    "All languages": "Semua bahasa pemrograman",
+    "An archived file is damaged.": "Berkas dalam arsip rusak.",
+    "Android could not open the APK installer.": "Android tidak dapat membuka penginstal APK.",
+    "Android permission": "Izin Android",
+    "Android requires permission to install from this app. Grant permission, then return and tap Install.": "Izinkan penginstalan dari aplikasi ini di pengaturan Android. Lalu kembali dan ketuk Instal.",
+    "Appearance": "Tampilan",
+    "Archive on the website": "Arsip di situs web",
+    "Blue": "Biru",
+    "Bookmark a method from its details": "Simpan metode sebagai favorit dari halaman detailnya",
+    "Bottom": "Bawah",
+    "Built in": "Bawaan",
+    "C language and standard library · DevDocs": "Bahasa C dan pustaka standar · DevDocs",
+    "C# language specification · v8 edition": "Spesifikasi bahasa C# · versi 8",
+    "C++ language and standard library · DevDocs": "Bahasa C++ dan pustaka standar · DevDocs",
+    "Cancel": "Batal",
+    "Check for updates": "Periksa pembaruan",
+    "Check the connection and available device space.": "Periksa koneksi dan ruang kosong di perangkat.",
+    "Checks published versions on GitHub.": "Memeriksa versi yang diterbitkan di GitHub.",
+    "Class": "Kelas",
+    "Classes": "Kelas",
+    "Clear search": "Hapus pencarian",
+    "Code from another device": "Kode dari perangkat lain",
+    "Collapse search": "Ciutkan pencarian",
+    "Confirm installation in Android to finish.": "Konfirmasikan penginstalan di Android untuk menyelesaikannya.",
+    "Copied": "Disalin",
+    "Copy example": "Salin contoh",
+    "Copy favorites": "Salin favorit",
+    "Copy link": "Salin tautan",
+    "Copy method card": "Salin kartu metode",
+    "Copy output": "Salin keluaran",
+    "Copy transfer code": "Salin kode transfer",
+    "Could not change the language pack. Try again.": "Paket bahasa tidak dapat diubah. Coba lagi.",
+    "Could not check releases. Check the GitHub connection.": "Rilis tidak dapat diperiksa. Periksa koneksi ke GitHub.",
+    "Could not copy": "Tidak dapat menyalin",
+    "Could not determine the app version.": "Versi aplikasi tidak dapat ditentukan.",
+    "Could not download the update. Check the connection and free space.": "Pembaruan tidak dapat diunduh. Periksa koneksi dan ruang kosong.",
+    "Could not open library storage.": "Penyimpanan pustaka tidak dapat dibuka.",
+    "Could not open the browser": "Peramban tidak dapat dibuka",
+    "Could not open the reference": "Referensi tidak dapat dibuka",
+    "Could not open the system installer.": "Penginstal sistem tidak dapat dibuka.",
+    "Could not read the archive contents.": "Isi arsip tidak dapat dibaca.",
+    "Could not read the index. Retry": "Indeks tidak dapat dibaca. Coba lagi",
+    "Could not read the OpenJDK package.": "Paket OpenJDK tidak dapat dibaca.",
+    "Could not read the page": "Halaman tidak dapat dibaca",
+    "Could not save the appearance settings": "Pengaturan tampilan tidak dapat disimpan",
+    "Could not save the changes": "Perubahan tidak dapat disimpan",
+    "Could not save the reference settings.": "Pengaturan referensi tidak dapat disimpan.",
+    "Day": "Siang",
+    "Documentation language": "Bahasa dokumentasi",
+    "Documentation on the website": "Dokumentasi di situs web",
+    "Download": "Unduh",
+    "Download {language}": "Unduh {language}",
+    "Download {language} documentation?": "Unduh dokumentasi {language}?",
+    "Download {language}?": "Unduh {language}?",
+    "Download a library to read and search it on this device without internet access.": "Unduh pustaka untuk membaca dan mencarinya di perangkat ini tanpa internet.",
+    "Download size {size}.": "Ukuran unduhan {size}.",
+    "Download version {version}?": "Unduh versi {version}?",
+    "Downloading…": "Mengunduh…",
+    "Evening": "Senja",
+    "Example": "Contoh",
+    "Favorites": "Favorit",
+    "Favorites updated": "Favorit diperbarui",
+    "Full page": "Halaman penuh",
+    "Function": "Fungsi",
+    "GitHub rejected the request (HTTP 403). Open GitHub releases or try another network.": "GitHub menolak permintaan (HTTP 403). Buka rilis GitHub atau coba jaringan lain.",
+    "GitHub returned an unknown release format.": "GitHub memberikan format rilis yang tidak dikenal.",
+    "GitHub temporarily limited requests. Try again later or open GitHub releases.": "GitHub membatasi permintaan untuk sementara. Coba lagi nanti atau buka rilis GitHub.",
+    "GNU Bash manual · DevDocs": "Panduan GNU Bash · DevDocs",
+    "Go guide and standard library · DevDocs": "Panduan Go dan pustaka standar · DevDocs",
+    "HTML ZIP archive": "Arsip ZIP HTML",
+    "If this language is active, the app will switch that setting to English.": "Jika bahasa ini sedang dipakai, pengaturan terkait akan kembali ke bahasa Inggris.",
+    "Import transfer code": "Impor kode transfer",
+    "Import ZIP": "Impor ZIP",
+    "Install": "Instal",
+    "Install the {language} archive?": "Instal arsip {language}?",
+    "Install version {version}?": "Instal versi {version}?",
+    "Installation is unavailable on this platform.": "Penginstalan tidak tersedia di platform ini.",
+    "Installed · {size}": "Terinstal · {size}",
+    "Installed · {size} KiB": "Terinstal · {size} KiB",
+    "Installed version {version}": "Versi terinstal {version}",
+    "Interface language": "Bahasa antarmuka",
+    "Invalid documentation path.": "Jalur dokumentasi tidak valid.",
+    "Kotlin guide and API · DevDocs": "Panduan dan API Kotlin · DevDocs",
+    "Language": "Bahasa",
+    "Languages": "Bahasa",
+    "Later": "Nanti",
+    "Lavender": "Lavender",
+    "Library search": "Pencarian pustaka",
+    "MDN CSS reference · DevDocs": "Referensi CSS MDN · DevDocs",
+    "MDN HTML reference · DevDocs": "Referensi HTML MDN · DevDocs",
+    "MDN JavaScript reference · DevDocs": "Referensi JavaScript MDN · DevDocs",
+    "Method details": "Detail metode",
+    "Method, class, or section": "Metode, kelas, atau bagian",
+    "Method, class, or task": "Metode, kelas, atau tugas",
+    "Methods": "Metode",
+    "Mint": "Mint",
+    "Module": "Modul",
+    "Needs ≈ {size} MiB": "Memerlukan ≈ {size} MiB",
+    "Night": "Malam",
+    "No matches in the downloaded libraries": "Tidak ada hasil di pustaka yang diunduh",
+    "No methods match these filters": "Tidak ada metode yang cocok dengan filter",
+    "No newer build is available for this device.": "Tidak ada versi lebih baru untuk perangkat ini.",
+    "Official book The Swift Programming Language": "Buku resmi The Swift Programming Language",
+    "Official documentation": "Dokumentasi resmi",
+    "Offline": "Luring",
+    "Offline libraries": "Pustaka luring",
+    "On demand": "Saat diperlukan",
+    "Open GitHub releases": "Buka rilis GitHub",
+    "Open search": "Buka pencarian",
+    "OpenJDK 21 API reference from Debian": "Referensi API OpenJDK 21 dari Debian",
+    "Output": "Keluaran",
+    "Package": "Paket",
+    "Paste the code copied from the app.": "Tempel kode yang disalin dari aplikasi.",
+    "Peach": "Persik",
+    "PHP guide and reference · DevDocs": "Panduan dan referensi PHP · DevDocs",
+    "PostgreSQL guide with SQL commands · DevDocs": "Panduan PostgreSQL dengan perintah SQL · DevDocs",
+    "PowerShell commands and modules · DevDocs": "Perintah dan modul PowerShell · DevDocs",
+    "Pre-release": "Prarilis",
+    "Preparing documents…": "Menyiapkan dokumen…",
+    "Python guide and standard library": "Panduan Python dan pustaka standar",
+    "Read offline": "Baca luring",
+    "Reference": "Referensi",
+    "Remove": "Hapus",
+    "Remove {language}": "Hapus {language}",
+    "Remove {language}?": "Hapus {language}?",
+    "Remove from favorites": "Hapus dari favorit",
+    "Remove the {language} library?": "Hapus pustaka {language}?",
+    "Removing…": "Menghapus…",
+    "Results": "Hasil",
+    "Retry": "Coba lagi",
+    "Ruby language and standard library · DevDocs": "Bahasa Ruby dan pustaka standar · DevDocs",
+    "Rust reference and standard library · DevDocs": "Referensi Rust dan pustaka standar · DevDocs",
+    "Search": "Cari",
+    "Search all languages and classes": "Cari di semua bahasa pemrograman dan kelas",
+    "Search layout": "Posisi pencarian",
+    "Search libraries": "Cari di pustaka",
+    "Search offline libraries": "Cari di pustaka luring",
+    "Section": "Bagian",
+    "Select a method from the list": "Pilih metode dari daftar",
+    "Settings": "Pengaturan",
+    "Some cards from this code are missing from the reference.": "Sebagian kartu dalam kode ini tidak ada di referensi.",
+    "Table of contents": "Daftar isi",
+    "The APK build number must exceed the installed one.": "Nomor build APK harus lebih tinggi daripada yang terinstal.",
+    "The APK signature differs from the installed version.": "Tanda tangan APK berbeda dari versi terinstal.",
+    "The app did not recognize the transfer format.": "Aplikasi tidak mengenali format transfer.",
+    "The app will close and Windows Installer will open.": "Aplikasi akan ditutup dan Windows Installer akan dibuka.",
+    "The archive contains invalid files.": "Arsip berisi berkas tidak valid.",
+    "The archive does not contain the required documentation version.": "Arsip tidak memuat versi dokumentasi yang diperlukan.",
+    "The archive is too large.": "Arsip terlalu besar.",
+    "The download had too many redirects.": "Terlalu banyak pengalihan saat mengunduh.",
+    "The download is about {archive} MiB. Installation needs about {space} MiB free.": "Unduhan sekitar {archive} MiB. Penginstalan memerlukan sekitar {space} MiB ruang kosong.",
+    "The download link is unsupported.": "Tautan unduhan tidak didukung.",
+    "The downloaded documentation will be removed from this device.": "Dokumentasi yang diunduh akan dihapus dari perangkat ini.",
+    "The file checksum did not match.": "Checksum berkas tidak cocok.",
+    "The file download is incomplete.": "Unduhan berkas belum lengkap.",
+    "The file size differs from the expected size.": "Ukuran berkas berbeda dari yang diharapkan.",
+    "The GitHub reply did not contain the release feed.": "Balasan GitHub tidak memuat umpan rilis.",
+    "The language pack contains an invalid label.": "Paket bahasa memuat label tidak valid.",
+    "The language pack contains an invalid method.": "Paket bahasa memuat metode tidak valid.",
+    "The language pack could not be read.": "Paket bahasa tidak dapat dibaca.",
+    "The OpenJDK package has no HTML archive.": "Paket OpenJDK tidak memiliki arsip HTML.",
+    "The Python index is damaged.": "Indeks Python rusak.",
+    "The selected documentation index is missing from the archive.": "Indeks dokumentasi yang dipilih tidak ada dalam arsip.",
+    "The server response is too large.": "Respons server terlalu besar.",
+    "The server returned HTTP {status}.": "Server mengembalikan HTTP {status}.",
+    "The size will appear when the download starts.": "Ukuran akan muncul saat unduhan dimulai.",
+    "The system installer is open.": "Penginstal sistem sudah terbuka.",
+    "The transfer code is too long.": "Kode transfer terlalu panjang.",
+    "Theme": "Tema",
+    "This APK is for a different app package.": "APK ini milik paket aplikasi lain.",
+    "This page is missing from the downloaded library": "Halaman ini tidak ada di pustaka yang diunduh",
+    "This page is missing from the package": "Halaman ini tidak ada di paket",
+    "Top": "Atas",
+    "Transfer between devices": "Transfer antarperangkat",
+    "Transfer code copied": "Kode transfer disalin",
+    "Transfer favorites": "Transfer favorit",
+    "Type · {package}": "Tipe · {package}",
+    "Types": "Tipe",
+    "TypeScript guide and reference · DevDocs": "Panduan dan referensi TypeScript · DevDocs",
+    "Updates": "Pembaruan",
+    "Updates are available on Android and Windows.": "Pembaruan tersedia di Android dan Windows.",
+    "Version {version}": "Versi {version}",
+    "Wait for the library operation to finish.": "Tunggu sampai operasi pustaka selesai.",
+    "Wait for the offline library operation to finish.": "Tunggu sampai operasi pustaka luring selesai.",
+    "Short explanation · {language}": "Penjelasan singkat · {language}"
+  },
+  "methods": {
+    "py.str.split": [
+      "Memecah string menjadi bagian",
+      "Tanpa sep, rangkaian spasi putih dihitung sebagai satu pemisah. sep eksplisit dapat menghasilkan bagian kosong. Pemisah kosong memicu ValueError.",
+      ""
+    ],
+    "py.str.strip": [
+      "Memangkas karakter di kedua ujung",
+      "Bawaan menghapus spasi putih. chars adalah kumpulan karakter individual yang dihapus berulang kali dari ujung.",
+      ""
+    ],
+    "py.str.replace": [
+      "Mengganti substring",
+      "Mengembalikan string baru. count yang tidak negatif membatasi penggantian ke kecocokan pertama dari kiri.",
+      ""
+    ],
+    "py.str.startswith": [
+      "Memeriksa awal string",
+      "prefix dapat berupa string atau tuple string. start dan end membatasi seperti pada irisan.",
+      ""
+    ],
+    "py.str.endswith": [
+      "Memeriksa akhir string",
+      "Sufiks mana pun dalam tuple dapat cocok. start dan end membatasi bagian yang diperiksa.",
+      ""
+    ],
+    "py.str.join": [
+      "Menggabungkan string dengan pemisah",
+      "String pemanggil menjadi pemisah. Semua elemen iterable harus berupa string, atau TypeError muncul.",
+      ""
+    ],
+    "py.str.find": [
+      "Mencari substring pertama",
+      "Mengembalikan indeks dalam string asli, atau -1 jika tidak ditemukan.",
+      ""
+    ],
+    "py.str.rfind": [
+      "Mencari substring terakhir",
+      "Mengembalikan indeks paling kanan atau -1. start dan end membatasi pencarian seperti irisan.",
+      ""
+    ],
+    "py.str.index": [
+      "Mencari indeks substring",
+      "Mencari kecocokan pertama seperti find. Jika tidak ditemukan, memicu ValueError.",
+      ""
+    ],
+    "py.str.rindex": [
+      "Mencari indeks terakhir substring",
+      "Mencari kecocokan paling kanan seperti rfind. Jika tidak ditemukan, memicu ValueError.",
+      ""
+    ],
+    "py.str.count": [
+      "Menghitung kecocokan substring",
+      "Kecocokan tidak tumpang tindih. String kosong cocok sebanyak panjang bagian terpilih ditambah satu.",
+      ""
+    ],
+    "py.str.rsplit": [
+      "Memecah string dari kanan",
+      "Jika maxsplit dibatasi, posisi pemisah dipilih dari kanan. Urutan bagian hasil tetap sama.",
+      ""
+    ],
+    "py.str.splitlines": [
+      "Memecah teks menjadi baris",
+      "Mengenali beberapa penanda akhir baris, termasuk CRLF. keepends=True mempertahankan penanda tersebut.",
+      ""
+    ],
+    "py.str.partition": [
+      "Memecah pada pemisah pertama",
+      "Mengembalikan teks sebelum pemisah, pemisah, dan teks setelahnya. Jika tidak ada pemisah, string asli diikuti dua string kosong.",
+      ""
+    ],
+    "py.str.rpartition": [
+      "Memecah pada pemisah terakhir",
+      "Mengembalikan teks sebelum pemisah, pemisah, dan teks setelahnya. Jika pemisah tidak ditemukan, dua string kosong mendahului string asli.",
+      ""
+    ],
+    "py.str.removeprefix": [
+      "Menghapus prefiks yang cocok persis",
+      "Menghapus prefix sekali jika string diawali prefiks itu.",
+      ""
+    ],
+    "py.str.removesuffix": [
+      "Menghapus sufiks yang cocok persis",
+      "Menghapus sufiks tidak kosong sekali jika string diakhiri sufiks itu.",
+      ""
+    ],
+    "py.str.lstrip": [
+      "Memangkas karakter dari kiri",
+      "Secara bawaan, menghapus spasi putih di awal. chars adalah kumpulan karakter individual.",
+      ""
+    ],
+    "py.str.rstrip": [
+      "Memangkas karakter dari kanan",
+      "Secara bawaan, menghapus spasi putih di akhir. Gunakan removesuffix untuk akhiran yang persis.",
+      ""
+    ],
+    "py.str.lower": [
+      "Mengubah huruf menjadi huruf kecil",
+      "Mengikuti aturan huruf kecil Unicode. Gunakan casefold untuk membandingkan tanpa membedakan kapitalisasi.",
+      ""
+    ],
+    "py.str.upper": [
+      "Mengubah huruf menjadi huruf besar",
+      "Satu karakter dapat menghasilkan beberapa karakter. Misalnya, ß menjadi SS.",
+      ""
+    ],
+    "py.str.casefold": [
+      "Menyiapkan teks untuk perbandingan tanpa kapitalisasi",
+      "Menggunakan aturan case folding Unicode, sehingga ß dan ss dapat dianggap sama.",
+      ""
+    ],
+    "py.str.capitalize": [
+      "Menjadikan karakter pertama huruf kapital",
+      "Karakter pertama memakai bentuk judul dan sisanya huruf kecil. String kosong tetap kosong.",
+      ""
+    ],
+    "py.str.title": [
+      "Menjadikan awal tiap kata huruf kapital",
+      "Mengubah awal kelompok huruf menjadi kapital. Apostrof dapat dianggap sebagai batas kata.",
+      ""
+    ],
+    "py.str.swapcase": [
+      "Menukar kapitalisasi",
+      "Mengubah huruf kecil menjadi besar dan sebaliknya. Beberapa pemetaan Unicode tidak dapat dibalik.",
+      ""
+    ],
+    "py.str.center": [
+      "Meratakan string ke tengah",
+      "Menambah pengisi pada kedua sisi hingga width. Jika width tidak melebihi panjang string, hasilnya sama.",
+      ""
+    ],
+    "py.str.ljust": [
+      "Meratakan string ke kiri",
+      "Mengisi sisi kanan dengan pengulangan satu karakter fillchar sampai lebar yang diminta.",
+      ""
+    ],
+    "py.str.rjust": [
+      "Meratakan string ke kanan",
+      "Mengisi sisi kiri dengan pengulangan satu karakter fillchar sampai lebar yang diminta.",
+      ""
+    ],
+    "py.str.zfill": [
+      "Mengisi dengan nol di depan",
+      "Menyisipkan nol setelah tanda plus atau minus di awal. Lebar mencakup tanda itu.",
+      ""
+    ],
+    "py.str.expandtabs": [
+      "Mengubah tab menjadi spasi",
+      "Setiap tab maju ke posisi tab berikutnya. Baris baru atau carriage return mengatur ulang kolom.",
+      ""
+    ],
+    "py.str.encode": [
+      "Mengodekan teks menjadi byte",
+      "Mengembalikan byte dalam pengodean terpilih. Dalam mode ketat, karakter yang tidak didukung memicu galat pengodean.",
+      ""
+    ],
+    "py.str.format": [
+      "Mengisi templat format",
+      "Isian di dalam kurung kurawal menggunakan argumen berdasarkan posisi atau nama. Kurung kurawal ganda menghasilkan karakter literal.",
+      ""
+    ],
+    "py.str.format_map": [
+      "Mengisi templat dari pemetaan",
+      "Menggunakan pemetaan secara langsung, termasuk aturannya untuk kunci yang tidak ada.",
+      ""
+    ],
+    "py.str.maketrans": [
+      "Membuat tabel translasi karakter",
+      "Dua string dengan panjang yang sama dipetakan posisi demi posisi. Karakter pada string ketiga ditandai untuk dihapus.",
+      ""
+    ],
+    "py.str.translate": [
+      "Mengubah karakter dengan tabel",
+      "Mencari kode karakter pada table. None menghapus karakter, kunci yang tidak ada mempertahankannya.",
+      ""
+    ],
+    "py.str.isalnum": [
+      "Memeriksa huruf dan angka",
+      "Mengembalikan True untuk teks tidak kosong yang hanya berisi huruf atau karakter numerik Unicode.",
+      ""
+    ],
+    "py.str.isalpha": [
+      "Memeriksa apakah hanya berisi huruf",
+      "Memerlukan setidaknya satu karakter. Kategori Unicode menentukan karakter mana yang merupakan huruf.",
+      ""
+    ],
+    "py.str.isascii": [
+      "Memeriksa karakter ASCII",
+      "Mengembalikan True untuk string kosong atau string yang hanya memuat karakter U+0000 sampai U+007F.",
+      ""
+    ],
+    "py.str.isdecimal": [
+      "Memeriksa digit desimal",
+      "Menerima kategori Unicode Nd. String kosong, tanda, dan pemisah desimal tidak lolos.",
+      ""
+    ],
+    "py.str.isdigit": [
+      "Memeriksa digit",
+      "Menerima digit desimal dan beberapa digit Unicode lainnya, termasuk superskrip.",
+      ""
+    ],
+    "py.str.isnumeric": [
+      "Memeriksa karakter numerik",
+      "Mencakup digit desimal dan karakter numerik Unicode lain, seperti ½.",
+      ""
+    ],
+    "py.str.isidentifier": [
+      "Memeriksa bentuk pengenal Python",
+      "Memeriksa apakah teks dapat ditulis sebagai pengenal. Gunakan keyword.iskeyword untuk menguji kata yang dicadangkan.",
+      ""
+    ],
+    "py.str.islower": [
+      "Memeriksa huruf kecil",
+      "Setidaknya satu karakter harus memiliki bentuk besar atau kecil, dan semua karakter semacam itu harus huruf kecil.",
+      ""
+    ],
+    "py.str.isupper": [
+      "Memeriksa huruf besar",
+      "Setidaknya satu karakter harus memiliki bentuk besar atau kecil, dan semua karakter semacam itu harus huruf besar.",
+      ""
+    ],
+    "py.str.istitle": [
+      "Memeriksa kapitalisasi judul",
+      "Memerlukan karakter yang memiliki kapitalisasi. Setiap kelompok dimulai dengan huruf besar dan dilanjutkan huruf kecil.",
+      ""
+    ],
+    "py.str.isspace": [
+      "Memeriksa apakah hanya berisi spasi putih",
+      "Spasi, tab, dan baris baru dihitung sebagai spasi putih. String kosong mengembalikan False.",
+      ""
+    ],
+    "py.str.isprintable": [
+      "Memeriksa karakter yang dapat dicetak",
+      "Mengikuti aturan Unicode yang digunakan repr. String kosong dan spasi biasa diterima, sedangkan tab dan baris baru tidak.",
+      ""
+    ],
+    "py.list.append": [
+      "Menambahkan satu item",
+      "Menambahkan x sebagai satu item, mengubah list, dan mengembalikan None.",
+      ""
+    ],
+    "py.list.extend": [
+      "Menambahkan item dari iterable",
+      "Memasukkan setiap item iterable ke list yang ada.",
+      ""
+    ],
+    "py.list.insert": [
+      "Menyisipkan item sebelum indeks",
+      "Menggeser item pada indeks tersebut dan setelahnya ke kanan, lalu mengembalikan None.",
+      ""
+    ],
+    "py.list.remove": [
+      "Menghapus item setara pertama",
+      "Membandingkan item berdasarkan kesetaraan. Jika x tidak ada, memicu ValueError.",
+      ""
+    ],
+    "py.list.pop": [
+      "Menghapus dan mengembalikan item pada indeks",
+      "Secara bawaan, menghapus item terakhir. List kosong atau indeks tidak valid memicu IndexError.",
+      ""
+    ],
+    "py.list.clear": [
+      "Mengosongkan list",
+      "Menghapus semua item list asli sehingga referensi lain ke list itu juga melihat perubahannya.",
+      ""
+    ],
+    "py.list.index": [
+      "Menemukan indeks kecocokan pertama",
+      "Mengembalikan indeks pada list asli. Nilai yang tidak ada memicu ValueError.",
+      ""
+    ],
+    "py.list.count": [
+      "Menghitung item yang setara",
+      "Mengembalikan jumlah item yang sama dengan x.",
+      ""
+    ],
+    "py.list.sort": [
+      "Mengurutkan list di tempat",
+      "Pengurutan stabil. key menghitung satu kunci per item. List diubah dan metode mengembalikan None.",
+      ""
+    ],
+    "py.list.reverse": [
+      "Membalik list di tempat",
+      "Membalik urutan item pada list yang sama dan mengembalikan None.",
+      ""
+    ],
+    "py.list.copy": [
+      "Membuat salinan dangkal list",
+      "Membuat list luar baru. Objek yang dapat diubah di dalamnya tetap dapat dipakai bersama.",
+      ""
+    ],
+    "py.dict.get": [
+      "Mengambil nilai dengan nilai bawaan",
+      "Mengembalikan default jika kunci tidak ada. Kunci yang ada dengan nilai None menghasilkan None.",
+      ""
+    ],
+    "py.dict.setdefault": [
+      "Mengambil nilai atau menyisipkan nilai bawaan",
+      "Menambahkan kunci yang belum ada dengan default dan mengembalikan nilainya. Nilai yang sudah ada dipertahankan.",
+      ""
+    ],
+    "py.dict.update": [
+      "Memperbarui dict dari sumber lain",
+      "Menerima pemetaan, pasangan kunci dan nilai, serta argumen bernama. Nilai baru menimpa nilai untuk kunci yang sama.",
+      ""
+    ],
+    "py.dict.pop": [
+      "Menghapus kunci dan mengembalikan nilainya",
+      "Kunci yang tidak ada menghasilkan nilai bawaan yang disediakan. Tanpa nilai bawaan, memicu KeyError.",
+      ""
+    ],
+    "py.dict.popitem": [
+      "Menghapus entri yang terakhir ditambahkan",
+      "Mengembalikan tuple kunci dan nilai sesuai urutan LIFO. Dict kosong memicu KeyError.",
+      ""
+    ],
+    "py.dict.keys": [
+      "Mengambil tampilan kunci",
+      "Tampilan dinamis mengikuti perubahan dict dan mengiterasi kunci menurut urutan penyisipan.",
+      ""
+    ],
+    "py.dict.values": [
+      "Mengambil tampilan nilai",
+      "Nilai mengikuti urutan penyisipan kunci. Tampilan mengikuti perubahan setelahnya.",
+      ""
+    ],
+    "py.dict.items": [
+      "Mengambil tampilan pasangan kunci dan nilai",
+      "Iterasi menghasilkan tuple. Tampilan mengikuti perubahan dict.",
+      ""
+    ],
+    "py.dict.copy": [
+      "Membuat salinan dangkal dict",
+      "Entri pada salinan dapat dikelola tersendiri, sedangkan objek nilai yang dapat diubah tetap dapat dipakai bersama.",
+      ""
+    ],
+    "py.dict.clear": [
+      "Mengosongkan dict",
+      "Mengosongkan dict asli. Tampilan kunci dan nilai yang ada juga menjadi kosong.",
+      ""
+    ],
+    "py.dict.fromkeys": [
+      "Membuat dict dari kumpulan kunci",
+      "Semua kunci berbagi objek nilai yang sama. Gunakan comprehension untuk membuat objek nilai yang berbeda.",
+      ""
+    ],
+    "py.set.add": [
+      "Menambahkan item ke set",
+      "Nilai yang setara tidak menjadi duplikat. Item harus dapat di-hash.",
+      ""
+    ],
+    "py.set.remove": [
+      "Menghapus item set yang ada",
+      "Memicu KeyError jika item tidak ada. Gunakan discard untuk mengabaikan item yang tidak ada.",
+      ""
+    ],
+    "py.set.discard": [
+      "Menghapus item set jika ada",
+      "Jika item tidak ada, set tidak berubah.",
+      ""
+    ],
+    "py.set.union": [
+      "Menghitung gabungan set",
+      "Mengembalikan set baru yang mencakup item set pemanggil dan semua iterable yang diberikan.",
+      ""
+    ],
+    "py.set.intersection": [
+      "Menghitung irisan set",
+      "Mengembalikan set baru berisi item yang muncul pada set pemanggil dan di setiap iterable yang diberikan.",
+      ""
+    ],
+    "py.set.difference": [
+      "Menghitung selisih set",
+      "Hanya mempertahankan item set pemanggil yang tidak muncul pada satu pun iterable yang diberikan.",
+      ""
+    ],
+    "py.set.symmetric_difference": [
+      "Menghitung selisih simetris",
+      "Mempertahankan item yang hanya muncul di salah satu dari dua sisi.",
+      ""
+    ],
+    "py.set.isdisjoint": [
+      "Memeriksa dua set yang saling lepas",
+      "Mengembalikan True jika irisan dengan other kosong.",
+      ""
+    ],
+    "py.set.issubset": [
+      "Memeriksa apakah set merupakan himpunan bagian",
+      "Mengembalikan True jika semua item set pemanggil ada di other. Set yang sama juga memenuhi syarat.",
+      ""
+    ],
+    "py.set.issuperset": [
+      "Memeriksa apakah set merupakan himpunan induk",
+      "Mengembalikan True jika set pemanggil mencakup semua item other. Set yang sama juga memenuhi syarat.",
+      ""
+    ],
+    "py.set.copy": [
+      "Membuat salinan dangkal set",
+      "Mengembalikan set baru. Menambah atau menghapus anggota salinan tidak mengubah set asli.",
+      ""
+    ],
+    "py.set.pop": [
+      "Menghapus dan mengembalikan item sembarang",
+      "Urutan pemilihan tidak ditentukan. Set kosong memicu KeyError.",
+      ""
+    ],
+    "py.set.clear": [
+      "Mengosongkan set",
+      "Menghapus semua item dari set yang dapat diubah dan mengembalikan None.",
+      ""
+    ],
+    "py.set.update": [
+      "Menambahkan item ke set yang ada",
+      "Mengubah set pemanggil agar memuat item dari semua iterable yang diberikan.",
+      ""
+    ],
+    "py.set.intersection_update": [
+      "Mempertahankan hanya item yang sama",
+      "Mengubah set agar hanya berisi item yang ada di setiap iterable yang diberikan.",
+      ""
+    ],
+    "py.set.difference_update": [
+      "Menghapus item yang ada di set lain",
+      "Mengubah set dengan menghapus item yang ditemukan di salah satu iterable yang diberikan.",
+      ""
+    ],
+    "py.set.symmetric_difference_update": [
+      "Mengganti set dengan selisih simetris",
+      "Mengubah set agar memuat item yang hanya muncul pada satu sisi.",
+      ""
+    ],
+    "py.tuple.count": [
+      "Menghitung item tuple yang setara",
+      "Menghitung berapa banyak item tuple yang sama dengan x.",
+      ""
+    ],
+    "py.tuple.index": [
+      "Mencari kecocokan pertama pada tuple",
+      "Mengembalikan indeks yang dihitung dari awal tuple asli. Jika nilai tidak ditemukan, memicu ValueError.",
+      ""
+    ],
+    "java.String.split(java.lang.String)": [
+      "Memecah string dengan ekspresi reguler",
+      "Pemisahnya berupa ekspresi reguler. Overload ini membuang string kosong di bagian akhir.",
+      ""
+    ],
+    "java.String.split(java.lang.String,int)": [
+      "Memecah string dengan batas",
+      "Limit positif membatasi jumlah bagian. Limit negatif mempertahankan elemen kosong di akhir.",
+      ""
+    ],
+    "java.String.strip()": [
+      "Menghapus spasi putih di kedua ujung",
+      "Menggunakan Character.isWhitespace. Mengembalikan string yang sama jika tidak ada yang perlu dipangkas.",
+      ""
+    ],
+    "java.String.trim()": [
+      "Menghapus karakter sampai U+0020 dari ujung",
+      "Menghapus karakter di awal dan akhir dengan nilai paling tinggi U+0020. Gunakan strip untuk aturan Character.isWhitespace.",
+      ""
+    ],
+    "java.String.replace(java.lang.CharSequence,java.lang.CharSequence)": [
+      "Mengganti substring literal",
+      "Memperlakukan target dan pengganti sebagai teks literal, lalu memindai dari kiri ke kanan tanpa tumpang tindih.",
+      ""
+    ],
+    "java.String.replace(char,char)": [
+      "Mengganti semua kemunculan satu char",
+      "Bekerja dengan nilai char individual. Objek String tidak dapat diubah.",
+      ""
+    ],
+    "java.String.replaceAll(java.lang.String,java.lang.String)": [
+      "Mengganti kecocokan ekspresi reguler",
+      "Ekspresi mengikuti aturan Pattern. Pengganti dapat merujuk grup tangkapan dengan tanda dolar.",
+      ""
+    ],
+    "java.String.contains(java.lang.CharSequence)": [
+      "Memeriksa keberadaan substring literal",
+      "Pencarian membedakan huruf besar dan kecil serta memperlakukan argumen sebagai teks literal.",
+      ""
+    ],
+    "java.String.substring(int)": [
+      "Mengambil substring mulai dari indeks",
+      "Indeks awal disertakan dan diukur dalam unit kode UTF-16.",
+      ""
+    ],
+    "java.String.substring(int,int)": [
+      "Mengambil substring di antara dua indeks",
+      "Menyertakan awal dan mengecualikan akhir. Indeks yang sama menghasilkan string kosong.",
+      ""
+    ],
+    "java.String.indexOf(java.lang.String)": [
+      "Mencari kecocokan substring pertama",
+      "Mengembalikan indeks unit kode UTF-16 atau -1 jika tidak ada kecocokan.",
+      ""
+    ],
+    "java.String.indexOf(java.lang.String,int)": [
+      "Mencari substring dari suatu posisi",
+      "Mengembalikan indeks relatif terhadap seluruh string. fromIndex negatif diperlakukan sebagai 0.",
+      ""
+    ],
+    "java.String.lastIndexOf(java.lang.String)": [
+      "Mencari kecocokan substring terakhir",
+      "Mencari dari kanan dan mengembalikan indeks awal kecocokan, atau -1 jika tidak ada.",
+      ""
+    ],
+    "java.String.startsWith(java.lang.String)": [
+      "Memeriksa prefiks string",
+      "Membandingkan karakter dari awal. Prefiks kosong cocok dengan semua string.",
+      ""
+    ],
+    "java.String.endsWith(java.lang.String)": [
+      "Memeriksa sufiks string",
+      "Membandingkan karakter pada akhir string. Sufiks kosong cocok dengan semua string.",
+      ""
+    ],
+    "java.String.equals(java.lang.Object)": [
+      "Membandingkan isi string",
+      "String sama jika urutan karakternya sama. null dan objek bertipe lain menghasilkan false.",
+      ""
+    ],
+    "java.String.equalsIgnoreCase(java.lang.String)": [
+      "Membandingkan string tanpa membedakan kapitalisasi",
+      "Mengabaikan locale dan mengharuskan panjang yang sama, meski perubahan kapitalisasi dapat mengubah satu karakter menjadi dua.",
+      ""
+    ],
+    "java.String.isBlank()": [
+      "Memeriksa string kosong atau berisi spasi putih saja",
+      "Mengembalikan true jika kosong atau setiap titik kode memenuhi Character.isWhitespace.",
+      ""
+    ],
+    "java.String.isEmpty()": [
+      "Memeriksa panjang nol",
+      "Spasi dan baris baru tetap dihitung. String yang memuatnya tidak kosong.",
+      ""
+    ],
+    "java.String.length()": [
+      "Menghitung unit kode UTF-16",
+      "Karakter Unicode tambahan dapat memakai dua nilai char. Gunakan codePointCount untuk menghitung titik kode.",
+      ""
+    ],
+    "java.String.charAt(int)": [
+      "Mengambil unit kode UTF-16 dengan indeks",
+      "Mengembalikan char yang mungkin merupakan separuh pasangan surrogate. Indeks yang valid dari 0 sampai length() dikurangi 1.",
+      ""
+    ],
+    "java.String.lines()": [
+      "Mengalirkan baris dalam string",
+      "Mengenali LF, CR, dan CRLF. Penanda akhir baris terakhir tidak membuat baris kosong tambahan.",
+      ""
+    ],
+    "java.String.join(java.lang.CharSequence,java.lang.Iterable)": [
+      "Menggabungkan string dengan pemisah",
+      "Metode statis menyisipkan delimiter antaritem. Item null menjadi teks null.",
+      ""
+    ],
+    "java.String.repeat(int)": [
+      "Mengulang string",
+      "Nol menghasilkan string kosong. Jumlah negatif memicu IllegalArgumentException.",
+      ""
+    ],
+    "java.String.toLowerCase(java.util.Locale)": [
+      "Mengubah menjadi huruf kecil dengan locale",
+      "Gunakan Locale.ROOT untuk pengenal yang tidak bergantung bahasa. Aturan kapitalisasi berbeda menurut bahasa.",
+      ""
+    ],
+    "java.String.toUpperCase(java.util.Locale)": [
+      "Mengubah menjadi huruf besar dengan locale",
+      "Jumlah nilai char dapat berubah. Dengan Locale.ROOT, ß menjadi SS.",
+      ""
+    ],
+    "java.String.splitWithDelimiters(java.lang.String,int)": [
+      "Memecah string dan mempertahankan pemisah",
+      "Tersedia sejak Java 21. Hasil berisi bagian teks dan pemisah yang cocok secara bergantian.",
+      ""
+    ],
+    "java.ArrayList.add(E)": [
+      "Menambahkan item ke akhir list",
+      "Mengubah ArrayList yang sama dan mengembalikan true. Duplikat dan null diperbolehkan.",
+      ""
+    ],
+    "java.ArrayList.add(int,E)": [
+      "Menyisipkan item pada indeks",
+      "Menggeser item pada indeks dan sesudahnya. Penyisipan pada size() diperbolehkan.",
+      ""
+    ],
+    "java.ArrayList.get(int)": [
+      "Membaca item berdasarkan indeks",
+      "Indeks valid dari nol sampai size() dikurangi satu. Di luar rentang itu, memicu IndexOutOfBoundsException.",
+      ""
+    ],
+    "java.ArrayList.set(int,E)": [
+      "Mengganti item dan mengembalikan nilai lama",
+      "Ukuran tidak berubah. Metode mengembalikan item yang sebelumnya disimpan pada indeks itu.",
+      ""
+    ],
+    "java.ArrayList.remove(int)": [
+      "Menghapus item berdasarkan indeks",
+      "Mengembalikan item yang dihapus dan menggeser item selanjutnya ke kiri. Tipe int memilih overload ini pada ArrayList<Integer>.",
+      ""
+    ],
+    "java.ArrayList.remove(java.lang.Object)": [
+      "Menghapus item setara pertama",
+      "Mengembalikan true jika item dihapus. Untuk menghapus berdasarkan nilai Integer, berikan objek Integer.",
+      ""
+    ],
+    "java.ArrayList.subList(int,int)": [
+      "Mengambil tampilan rentang list",
+      "Indeks akhir tidak disertakan. Perubahan melalui tampilan terlihat pada list asli. Hindari perubahan struktur list asli di luar tampilan.",
+      ""
+    ],
+    "java.ArrayList.sort(java.util.Comparator)": [
+      "Mengurutkan list dengan pembanding",
+      "Mengurutkan di tempat dan mempertahankan urutan item setara. Pembanding null menggunakan urutan alami.",
+      ""
+    ],
+    "java.ArrayList.getFirst()": [
+      "Mengambil item pertama",
+      "Tersedia sejak Java 21. List kosong memicu NoSuchElementException.",
+      ""
+    ],
+    "java.ArrayList.getLast()": [
+      "Mengambil item terakhir",
+      "Tersedia sejak Java 21. List kosong memicu NoSuchElementException.",
+      ""
+    ],
+    "java.ArrayList.removeIf(java.util.function.Predicate)": [
+      "Menghapus item yang memenuhi kondisi",
+      "Menghapus item dengan predikat true. Nilai kembali menunjukkan apakah list berubah.",
+      ""
+    ],
+    "java.HashMap.get(java.lang.Object)": [
+      "Mengambil nilai berdasarkan kunci",
+      "Mengembalikan null jika kunci tidak ada atau dipetakan ke null. Gunakan containsKey untuk membedakannya.",
+      ""
+    ],
+    "java.HashMap.put(K,V)": [
+      "Menambah atau mengganti nilai",
+      "Mengganti pemetaan lama untuk kunci yang sama. Mengembalikan nilai sebelumnya atau null.",
+      ""
+    ],
+    "java.HashMap.getOrDefault(java.lang.Object,V)": [
+      "Mengambil nilai atau menggunakan cadangan",
+      "Nilai bawaan hanya dipakai bila kunci tidak ada. Pemetaan ke null mengembalikan null.",
+      ""
+    ],
+    "java.HashMap.putIfAbsent(K,V)": [
+      "Menyimpan nilai jika kunci belum ada",
+      "Pemetaan lama ke null juga dapat diisi. Nilai bukan null dipertahankan dan dikembalikan.",
+      ""
+    ],
+    "java.HashMap.containsKey(java.lang.Object)": [
+      "Memeriksa apakah kunci ada",
+      "Menguji keberadaan kunci tanpa bergantung pada nilai yang tersimpan.",
+      ""
+    ],
+    "java.HashMap.remove(java.lang.Object)": [
+      "Menghapus pemetaan berdasarkan kunci",
+      "Mengembalikan nilai sebelumnya. Kunci yang tidak ada maupun nilai sebelumnya null menghasilkan null.",
+      ""
+    ],
+    "java.HashMap.computeIfAbsent(K,java.util.function.Function)": [
+      "Menghitung nilai jika kunci belum ada",
+      "Memanggil fungsi jika kunci tidak ada atau dipetakan ke null. Hasil null tidak membuat pemetaan.",
+      ""
+    ],
+    "java.HashMap.merge(K,V,java.util.function.BiFunction)": [
+      "Menambahkan atau menggabungkan nilai",
+      "Menyimpan nilai yang diberikan jika sebelumnya tidak ada nilai bukan null. Selain itu, fungsi penggabungan dipanggil. Hasil null menghapus entri.",
+      ""
+    ],
+    "java.HashMap.entrySet()": [
+      "Mengambil tampilan entri kunci dan nilai",
+      "Tampilan terhubung dengan map. HashMap tidak menjamin urutan iterasi.",
+      ""
+    ],
+    "java.HashSet.add(E)": [
+      "Menambahkan item unik",
+      "Mengembalikan true hanya jika item baru ditambahkan. HashSet mengizinkan satu elemen null.",
+      ""
+    ],
+    "java.HashSet.contains(java.lang.Object)": [
+      "Memeriksa apakah set berisi item",
+      "Memeriksa keanggotaan berdasarkan kesetaraan. Untuk kelas buatan sendiri, jaga kesesuaian equals dan hashCode.",
+      ""
+    ],
+    "java.HashSet.remove(java.lang.Object)": [
+      "Menghapus item dari set",
+      "Mengembalikan true jika item ditemukan dan berhasil dihapus.",
+      ""
+    ],
+    "java.HashSet.size()": [
+      "Menghitung item dalam set",
+      "Mengembalikan jumlah item unik. Urutan iterasi tidak ditentukan.",
+      ""
+    ],
+    "java.HashSet.clear()": [
+      "Mengosongkan semua item set",
+      "Mengubah HashSet asli. Setelahnya, isEmpty mengembalikan true.",
+      ""
+    ]
+  }
+}

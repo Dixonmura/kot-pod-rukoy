@@ -1,0 +1,903 @@
+{
+  "schema": 1,
+  "language": "fr",
+  "interface": {
+    "{count} cards": "{count} fiches",
+    "{type} methods": "Méthodes de {type}",
+    "A method card ID is duplicated.": "Deux fiches de méthode ont le même identifiant.",
+    "About {size} KiB": "Environ {size} Kio",
+    "About {size} KiB for the interface and method cards.": "Environ {size} Kio pour l’interface et les fiches de méthode.",
+    "Accent color": "Couleur d’accentuation",
+    "Add": "Ajouter",
+    "Add to favorites": "Ajouter aux favoris",
+    "All classes": "Toutes les classes",
+    "All downloaded libraries": "Toutes les bibliothèques téléchargées",
+    "All languages": "Tous les langages",
+    "An archived file is damaged.": "Un fichier de l’archive est endommagé.",
+    "Android could not open the APK installer.": "Android n’a pas pu ouvrir le programme d’installation de l’APK.",
+    "Android permission": "Autorisation Android",
+    "Android requires permission to install from this app. Grant permission, then return and tap Install.": "Autorisez l’installation depuis cette application dans les paramètres Android, puis revenez et appuyez sur Installer.",
+    "Appearance": "Apparence",
+    "Archive on the website": "Archive sur le site Web",
+    "Blue": "Bleu",
+    "Bookmark a method from its details": "Ajoutez une méthode aux favoris depuis sa fiche",
+    "Bottom": "En bas",
+    "Built in": "Intégré",
+    "C language and standard library · DevDocs": "Langage C et bibliothèque standard · DevDocs",
+    "C# language specification · v8 edition": "Spécification du langage C# · version 8",
+    "C++ language and standard library · DevDocs": "Langage C++ et bibliothèque standard · DevDocs",
+    "Cancel": "Annuler",
+    "Check for updates": "Rechercher des mises à jour",
+    "Check the connection and available device space.": "Vérifiez la connexion et l’espace disponible sur l’appareil.",
+    "Checks published versions on GitHub.": "Recherche les versions publiées sur GitHub.",
+    "Class": "Classe",
+    "Classes": "Classes",
+    "Clear search": "Effacer la recherche",
+    "Code from another device": "Code provenant d’un autre appareil",
+    "Collapse search": "Replier la recherche",
+    "Confirm installation in Android to finish.": "Confirmez l’installation dans Android pour terminer.",
+    "Copied": "Copié",
+    "Copy example": "Copier l’exemple",
+    "Copy favorites": "Copier les favoris",
+    "Copy link": "Copier le lien",
+    "Copy method card": "Copier la fiche de méthode",
+    "Copy output": "Copier le résultat",
+    "Copy transfer code": "Copier le code de transfert",
+    "Could not change the language pack. Try again.": "Impossible de modifier le pack de langue. Réessayez.",
+    "Could not check releases. Check the GitHub connection.": "Impossible de vérifier les versions. Vérifiez la connexion à GitHub.",
+    "Could not copy": "Impossible de copier",
+    "Could not determine the app version.": "Impossible de déterminer la version de l’application.",
+    "Could not download the update. Check the connection and free space.": "Impossible de télécharger la mise à jour. Vérifiez la connexion et l’espace libre.",
+    "Could not open library storage.": "Impossible d’ouvrir le stockage des bibliothèques.",
+    "Could not open the browser": "Impossible d’ouvrir le navigateur",
+    "Could not open the reference": "Impossible d’ouvrir le guide de référence",
+    "Could not open the system installer.": "Impossible d’ouvrir le programme d’installation du système.",
+    "Could not read the archive contents.": "Impossible de lire le contenu de l’archive.",
+    "Could not read the index. Retry": "Impossible de lire l’index. Réessayez",
+    "Could not read the OpenJDK package.": "Impossible de lire le paquet OpenJDK.",
+    "Could not read the page": "Impossible de lire la page",
+    "Could not save the appearance settings": "Impossible d’enregistrer les paramètres d’apparence",
+    "Could not save the changes": "Impossible d’enregistrer les modifications",
+    "Could not save the reference settings.": "Impossible d’enregistrer les paramètres du guide.",
+    "Day": "Jour",
+    "Documentation language": "Langue de la documentation",
+    "Documentation on the website": "Documentation sur le site Web",
+    "Download": "Télécharger",
+    "Download {language}": "Télécharger {language}",
+    "Download {language} documentation?": "Télécharger la documentation {language} ?",
+    "Download {language}?": "Télécharger {language} ?",
+    "Download a library to read and search it on this device without internet access.": "Téléchargez une bibliothèque pour la consulter et y faire des recherches hors ligne sur cet appareil.",
+    "Download size {size}.": "Taille du téléchargement : {size}.",
+    "Download version {version}?": "Télécharger la version {version} ?",
+    "Downloading…": "Téléchargement…",
+    "Evening": "Soir",
+    "Example": "Exemple",
+    "Favorites": "Favoris",
+    "Favorites updated": "Favoris mis à jour",
+    "Full page": "Page complète",
+    "Function": "Fonction",
+    "GitHub rejected the request (HTTP 403). Open GitHub releases or try another network.": "GitHub a refusé la requête (HTTP 403). Ouvrez les versions GitHub ou essayez un autre réseau.",
+    "GitHub returned an unknown release format.": "GitHub a renvoyé un format de version inconnu.",
+    "GitHub temporarily limited requests. Try again later or open GitHub releases.": "GitHub a temporairement limité les requêtes. Réessayez plus tard ou ouvrez les versions GitHub.",
+    "GNU Bash manual · DevDocs": "Manuel GNU Bash · DevDocs",
+    "Go guide and standard library · DevDocs": "Guide Go et bibliothèque standard · DevDocs",
+    "HTML ZIP archive": "Archive ZIP HTML",
+    "If this language is active, the app will switch that setting to English.": "Si cette langue est active, l’application repassera ce réglage en anglais.",
+    "Import transfer code": "Importer le code de transfert",
+    "Import ZIP": "Importer un ZIP",
+    "Install": "Installer",
+    "Install the {language} archive?": "Installer l’archive {language} ?",
+    "Install version {version}?": "Installer la version {version} ?",
+    "Installation is unavailable on this platform.": "L’installation est indisponible sur cette plateforme.",
+    "Installed · {size}": "Installé · {size}",
+    "Installed · {size} KiB": "Installé · {size} Kio",
+    "Installed version {version}": "Version installée {version}",
+    "Interface language": "Langue de l’interface",
+    "Invalid documentation path.": "Chemin de documentation non valide.",
+    "Kotlin guide and API · DevDocs": "Guide Kotlin et API · DevDocs",
+    "Language": "Langue",
+    "Languages": "Langues",
+    "Later": "Plus tard",
+    "Lavender": "Lavande",
+    "Library search": "Recherche dans les bibliothèques",
+    "MDN CSS reference · DevDocs": "Référence MDN CSS · DevDocs",
+    "MDN HTML reference · DevDocs": "Référence MDN HTML · DevDocs",
+    "MDN JavaScript reference · DevDocs": "Référence MDN JavaScript · DevDocs",
+    "Method details": "Détails de la méthode",
+    "Method, class, or section": "Méthode, classe ou section",
+    "Method, class, or task": "Méthode, classe ou tâche",
+    "Methods": "Méthodes",
+    "Mint": "Menthe",
+    "Module": "Module",
+    "Needs ≈ {size} MiB": "Prévoir ≈ {size} Mio",
+    "Night": "Nuit",
+    "No matches in the downloaded libraries": "Aucun résultat dans les bibliothèques téléchargées",
+    "No methods match these filters": "Aucune méthode ne correspond à ces filtres",
+    "No newer build is available for this device.": "Aucune version plus récente n’est disponible pour cet appareil.",
+    "Official book The Swift Programming Language": "Livre officiel The Swift Programming Language",
+    "Official documentation": "Documentation officielle",
+    "Offline": "Hors ligne",
+    "Offline libraries": "Bibliothèques hors ligne",
+    "On demand": "À la demande",
+    "Open GitHub releases": "Ouvrir les versions sur GitHub",
+    "Open search": "Ouvrir la recherche",
+    "OpenJDK 21 API reference from Debian": "Référence de l’API OpenJDK 21 fournie par Debian",
+    "Output": "Résultat",
+    "Package": "Paquet",
+    "Paste the code copied from the app.": "Collez le code copié depuis l’application.",
+    "Peach": "Pêche",
+    "PHP guide and reference · DevDocs": "Guide et référence PHP · DevDocs",
+    "PostgreSQL guide with SQL commands · DevDocs": "Guide PostgreSQL et commandes SQL · DevDocs",
+    "PowerShell commands and modules · DevDocs": "Commandes et modules PowerShell · DevDocs",
+    "Pre-release": "Version préliminaire",
+    "Preparing documents…": "Préparation des documents…",
+    "Python guide and standard library": "Guide Python et bibliothèque standard",
+    "Read offline": "Lire hors ligne",
+    "Reference": "Guide",
+    "Remove": "Supprimer",
+    "Remove {language}": "Supprimer {language}",
+    "Remove {language}?": "Supprimer {language} ?",
+    "Remove from favorites": "Retirer des favoris",
+    "Remove the {language} library?": "Supprimer la bibliothèque {language} ?",
+    "Removing…": "Suppression…",
+    "Results": "Résultats",
+    "Retry": "Réessayer",
+    "Ruby language and standard library · DevDocs": "Langage Ruby et bibliothèque standard · DevDocs",
+    "Rust reference and standard library · DevDocs": "Référence Rust et bibliothèque standard · DevDocs",
+    "Search": "Rechercher",
+    "Search all languages and classes": "Rechercher dans tous les langages et toutes les classes",
+    "Search layout": "Position de la recherche",
+    "Search libraries": "Rechercher dans les bibliothèques",
+    "Search offline libraries": "Rechercher dans les bibliothèques hors ligne",
+    "Section": "Section",
+    "Select a method from the list": "Sélectionnez une méthode dans la liste",
+    "Settings": "Paramètres",
+    "Some cards from this code are missing from the reference.": "Certaines fiches de ce code sont absentes du guide.",
+    "Table of contents": "Table des matières",
+    "The APK build number must exceed the installed one.": "Le numéro de build de l’APK doit être supérieur à celui de la version installée.",
+    "The APK signature differs from the installed version.": "La signature de l’APK diffère de celle de la version installée.",
+    "The app did not recognize the transfer format.": "L’application n’a pas reconnu le format du code de transfert.",
+    "The app will close and Windows Installer will open.": "L’application va se fermer et Windows Installer va s’ouvrir.",
+    "The archive contains invalid files.": "L’archive contient des fichiers non valides.",
+    "The archive does not contain the required documentation version.": "L’archive ne contient pas la version de documentation requise.",
+    "The archive is too large.": "L’archive est trop volumineuse.",
+    "The download had too many redirects.": "Le téléchargement a effectué trop de redirections.",
+    "The download is about {archive} MiB. Installation needs about {space} MiB free.": "Le téléchargement fait environ {archive} Mio. L’installation requiert environ {space} Mio d’espace libre.",
+    "The download link is unsupported.": "Le lien de téléchargement n’est pas pris en charge.",
+    "The downloaded documentation will be removed from this device.": "La documentation téléchargée sera supprimée de cet appareil.",
+    "The file checksum did not match.": "La somme de contrôle du fichier est incorrecte.",
+    "The file download is incomplete.": "Le téléchargement du fichier est incomplet.",
+    "The file size differs from the expected size.": "La taille du fichier diffère de la taille attendue.",
+    "The GitHub reply did not contain the release feed.": "La réponse de GitHub ne contenait pas le flux des versions.",
+    "The language pack contains an invalid label.": "Le pack de langue contient un libellé non valide.",
+    "The language pack contains an invalid method.": "Le pack de langue contient une méthode non valide.",
+    "The language pack could not be read.": "Impossible de lire le pack de langue.",
+    "The OpenJDK package has no HTML archive.": "Le paquet OpenJDK ne contient pas d’archive HTML.",
+    "The Python index is damaged.": "L’index Python est endommagé.",
+    "The selected documentation index is missing from the archive.": "L’index de la documentation sélectionnée est absent de l’archive.",
+    "The server response is too large.": "La réponse du serveur est trop volumineuse.",
+    "The server returned HTTP {status}.": "Le serveur a renvoyé le code HTTP {status}.",
+    "The size will appear when the download starts.": "La taille s’affichera au début du téléchargement.",
+    "The system installer is open.": "Le programme d’installation du système est ouvert.",
+    "The transfer code is too long.": "Le code de transfert est trop long.",
+    "Theme": "Thème",
+    "This APK is for a different app package.": "Cet APK correspond à un autre identifiant d’application.",
+    "This page is missing from the downloaded library": "Cette page est absente de la bibliothèque téléchargée",
+    "This page is missing from the package": "Cette page est absente du paquet",
+    "Top": "En haut",
+    "Transfer between devices": "Transférer entre appareils",
+    "Transfer code copied": "Code de transfert copié",
+    "Transfer favorites": "Transférer les favoris",
+    "Type · {package}": "Type · {package}",
+    "Types": "Types",
+    "TypeScript guide and reference · DevDocs": "Guide et référence TypeScript · DevDocs",
+    "Updates": "Mises à jour",
+    "Updates are available on Android and Windows.": "Les mises à jour sont disponibles sur Android et Windows.",
+    "Version {version}": "Version {version}",
+    "Wait for the library operation to finish.": "Attendez la fin de l’opération sur la bibliothèque.",
+    "Wait for the offline library operation to finish.": "Attendez la fin de l’opération sur la bibliothèque hors ligne.",
+    "Short explanation · {language}": "Explication courte · {language}"
+  },
+  "methods": {
+    "py.str.split": [
+      "Découper une chaîne en parties",
+      "Sans sep, chaque suite de caractères d’espacement compte comme un séparateur. Un sep explicite peut produire des parties vides. Un séparateur vide lève ValueError.",
+      ""
+    ],
+    "py.str.strip": [
+      "Retirer des caractères aux deux extrémités",
+      "Par défaut, retire les caractères d’espacement. chars désigne les caractères individuels à retirer successivement aux extrémités.",
+      ""
+    ],
+    "py.str.replace": [
+      "Remplacer une sous-chaîne",
+      "Renvoie une nouvelle chaîne. Un count positif ou nul limite le remplacement aux premières occurrences en partant de la gauche.",
+      ""
+    ],
+    "py.str.startswith": [
+      "Vérifier le début d’une chaîne",
+      "prefix peut être une chaîne ou un tuple de chaînes. start et end délimitent la portion comme pour une tranche.",
+      ""
+    ],
+    "py.str.endswith": [
+      "Vérifier la fin d’une chaîne",
+      "N’importe quel suffixe du tuple peut correspondre. start et end limitent la portion vérifiée.",
+      ""
+    ],
+    "py.str.join": [
+      "Joindre des chaînes avec un séparateur",
+      "La chaîne à gauche de l’appel est le séparateur. Tous les éléments de iterable doivent être des chaînes, sinon TypeError est levée.",
+      ""
+    ],
+    "py.str.find": [
+      "Trouver la première occurrence d’une sous-chaîne",
+      "Renvoie l’indice dans la chaîne originale ou -1 en l’absence de correspondance.",
+      ""
+    ],
+    "py.str.rfind": [
+      "Trouver la dernière occurrence d’une sous-chaîne",
+      "Renvoie l’indice le plus à droite ou -1. start et end bornent la recherche comme pour une tranche.",
+      ""
+    ],
+    "py.str.index": [
+      "Trouver l’indice d’une sous-chaîne",
+      "Cherche la première occurrence comme find et lève ValueError si elle est absente.",
+      ""
+    ],
+    "py.str.rindex": [
+      "Trouver le dernier indice d’une sous-chaîne",
+      "Cherche la dernière occurrence comme rfind et lève ValueError si elle est absente.",
+      ""
+    ],
+    "py.str.count": [
+      "Compter les occurrences d’une sous-chaîne",
+      "Les occurrences ne se chevauchent pas. La chaîne vide apparaît une fois de plus que la longueur de la portion sélectionnée.",
+      ""
+    ],
+    "py.str.rsplit": [
+      "Découper une chaîne à partir de la droite",
+      "Quand maxsplit limite le découpage, les séparateurs sont choisis de droite à gauche. Les parties conservent leur ordre.",
+      ""
+    ],
+    "py.str.splitlines": [
+      "Découper un texte en lignes",
+      "Reconnaît plusieurs fins de ligne, dont CRLF. keepends=True conserve les fins de ligne.",
+      ""
+    ],
+    "py.str.partition": [
+      "Découper au premier séparateur",
+      "Renvoie le texte avant le séparateur, le séparateur et le texte après. Si le séparateur manque, renvoie la chaîne originale suivie de deux chaînes vides.",
+      ""
+    ],
+    "py.str.rpartition": [
+      "Découper au dernier séparateur",
+      "Renvoie le texte avant le séparateur, le séparateur et le texte après. Si le séparateur manque, deux chaînes vides précèdent la chaîne originale.",
+      ""
+    ],
+    "py.str.removeprefix": [
+      "Retirer un préfixe exact",
+      "Retire prefix une seule fois si la chaîne commence par ce préfixe.",
+      ""
+    ],
+    "py.str.removesuffix": [
+      "Retirer un suffixe exact",
+      "Retire une seule fois un suffixe non vide si la chaîne se termine par ce suffixe.",
+      ""
+    ],
+    "py.str.lstrip": [
+      "Retirer les caractères de gauche",
+      "Par défaut, retire les caractères d’espacement en tête. chars désigne un ensemble de caractères individuels.",
+      ""
+    ],
+    "py.str.rstrip": [
+      "Retirer les caractères de droite",
+      "Par défaut, retire les caractères d’espacement en fin de chaîne. Pour une terminaison exacte, utilisez removesuffix.",
+      ""
+    ],
+    "py.str.lower": [
+      "Convertir les lettres en minuscules",
+      "Renvoie une chaîne suivant les règles de minuscules Unicode. Pour comparer sans tenir compte de la casse, utilisez casefold.",
+      ""
+    ],
+    "py.str.upper": [
+      "Convertir les lettres en majuscules",
+      "Un caractère d’entrée peut produire plusieurs caractères. Par exemple, ß devient SS.",
+      ""
+    ],
+    "py.str.casefold": [
+      "Préparer le texte pour une comparaison sans casse",
+      "Applique le pliage de casse Unicode, ce qui permet par exemple de comparer ß et ss comme égaux.",
+      ""
+    ],
+    "py.str.capitalize": [
+      "Mettre le premier caractère en capitale",
+      "Met le premier caractère en casse de titre et les autres en minuscules. Une chaîne vide reste vide.",
+      ""
+    ],
+    "py.str.title": [
+      "Mettre une capitale à chaque mot",
+      "Met en capitale le début des groupes de lettres. Une apostrophe peut être une limite de mot.",
+      ""
+    ],
+    "py.str.swapcase": [
+      "Inverser la casse des lettres",
+      "Passe les minuscules en majuscules et inversement. Certaines conversions Unicode ne sont pas réversibles.",
+      ""
+    ],
+    "py.str.center": [
+      "Centrer une chaîne",
+      "Complète des deux côtés jusqu’à width. La chaîne reste inchangée si width ne dépasse pas sa longueur.",
+      ""
+    ],
+    "py.str.ljust": [
+      "Aligner une chaîne à gauche",
+      "Complète à droite jusqu’à la largeur demandée en répétant le caractère fillchar.",
+      ""
+    ],
+    "py.str.rjust": [
+      "Aligner une chaîne à droite",
+      "Complète à gauche jusqu’à la largeur demandée en répétant le caractère fillchar.",
+      ""
+    ],
+    "py.str.zfill": [
+      "Compléter avec des zéros en tête",
+      "Insère les zéros après un éventuel signe + ou -. La largeur inclut le signe.",
+      ""
+    ],
+    "py.str.expandtabs": [
+      "Remplacer les tabulations par des espaces",
+      "Chaque tabulation avance au prochain taquet. Un saut de ligne ou retour chariot réinitialise la colonne.",
+      ""
+    ],
+    "py.str.encode": [
+      "Encoder du texte en octets",
+      "Renvoie des octets dans l’encodage choisi. En mode strict, un caractère non pris en charge déclenche une erreur d’encodage.",
+      ""
+    ],
+    "py.str.format": [
+      "Remplir un modèle de formatage",
+      "Les champs entre accolades utilisent des arguments positionnels ou nommés. Doubler une accolade permet de l’afficher telle quelle.",
+      ""
+    ],
+    "py.str.format_map": [
+      "Remplir un modèle depuis une table de correspondance",
+      "Utilise directement la table, y compris son comportement face aux clés absentes.",
+      ""
+    ],
+    "py.str.maketrans": [
+      "Créer une table de traduction de caractères",
+      "Deux chaînes de même longueur sont associées caractère par caractère. Les caractères d’une troisième chaîne sont marqués pour suppression.",
+      ""
+    ],
+    "py.str.translate": [
+      "Transformer les caractères à l’aide d’une table",
+      "Recherche les codes de caractères dans table. None supprime un caractère, une clé absente le conserve.",
+      ""
+    ],
+    "py.str.isalnum": [
+      "Vérifier si le texte est alphanumérique",
+      "Renvoie True si la chaîne est non vide et que tous ses caractères sont des lettres ou des caractères numériques Unicode.",
+      ""
+    ],
+    "py.str.isalpha": [
+      "Vérifier si le texte contient uniquement des lettres",
+      "Il faut au moins un caractère. Les catégories Unicode définissent quels caractères sont des lettres.",
+      ""
+    ],
+    "py.str.isascii": [
+      "Vérifier si tous les caractères sont ASCII",
+      "Renvoie True pour une chaîne vide ou une chaîne composée uniquement de caractères de U+0000 à U+007F.",
+      ""
+    ],
+    "py.str.isdecimal": [
+      "Vérifier si le texte contient des chiffres décimaux",
+      "Accepte la catégorie Unicode Nd. Une chaîne vide, un signe ou un séparateur décimal ne convient pas.",
+      ""
+    ],
+    "py.str.isdigit": [
+      "Vérifier si le texte contient uniquement des chiffres",
+      "Accepte les chiffres décimaux ainsi que certains autres chiffres Unicode, comme les exposants.",
+      ""
+    ],
+    "py.str.isnumeric": [
+      "Vérifier si tous les caractères sont numériques",
+      "Inclut les chiffres décimaux et d’autres caractères numériques Unicode, comme ½.",
+      ""
+    ],
+    "py.str.isidentifier": [
+      "Vérifier la forme d’un identifiant Python",
+      "Vérifie si le texte peut s’écrire comme identifiant. Utilisez keyword.iskeyword pour détecter un mot réservé.",
+      ""
+    ],
+    "py.str.islower": [
+      "Vérifier si le texte est en minuscules",
+      "Il faut au moins un caractère doté d’une casse. Tous ces caractères doivent être en minuscules.",
+      ""
+    ],
+    "py.str.isupper": [
+      "Vérifier si le texte est en majuscules",
+      "Il faut au moins un caractère doté d’une casse. Tous ces caractères doivent être en majuscules.",
+      ""
+    ],
+    "py.str.istitle": [
+      "Vérifier la casse de titre",
+      "Il faut au moins un caractère doté d’une casse. Chaque groupe commence par une majuscule et continue en minuscules.",
+      ""
+    ],
+    "py.str.isspace": [
+      "Vérifier si le texte contient uniquement des espacements",
+      "Les espaces, tabulations et sauts de ligne comptent comme espacements. Une chaîne vide renvoie False.",
+      ""
+    ],
+    "py.str.isprintable": [
+      "Vérifier si les caractères sont imprimables",
+      "Suit les règles Unicode utilisées par repr. La chaîne vide et l’espace ordinaire conviennent, contrairement aux tabulations et aux sauts de ligne.",
+      ""
+    ],
+    "py.list.append": [
+      "Ajouter un élément à la fin",
+      "Ajoute x comme un seul élément, modifie la liste et renvoie None.",
+      ""
+    ],
+    "py.list.extend": [
+      "Ajouter les éléments d’un itérable",
+      "Ajoute chaque élément de l’itérable à la liste existante.",
+      ""
+    ],
+    "py.list.insert": [
+      "Insérer un élément avant un indice",
+      "Décale vers la droite les éléments à partir de l’indice d’insertion et renvoie None.",
+      ""
+    ],
+    "py.list.remove": [
+      "Retirer le premier élément égal",
+      "Compare les éléments par égalité. Si x est absent, lève ValueError.",
+      ""
+    ],
+    "py.list.pop": [
+      "Retirer et renvoyer un élément par son indice",
+      "Par défaut, retire le dernier élément. Une liste vide ou un indice non valide lève IndexError.",
+      ""
+    ],
+    "py.list.clear": [
+      "Vider une liste",
+      "Retire tous les éléments de la liste originale, y compris pour les autres références à cette liste.",
+      ""
+    ],
+    "py.list.index": [
+      "Trouver le premier indice correspondant",
+      "Renvoie l’indice dans la liste originale. Une valeur absente lève ValueError.",
+      ""
+    ],
+    "py.list.count": [
+      "Compter les éléments égaux",
+      "Renvoie le nombre d’éléments égaux à x.",
+      ""
+    ],
+    "py.list.sort": [
+      "Trier une liste sur place",
+      "Le tri est stable. key calcule une clé par élément. La méthode modifie la liste et renvoie None.",
+      ""
+    ],
+    "py.list.reverse": [
+      "Inverser une liste sur place",
+      "Inverse l’ordre dans la même liste et renvoie None.",
+      ""
+    ],
+    "py.list.copy": [
+      "Faire une copie superficielle de la liste",
+      "Crée une nouvelle liste. Les objets mutables imbriqués peuvent rester partagés.",
+      ""
+    ],
+    "py.dict.get": [
+      "Lire une valeur avec un défaut",
+      "Renvoie default si la clé est absente. Si une clé existante est associée à None, renvoie None.",
+      ""
+    ],
+    "py.dict.setdefault": [
+      "Lire une valeur ou insérer un défaut",
+      "Associe une clé absente à default et renvoie cette valeur. Une valeur existante est conservée.",
+      ""
+    ],
+    "py.dict.update": [
+      "Mettre à jour un dictionnaire depuis une autre source",
+      "Accepte des tables de correspondance, des paires clé-valeur et des arguments nommés. Les valeurs entrantes remplacent les anciennes pour les mêmes clés.",
+      ""
+    ],
+    "py.dict.pop": [
+      "Retirer une clé et renvoyer sa valeur",
+      "Si la clé est absente, renvoie la valeur par défaut fournie. Sans valeur par défaut, lève KeyError.",
+      ""
+    ],
+    "py.dict.popitem": [
+      "Retirer l’entrée ajoutée le plus récemment",
+      "Renvoie un tuple clé-valeur en ordre LIFO. Un dictionnaire vide lève KeyError.",
+      ""
+    ],
+    "py.dict.keys": [
+      "Obtenir une vue des clés",
+      "La vue reflète les modifications du dictionnaire et parcourt les clés dans leur ordre d’insertion.",
+      ""
+    ],
+    "py.dict.values": [
+      "Obtenir une vue des valeurs",
+      "Les valeurs suivent l’ordre d’insertion des clés. La vue reflète les modifications ultérieures du dictionnaire.",
+      ""
+    ],
+    "py.dict.items": [
+      "Obtenir une vue des paires clé-valeur",
+      "L’itération produit des tuples. La vue reflète les modifications du dictionnaire.",
+      ""
+    ],
+    "py.dict.copy": [
+      "Faire une copie superficielle du dictionnaire",
+      "Les entrées de la copie sont indépendantes. Les valeurs mutables existantes peuvent rester partagées.",
+      ""
+    ],
+    "py.dict.clear": [
+      "Vider un dictionnaire",
+      "Vide le dictionnaire original. Les vues existantes de ses clés et valeurs deviennent elles aussi vides.",
+      ""
+    ],
+    "py.dict.fromkeys": [
+      "Créer un dictionnaire à partir de clés",
+      "Toutes les clés partagent le même objet valeur. Utilisez une compréhension pour créer des valeurs mutables distinctes.",
+      ""
+    ],
+    "py.set.add": [
+      "Ajouter un élément à un ensemble",
+      "Une valeur égale ne crée pas de doublon. Les éléments doivent être hachables.",
+      ""
+    ],
+    "py.set.remove": [
+      "Retirer un élément existant d’un ensemble",
+      "Lève KeyError si l’élément est absent. Utilisez discard pour ignorer une absence.",
+      ""
+    ],
+    "py.set.discard": [
+      "Retirer un élément d’un ensemble s’il est présent",
+      "Si l’élément est absent, l’ensemble reste inchangé.",
+      ""
+    ],
+    "py.set.union": [
+      "Calculer l’union d’ensembles",
+      "Renvoie un nouvel ensemble contenant les éléments de l’ensemble appelant et de tous les itérables fournis.",
+      ""
+    ],
+    "py.set.intersection": [
+      "Calculer l’intersection d’ensembles",
+      "Renvoie un nouvel ensemble contenant les éléments communs à l’appelant et à tous les itérables fournis.",
+      ""
+    ],
+    "py.set.difference": [
+      "Calculer la différence d’ensembles",
+      "Conserve uniquement les éléments de l’ensemble appelant qui n’apparaissent dans aucun des itérables fournis.",
+      ""
+    ],
+    "py.set.symmetric_difference": [
+      "Calculer la différence symétrique",
+      "Conserve les éléments qui appartiennent à un seul des deux ensembles.",
+      ""
+    ],
+    "py.set.isdisjoint": [
+      "Vérifier que deux ensembles sont disjoints",
+      "Renvoie True si l’intersection avec other est vide.",
+      ""
+    ],
+    "py.set.issubset": [
+      "Vérifier si un ensemble est inclus dans un autre",
+      "Renvoie True si tous les éléments de l’appelant figurent dans other. Deux ensembles égaux satisfont le test.",
+      ""
+    ],
+    "py.set.issuperset": [
+      "Vérifier si un ensemble en contient un autre",
+      "Renvoie True si l’appelant contient tous les éléments de other. Deux ensembles égaux satisfont le test.",
+      ""
+    ],
+    "py.set.copy": [
+      "Faire une copie superficielle d’un ensemble",
+      "Renvoie un nouvel ensemble. Ajouter ou retirer un élément de la copie n’affecte pas l’original.",
+      ""
+    ],
+    "py.set.pop": [
+      "Retirer et renvoyer un élément arbitraire",
+      "L’ordre de sélection n’est pas spécifié. Un ensemble vide lève KeyError.",
+      ""
+    ],
+    "py.set.clear": [
+      "Vider un ensemble",
+      "Retire tous les éléments de l’ensemble mutable et renvoie None.",
+      ""
+    ],
+    "py.set.update": [
+      "Ajouter des éléments à l’ensemble existant",
+      "Modifie l’ensemble appelant en y ajoutant les éléments de tous les itérables fournis.",
+      ""
+    ],
+    "py.set.intersection_update": [
+      "Garder seulement les éléments communs",
+      "Modifie l’ensemble pour garder les éléments présents dans chaque itérable fourni.",
+      ""
+    ],
+    "py.set.difference_update": [
+      "Retirer les éléments trouvés dans d’autres ensembles",
+      "Retire de l’ensemble les éléments trouvés dans au moins un itérable fourni.",
+      ""
+    ],
+    "py.set.symmetric_difference_update": [
+      "Remplacer un ensemble par sa différence symétrique",
+      "Modifie l’ensemble pour ne garder que les éléments présents d’un seul côté.",
+      ""
+    ],
+    "py.tuple.count": [
+      "Compter les éléments égaux d’un tuple",
+      "Compte les éléments du tuple égaux à x.",
+      ""
+    ],
+    "py.tuple.index": [
+      "Trouver la première correspondance dans un tuple",
+      "Renvoie l’indice à partir du début du tuple original. Une valeur absente lève ValueError.",
+      ""
+    ],
+    "java.String.split(java.lang.String)": [
+      "Découper une chaîne à l’aide d’une expression régulière",
+      "Le séparateur est une expression régulière. Cette surcharge élimine les chaînes vides finales.",
+      ""
+    ],
+    "java.String.split(java.lang.String,int)": [
+      "Découper une chaîne avec une limite",
+      "Une limite positive borne le nombre de parties. Une limite négative conserve les éléments vides finaux.",
+      ""
+    ],
+    "java.String.strip()": [
+      "Retirer les espacements en tête et en fin",
+      "Utilise Character.isWhitespace. Renvoie la chaîne inchangée si aucune extrémité ne doit être rognée.",
+      ""
+    ],
+    "java.String.trim()": [
+      "Retirer les caractères jusqu’à U+0020 aux extrémités",
+      "Retire les caractères en tête et en fin dont la valeur est au plus U+0020. Pour les règles de Character.isWhitespace, utilisez strip.",
+      ""
+    ],
+    "java.String.replace(java.lang.CharSequence,java.lang.CharSequence)": [
+      "Remplacer des sous-chaînes littérales",
+      "Traite la cible et le remplacement littéralement et parcourt la chaîne de gauche à droite, sans chevauchement.",
+      ""
+    ],
+    "java.String.replace(char,char)": [
+      "Remplacer toutes les occurrences d’un char",
+      "Opère sur des valeurs char individuelles. Les objets String sont immuables.",
+      ""
+    ],
+    "java.String.replaceAll(java.lang.String,java.lang.String)": [
+      "Remplacer les correspondances d’une expression régulière",
+      "L’expression suit les règles de Pattern. Le remplacement peut désigner des groupes capturés avec le signe dollar.",
+      ""
+    ],
+    "java.String.contains(java.lang.CharSequence)": [
+      "Vérifier la présence d’une sous-chaîne littérale",
+      "La recherche est sensible à la casse et traite l’argument littéralement.",
+      ""
+    ],
+    "java.String.substring(int)": [
+      "Extraire la sous-chaîne à partir d’un indice",
+      "L’indice de départ est inclus et exprimé en unités de code UTF-16.",
+      ""
+    ],
+    "java.String.substring(int,int)": [
+      "Extraire la sous-chaîne entre deux indices",
+      "Inclut le début et exclut la fin. Deux indices égaux donnent une chaîne vide.",
+      ""
+    ],
+    "java.String.indexOf(java.lang.String)": [
+      "Trouver la première occurrence d’une sous-chaîne",
+      "Renvoie un indice en unités de code UTF-16 ou -1 en l’absence de correspondance.",
+      ""
+    ],
+    "java.String.indexOf(java.lang.String,int)": [
+      "Chercher une sous-chaîne à partir d’une position",
+      "Renvoie un indice relatif à la chaîne entière. Un fromIndex négatif est traité comme 0.",
+      ""
+    ],
+    "java.String.lastIndexOf(java.lang.String)": [
+      "Trouver la dernière occurrence d’une sous-chaîne",
+      "Cherche depuis la droite et renvoie l’indice de début de la correspondance, ou -1 si elle est absente.",
+      ""
+    ],
+    "java.String.startsWith(java.lang.String)": [
+      "Vérifier le préfixe d’une chaîne",
+      "Compare à partir du début de la chaîne. Un préfixe vide correspond à toutes les chaînes.",
+      ""
+    ],
+    "java.String.endsWith(java.lang.String)": [
+      "Vérifier le suffixe d’une chaîne",
+      "Compare à la fin de la chaîne. Un suffixe vide correspond à toutes les chaînes.",
+      ""
+    ],
+    "java.String.equals(java.lang.Object)": [
+      "Comparer le contenu des chaînes",
+      "Les chaînes sont égales si leurs suites de caractères coïncident. Renvoie false pour null ou un objet d’un autre type.",
+      ""
+    ],
+    "java.String.equalsIgnoreCase(java.lang.String)": [
+      "Comparer les chaînes sans tenir compte de la casse",
+      "Ignore les paramètres régionaux et exige des longueurs égales, même si une conversion de casse pourrait développer un caractère en deux.",
+      ""
+    ],
+    "java.String.isBlank()": [
+      "Vérifier si une chaîne est vide ou ne contient que des espacements",
+      "Renvoie true pour une chaîne vide ou si chaque point de code satisfait Character.isWhitespace.",
+      ""
+    ],
+    "java.String.isEmpty()": [
+      "Vérifier si une chaîne est de longueur nulle",
+      "Les espaces et les sauts de ligne comptent dans la longueur. Une chaîne qui en contient n’est pas vide.",
+      ""
+    ],
+    "java.String.length()": [
+      "Compter les unités de code UTF-16",
+      "Un caractère Unicode supplémentaire peut occuper deux valeurs char. Pour compter les points de code, utilisez codePointCount.",
+      ""
+    ],
+    "java.String.charAt(int)": [
+      "Lire une unité de code UTF-16 à un indice",
+      "Renvoie un char qui peut être la moitié d’une paire de substituts. Les indices valides vont de zéro à length() moins un.",
+      ""
+    ],
+    "java.String.lines()": [
+      "Obtenir un flux des lignes d’une chaîne",
+      "Reconnaît LF, CR et CRLF. Une fin de ligne finale n’ajoute pas de ligne vide.",
+      ""
+    ],
+    "java.String.join(java.lang.CharSequence,java.lang.Iterable)": [
+      "Joindre des chaînes avec un délimiteur",
+      "La méthode statique insère delimiter entre les éléments. Un élément null devient le texte null.",
+      ""
+    ],
+    "java.String.repeat(int)": [
+      "Répéter une chaîne un nombre de fois",
+      "Zéro produit une chaîne vide. Un nombre négatif lève IllegalArgumentException.",
+      ""
+    ],
+    "java.String.toLowerCase(java.util.Locale)": [
+      "Convertir en minuscules selon une langue",
+      "Utilisez Locale.ROOT pour les identifiants indépendants de la langue. La casse varie selon la langue.",
+      ""
+    ],
+    "java.String.toUpperCase(java.util.Locale)": [
+      "Convertir en majuscules selon une langue",
+      "Le nombre de char peut changer. Par exemple, ß devient SS avec Locale.ROOT.",
+      ""
+    ],
+    "java.String.splitWithDelimiters(java.lang.String,int)": [
+      "Découper une chaîne en conservant les séparateurs",
+      "Disponible depuis Java 21. Le résultat alterne les morceaux de texte et les séparateurs reconnus.",
+      ""
+    ],
+    "java.ArrayList.add(E)": [
+      "Ajouter un élément à la fin de la liste",
+      "Modifie la même ArrayList et renvoie true. Les doublons et null sont acceptés.",
+      ""
+    ],
+    "java.ArrayList.add(int,E)": [
+      "Insérer un élément à un indice",
+      "Décale l’élément présent à cet indice et les suivants. Il est possible d’insérer à size().",
+      ""
+    ],
+    "java.ArrayList.get(int)": [
+      "Lire un élément par son indice",
+      "Les indices vont de zéro à size() moins un. Hors de cet intervalle, lève IndexOutOfBoundsException.",
+      ""
+    ],
+    "java.ArrayList.set(int,E)": [
+      "Remplacer un élément et renvoyer l’ancienne valeur",
+      "La taille ne change pas. Renvoie l’élément précédemment stocké à cet indice.",
+      ""
+    ],
+    "java.ArrayList.remove(int)": [
+      "Retirer un élément par son indice",
+      "Renvoie l’élément retiré et décale les éléments suivants à gauche. Un int sélectionne cette surcharge pour ArrayList<Integer>.",
+      ""
+    ],
+    "java.ArrayList.remove(java.lang.Object)": [
+      "Retirer le premier élément égal",
+      "Renvoie true si un élément a été retiré. Pour retirer un Integer par sa valeur, passez un objet Integer.",
+      ""
+    ],
+    "java.ArrayList.subList(int,int)": [
+      "Obtenir une vue d’une portion de la liste",
+      "Exclut l’indice de fin. Les changements via la vue modifient l’original. Évitez de modifier la structure de la liste d’origine en dehors de la vue.",
+      ""
+    ],
+    "java.ArrayList.sort(java.util.Comparator)": [
+      "Trier une liste à l’aide d’un comparateur",
+      "Trie sur place en préservant l’ordre des éléments égaux. Un comparateur null utilise l’ordre naturel.",
+      ""
+    ],
+    "java.ArrayList.getFirst()": [
+      "Lire le premier élément",
+      "Disponible depuis Java 21. Une liste vide lève NoSuchElementException.",
+      ""
+    ],
+    "java.ArrayList.getLast()": [
+      "Lire le dernier élément",
+      "Disponible depuis Java 21. Une liste vide lève NoSuchElementException.",
+      ""
+    ],
+    "java.ArrayList.removeIf(java.util.function.Predicate)": [
+      "Retirer les éléments qui remplissent une condition",
+      "Retire les éléments pour lesquels le prédicat renvoie true. La valeur de retour indique si la liste a changé.",
+      ""
+    ],
+    "java.HashMap.get(java.lang.Object)": [
+      "Lire une valeur par sa clé",
+      "Renvoie null pour une clé absente ou associée à null. Utilisez containsKey pour distinguer les deux cas.",
+      ""
+    ],
+    "java.HashMap.put(K,V)": [
+      "Ajouter ou remplacer une valeur",
+      "Remplace l’association précédente de la même clé. Renvoie l’ancienne valeur ou null.",
+      ""
+    ],
+    "java.HashMap.getOrDefault(java.lang.Object,V)": [
+      "Lire une valeur avec une valeur de secours",
+      "Utilise la valeur par défaut uniquement si la clé est absente. Une clé associée à null renvoie null.",
+      ""
+    ],
+    "java.HashMap.putIfAbsent(K,V)": [
+      "Stocker une valeur si la clé est absente",
+      "Une association à null autorise aussi l’insertion. Une valeur non nulle reste en place et est renvoyée.",
+      ""
+    ],
+    "java.HashMap.containsKey(java.lang.Object)": [
+      "Vérifier la présence d’une clé",
+      "Teste la présence de la clé indépendamment de la valeur stockée.",
+      ""
+    ],
+    "java.HashMap.remove(java.lang.Object)": [
+      "Retirer une association par sa clé",
+      "Renvoie l’ancienne valeur. Une clé absente ou précédemment associée à null fait renvoyer null.",
+      ""
+    ],
+    "java.HashMap.computeIfAbsent(K,java.util.function.Function)": [
+      "Calculer une valeur si la clé est absente",
+      "Appelle la fonction si la clé est absente ou associée à null. Un résultat null ne crée pas d’association.",
+      ""
+    ],
+    "java.HashMap.merge(K,V,java.util.function.BiFunction)": [
+      "Ajouter ou combiner une valeur",
+      "Stocke la valeur fournie en l’absence d’ancienne valeur non nulle. Sinon, appelle la fonction de fusion, dont un résultat null supprime l’entrée.",
+      ""
+    ],
+    "java.HashMap.entrySet()": [
+      "Obtenir une vue des entrées clé-valeur",
+      "Cette vue repose sur la table de correspondance. HashMap ne garantit aucun ordre d’itération.",
+      ""
+    ],
+    "java.HashSet.add(E)": [
+      "Ajouter un élément unique",
+      "Renvoie true uniquement si un nouvel élément a été ajouté. HashSet accepte un élément null.",
+      ""
+    ],
+    "java.HashSet.contains(java.lang.Object)": [
+      "Vérifier si un ensemble contient un élément",
+      "Teste l’appartenance par égalité. Pour les classes personnalisées, gardez equals et hashCode cohérents.",
+      ""
+    ],
+    "java.HashSet.remove(java.lang.Object)": [
+      "Retirer un élément de l’ensemble",
+      "Renvoie true si l’élément était présent et a été retiré.",
+      ""
+    ],
+    "java.HashSet.size()": [
+      "Compter les éléments de l’ensemble",
+      "Renvoie le nombre d’éléments uniques. L’ordre d’itération n’est pas spécifié.",
+      ""
+    ],
+    "java.HashSet.clear()": [
+      "Retirer tous les éléments de l’ensemble",
+      "Modifie l’ensemble original. isEmpty renvoie ensuite true.",
+      ""
+    ]
+  }
+}

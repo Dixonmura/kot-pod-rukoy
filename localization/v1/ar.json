@@ -1,0 +1,903 @@
+{
+  "schema": 1,
+  "language": "ar",
+  "interface": {
+    "{count} cards": "عدد البطاقات: {count}",
+    "{type} methods": "توابع {type}",
+    "A method card ID is duplicated.": "معرّف بطاقة التابع مكرر.",
+    "About {size} KiB": "نحو {size} KiB",
+    "About {size} KiB for the interface and method cards.": "نحو {size} KiB للواجهة وبطاقات التوابع.",
+    "Accent color": "اللون المميّز",
+    "Add": "إضافة",
+    "Add to favorites": "إضافة إلى المفضلة",
+    "All classes": "كل الأصناف",
+    "All downloaded libraries": "كل المكتبات المُنزّلة",
+    "All languages": "كل لغات البرمجة",
+    "An archived file is damaged.": "أحد الملفات في الأرشيف تالف.",
+    "Android could not open the APK installer.": "تعذّر على Android فتح مثبّت APK.",
+    "Android permission": "إذن التثبيت في Android",
+    "Android requires permission to install from this app. Grant permission, then return and tap Install.": "اسمح بالتثبيت من هذا التطبيق في إعدادات Android، ثم عُد واضغط على «تثبيت».",
+    "Appearance": "المظهر",
+    "Archive on the website": "الأرشيف على الموقع",
+    "Blue": "أزرق",
+    "Bookmark a method from its details": "أضف التابع إلى المفضلة من صفحة تفاصيله",
+    "Bottom": "أسفل",
+    "Built in": "مدمج",
+    "C language and standard library · DevDocs": "لغة C والمكتبة القياسية · DevDocs",
+    "C# language specification · v8 edition": "مواصفات لغة C# · الإصدار 8",
+    "C++ language and standard library · DevDocs": "لغة C++ والمكتبة القياسية · DevDocs",
+    "Cancel": "إلغاء",
+    "Check for updates": "التحقق من التحديثات",
+    "Check the connection and available device space.": "تحقق من الاتصال والمساحة المتوفرة على الجهاز.",
+    "Checks published versions on GitHub.": "يتحقق من الإصدارات المنشورة على GitHub.",
+    "Class": "صنف",
+    "Classes": "الأصناف",
+    "Clear search": "مسح البحث",
+    "Code from another device": "رمز من جهاز آخر",
+    "Collapse search": "طيّ البحث",
+    "Confirm installation in Android to finish.": "أكّد التثبيت في Android لإكماله.",
+    "Copied": "تم النسخ",
+    "Copy example": "نسخ المثال",
+    "Copy favorites": "نسخ المفضلة",
+    "Copy link": "نسخ الرابط",
+    "Copy method card": "نسخ بطاقة التابع",
+    "Copy output": "نسخ الناتج",
+    "Copy transfer code": "نسخ رمز النقل",
+    "Could not change the language pack. Try again.": "تعذّر تغيير حزمة اللغة. حاول مجددًا.",
+    "Could not check releases. Check the GitHub connection.": "تعذّر التحقق من الإصدارات. تحقق من الاتصال بـ GitHub.",
+    "Could not copy": "تعذّر النسخ",
+    "Could not determine the app version.": "تعذّر تحديد إصدار التطبيق.",
+    "Could not download the update. Check the connection and free space.": "تعذّر تنزيل التحديث. تحقق من الاتصال والمساحة المتوفرة.",
+    "Could not open library storage.": "تعذّر فتح مساحة تخزين المكتبات.",
+    "Could not open the browser": "تعذّر فتح المتصفح",
+    "Could not open the reference": "تعذّر فتح المرجع",
+    "Could not open the system installer.": "تعذّر فتح مثبّت النظام.",
+    "Could not read the archive contents.": "تعذّرت قراءة محتويات الأرشيف.",
+    "Could not read the index. Retry": "تعذّرت قراءة الفهرس. حاول مجددًا",
+    "Could not read the OpenJDK package.": "تعذّرت قراءة حزمة OpenJDK.",
+    "Could not read the page": "تعذّرت قراءة الصفحة",
+    "Could not save the appearance settings": "تعذّر حفظ إعدادات المظهر",
+    "Could not save the changes": "تعذّر حفظ التغييرات",
+    "Could not save the reference settings.": "تعذّر حفظ إعدادات المرجع.",
+    "Day": "نهار",
+    "Documentation language": "لغة التوثيق",
+    "Documentation on the website": "التوثيق على الموقع",
+    "Download": "تنزيل",
+    "Download {language}": "تنزيل {language}",
+    "Download {language} documentation?": "تنزيل توثيق {language}؟",
+    "Download {language}?": "تنزيل {language}؟",
+    "Download a library to read and search it on this device without internet access.": "نزّل مكتبة لقراءتها والبحث فيها على هذا الجهاز بدون اتصال بالإنترنت.",
+    "Download size {size}.": "حجم التنزيل {size}.",
+    "Download version {version}?": "تنزيل الإصدار {version}؟",
+    "Downloading…": "جارٍ التنزيل…",
+    "Evening": "مساء",
+    "Example": "مثال",
+    "Favorites": "المفضلة",
+    "Favorites updated": "تم تحديث المفضلة",
+    "Full page": "الصفحة كاملة",
+    "Function": "دالة",
+    "GitHub rejected the request (HTTP 403). Open GitHub releases or try another network.": "رفض GitHub الطلب (HTTP 403). افتح إصدارات GitHub أو جرّب شبكة أخرى.",
+    "GitHub returned an unknown release format.": "أعاد GitHub تنسيق إصدار غير معروف.",
+    "GitHub temporarily limited requests. Try again later or open GitHub releases.": "قيّد GitHub الطلبات مؤقتًا. حاول لاحقًا أو افتح إصدارات GitHub.",
+    "GNU Bash manual · DevDocs": "دليل GNU Bash · DevDocs",
+    "Go guide and standard library · DevDocs": "دليل Go والمكتبة القياسية · DevDocs",
+    "HTML ZIP archive": "أرشيف HTML بصيغة ZIP",
+    "If this language is active, the app will switch that setting to English.": "إذا كانت هذه اللغة مستخدمة، سيعود الإعداد المرتبط بها إلى الإنجليزية.",
+    "Import transfer code": "استيراد رمز النقل",
+    "Import ZIP": "استيراد ZIP",
+    "Install": "تثبيت",
+    "Install the {language} archive?": "تثبيت أرشيف {language}؟",
+    "Install version {version}?": "تثبيت الإصدار {version}؟",
+    "Installation is unavailable on this platform.": "التثبيت غير متاح على هذه المنصة.",
+    "Installed · {size}": "مثبّت · {size}",
+    "Installed · {size} KiB": "مثبّت · {size} KiB",
+    "Installed version {version}": "الإصدار المثبّت {version}",
+    "Interface language": "لغة الواجهة",
+    "Invalid documentation path.": "مسار التوثيق غير صالح.",
+    "Kotlin guide and API · DevDocs": "دليل Kotlin وواجهته البرمجية · DevDocs",
+    "Language": "اللغة",
+    "Languages": "اللغات",
+    "Later": "لاحقًا",
+    "Lavender": "خزامي",
+    "Library search": "البحث في المكتبات",
+    "MDN CSS reference · DevDocs": "مرجع CSS من MDN · DevDocs",
+    "MDN HTML reference · DevDocs": "مرجع HTML من MDN · DevDocs",
+    "MDN JavaScript reference · DevDocs": "مرجع JavaScript من MDN · DevDocs",
+    "Method details": "تفاصيل التابع",
+    "Method, class, or section": "تابع أو صنف أو قسم",
+    "Method, class, or task": "تابع أو صنف أو مهمة",
+    "Methods": "التوابع",
+    "Mint": "نعناعي",
+    "Module": "وحدة",
+    "Needs ≈ {size} MiB": "يتطلب نحو {size} MiB",
+    "Night": "ليل",
+    "No matches in the downloaded libraries": "لا توجد نتائج في المكتبات المُنزّلة",
+    "No methods match these filters": "لا توجد توابع تطابق عوامل التصفية",
+    "No newer build is available for this device.": "لا يتوفر إصدار أحدث لهذا الجهاز.",
+    "Official book The Swift Programming Language": "كتاب The Swift Programming Language الرسمي",
+    "Official documentation": "التوثيق الرسمي",
+    "Offline": "دون اتصال",
+    "Offline libraries": "المكتبات المتاحة دون اتصال",
+    "On demand": "عند الطلب",
+    "Open GitHub releases": "فتح إصدارات GitHub",
+    "Open search": "فتح البحث",
+    "OpenJDK 21 API reference from Debian": "مرجع واجهة OpenJDK 21 من Debian",
+    "Output": "الناتج",
+    "Package": "حزمة",
+    "Paste the code copied from the app.": "الصق الرمز المنسوخ من التطبيق.",
+    "Peach": "خوخي",
+    "PHP guide and reference · DevDocs": "دليل PHP ومرجعها · DevDocs",
+    "PostgreSQL guide with SQL commands · DevDocs": "دليل PostgreSQL وأوامر SQL · DevDocs",
+    "PowerShell commands and modules · DevDocs": "أوامر PowerShell ووحداته · DevDocs",
+    "Pre-release": "إصدار تمهيدي",
+    "Preparing documents…": "جارٍ إعداد المستندات…",
+    "Python guide and standard library": "دليل Python والمكتبة القياسية",
+    "Read offline": "قراءة دون اتصال",
+    "Reference": "المرجع",
+    "Remove": "إزالة",
+    "Remove {language}": "إزالة {language}",
+    "Remove {language}?": "إزالة {language}؟",
+    "Remove from favorites": "إزالة من المفضلة",
+    "Remove the {language} library?": "إزالة مكتبة {language}؟",
+    "Removing…": "جارٍ الإزالة…",
+    "Results": "النتائج",
+    "Retry": "إعادة المحاولة",
+    "Ruby language and standard library · DevDocs": "لغة Ruby والمكتبة القياسية · DevDocs",
+    "Rust reference and standard library · DevDocs": "مرجع Rust والمكتبة القياسية · DevDocs",
+    "Search": "بحث",
+    "Search all languages and classes": "البحث في كل لغات البرمجة والأصناف",
+    "Search layout": "موضع البحث",
+    "Search libraries": "البحث في المكتبات",
+    "Search offline libraries": "البحث في مكتبات دون اتصال",
+    "Section": "قسم",
+    "Select a method from the list": "اختر تابعًا من القائمة",
+    "Settings": "الإعدادات",
+    "Some cards from this code are missing from the reference.": "بعض البطاقات في هذا الرمز غير موجودة في المرجع.",
+    "Table of contents": "جدول المحتويات",
+    "The APK build number must exceed the installed one.": "يجب أن يكون رقم بناء APK أكبر من رقم الإصدار المثبّت.",
+    "The APK signature differs from the installed version.": "توقيع APK مختلف عن توقيع الإصدار المثبّت.",
+    "The app did not recognize the transfer format.": "لم يتعرف التطبيق على تنسيق النقل.",
+    "The app will close and Windows Installer will open.": "سيُغلق التطبيق ويُفتح Windows Installer.",
+    "The archive contains invalid files.": "يحتوي الأرشيف على ملفات غير صالحة.",
+    "The archive does not contain the required documentation version.": "لا يحتوي الأرشيف على إصدار التوثيق المطلوب.",
+    "The archive is too large.": "الأرشيف كبير جدًا.",
+    "The download had too many redirects.": "حدثت عمليات إعادة توجيه كثيرة أثناء التنزيل.",
+    "The download is about {archive} MiB. Installation needs about {space} MiB free.": "حجم التنزيل نحو {archive} MiB. يتطلب التثبيت نحو {space} MiB من المساحة الحرة.",
+    "The download link is unsupported.": "رابط التنزيل غير مدعوم.",
+    "The downloaded documentation will be removed from this device.": "سيُحذف التوثيق المُنزّل من هذا الجهاز.",
+    "The file checksum did not match.": "المجموع الاختباري للملف غير مطابق.",
+    "The file download is incomplete.": "تنزيل الملف غير مكتمل.",
+    "The file size differs from the expected size.": "حجم الملف مختلف عن الحجم المتوقع.",
+    "The GitHub reply did not contain the release feed.": "رد GitHub لم يتضمن موجز الإصدارات.",
+    "The language pack contains an invalid label.": "تحتوي حزمة اللغة على تسمية غير صالحة.",
+    "The language pack contains an invalid method.": "تحتوي حزمة اللغة على تابع غير صالح.",
+    "The language pack could not be read.": "تعذّرت قراءة حزمة اللغة.",
+    "The OpenJDK package has no HTML archive.": "لا تحتوي حزمة OpenJDK على أرشيف HTML.",
+    "The Python index is damaged.": "فهرس Python تالف.",
+    "The selected documentation index is missing from the archive.": "فهرس التوثيق المحدد غير موجود في الأرشيف.",
+    "The server response is too large.": "رد الخادم كبير جدًا.",
+    "The server returned HTTP {status}.": "رد الخادم بالرمز HTTP {status}.",
+    "The size will appear when the download starts.": "سيظهر الحجم عند بدء التنزيل.",
+    "The system installer is open.": "تم فتح مثبّت النظام.",
+    "The transfer code is too long.": "رمز النقل طويل جدًا.",
+    "Theme": "السمة",
+    "This APK is for a different app package.": "ملف APK هذا يخص حزمة تطبيق أخرى.",
+    "This page is missing from the downloaded library": "هذه الصفحة غير موجودة في المكتبة المُنزّلة",
+    "This page is missing from the package": "هذه الصفحة غير موجودة في الحزمة",
+    "Top": "أعلى",
+    "Transfer between devices": "النقل بين الأجهزة",
+    "Transfer code copied": "تم نسخ رمز النقل",
+    "Transfer favorites": "نقل المفضلة",
+    "Type · {package}": "نوع · {package}",
+    "Types": "الأنواع",
+    "TypeScript guide and reference · DevDocs": "دليل TypeScript ومرجعها · DevDocs",
+    "Updates": "التحديثات",
+    "Updates are available on Android and Windows.": "التحديثات متاحة على Android وWindows.",
+    "Version {version}": "الإصدار {version}",
+    "Wait for the library operation to finish.": "انتظر حتى تنتهي عملية المكتبة.",
+    "Wait for the offline library operation to finish.": "انتظر حتى تنتهي عملية المكتبة المتاحة دون اتصال.",
+    "Short explanation · {language}": "شرح مختصر · {language}"
+  },
+  "methods": {
+    "py.str.split": [
+      "تقسيم سلسلة نصية إلى أجزاء",
+      "عند إغفال sep تُعدّ كل مجموعة متتالية من المحارف البيضاء فاصلًا واحدًا. قد ينتج عن sep الصريح أجزاء فارغة. الفاصل الفارغ يطلق ValueError.",
+      ""
+    ],
+    "py.str.strip": [
+      "إزالة محارف من الطرفين",
+      "يزيل المحارف البيضاء افتراضيًا. يحدد chars محارف منفردة تُزال من الطرفين بصورة متكررة.",
+      ""
+    ],
+    "py.str.replace": [
+      "استبدال سلسلة فرعية",
+      "يعيد سلسلة جديدة. إذا كان count غير سالب، يقتصر الاستبدال على أول التطابقات من اليسار.",
+      ""
+    ],
+    "py.str.startswith": [
+      "التحقق من بداية السلسلة",
+      "يقبل prefix سلسلة أو صفًا من السلاسل. يحدد start وend النطاق كما في التقطيع.",
+      ""
+    ],
+    "py.str.endswith": [
+      "التحقق من نهاية السلسلة",
+      "يكفي أن تتطابق أي لاحقة في الصف. يحدد start وend الجزء المفحوص.",
+      ""
+    ],
+    "py.str.join": [
+      "وصل السلاسل بفاصل",
+      "السلسلة التي تستدعي التابع هي الفاصل. يجب أن يكون كل عنصر في iterable سلسلة وإلا يُطلق TypeError.",
+      ""
+    ],
+    "py.str.find": [
+      "إيجاد أول تطابق لسلسلة فرعية",
+      "يعيد الفهرس في السلسلة الأصلية أو -1 إذا لم يجد تطابقًا.",
+      ""
+    ],
+    "py.str.rfind": [
+      "إيجاد آخر تطابق لسلسلة فرعية",
+      "يعيد فهرس آخر تطابق من اليمين أو -1. يحدد start وend نطاق البحث كما في التقطيع.",
+      ""
+    ],
+    "py.str.index": [
+      "إيجاد فهرس سلسلة فرعية",
+      "يجد أول تطابق كما في find ويطلق ValueError إذا لم يجده.",
+      ""
+    ],
+    "py.str.rindex": [
+      "إيجاد آخر فهرس لسلسلة فرعية",
+      "يجد آخر تطابق من اليمين كما في rfind ويطلق ValueError إذا لم يجده.",
+      ""
+    ],
+    "py.str.count": [
+      "عدّ تطابقات سلسلة فرعية",
+      "لا تتداخل التطابقات. عدد تطابقات السلسلة الفارغة يساوي طول الجزء المحدد زائد واحد.",
+      ""
+    ],
+    "py.str.rsplit": [
+      "تقسيم سلسلة من اليمين",
+      "عند تحديد maxsplit تُختار مواضع الفواصل بدءًا من اليمين. تحتفظ الأجزاء بترتيبها الأصلي.",
+      ""
+    ],
+    "py.str.splitlines": [
+      "تقسيم النص إلى أسطر",
+      "يتعرف على عدة نهايات أسطر منها CRLF. استخدم keepends=True للاحتفاظ بها.",
+      ""
+    ],
+    "py.str.partition": [
+      "التقسيم عند أول فاصل",
+      "يعيد النص قبل الفاصل ثم الفاصل ثم النص بعده. إذا غاب الفاصل، يعيد السلسلة الأصلية ثم سلسلتين فارغتين.",
+      ""
+    ],
+    "py.str.rpartition": [
+      "التقسيم عند آخر فاصل",
+      "يعيد النص قبل الفاصل ثم الفاصل ثم النص بعده. إذا غاب الفاصل، يعيد سلسلتين فارغتين ثم السلسلة الأصلية.",
+      ""
+    ],
+    "py.str.removeprefix": [
+      "إزالة بادئة مطابقة حرفيًا",
+      "يحذف prefix مرة واحدة إذا بدأت السلسلة به.",
+      ""
+    ],
+    "py.str.removesuffix": [
+      "إزالة لاحقة مطابقة حرفيًا",
+      "يحذف اللاحقة غير الفارغة مرة واحدة إذا انتهت السلسلة بها.",
+      ""
+    ],
+    "py.str.lstrip": [
+      "إزالة محارف من اليسار",
+      "يزيل المحارف البيضاء في البداية افتراضيًا. يحدد chars محارف منفردة.",
+      ""
+    ],
+    "py.str.rstrip": [
+      "إزالة محارف من اليمين",
+      "يزيل المحارف البيضاء في النهاية افتراضيًا. لإزالة لاحقة بعينها استخدم removesuffix.",
+      ""
+    ],
+    "py.str.lower": [
+      "تحويل الحروف إلى الشكل الصغير",
+      "يتبع قواعد Unicode للحروف الصغيرة. استخدم casefold للمقارنة دون تمييز الشكل الكبير والصغير.",
+      ""
+    ],
+    "py.str.upper": [
+      "تحويل الحروف إلى الشكل الكبير",
+      "قد يعطي المحرف الواحد عدة محارف. مثلًا، تتحول ß إلى SS.",
+      ""
+    ],
+    "py.str.casefold": [
+      "تهيئة النص للمقارنة بغض النظر عن حالة الحروف",
+      "يطبّق قواعد طيّ حالة الحروف في Unicode، بحيث يمكن اعتبار ß وss متساويين.",
+      ""
+    ],
+    "py.str.capitalize": [
+      "تكبير الحرف الأول",
+      "يحوّل المحرف الأول إلى صيغة العنوان والباقي إلى الصيغة الصغيرة. تبقى السلسلة الفارغة فارغة.",
+      ""
+    ],
+    "py.str.title": [
+      "تكبير بدايات الكلمات",
+      "يكبّر أول حرف في كل مجموعة حروف. وقد تُعدّ الفاصلة العليا حدًا بين الكلمات.",
+      ""
+    ],
+    "py.str.swapcase": [
+      "عكس حالة الحروف",
+      "يحوّل الحروف الصغيرة إلى كبيرة والعكس. بعض تحويلات Unicode لا يمكن عكسها.",
+      ""
+    ],
+    "py.str.center": [
+      "توسيط سلسلة",
+      "يملأ الطرفين حتى width. تظل السلسلة كما هي إذا لم يتجاوز width طولها.",
+      ""
+    ],
+    "py.str.ljust": [
+      "محاذاة سلسلة إلى اليسار",
+      "يكرر محرف fillchar على اليمين حتى يبلغ النص العرض المطلوب.",
+      ""
+    ],
+    "py.str.rjust": [
+      "محاذاة سلسلة إلى اليمين",
+      "يكرر محرف fillchar على اليسار حتى يبلغ النص العرض المطلوب.",
+      ""
+    ],
+    "py.str.zfill": [
+      "ملء البداية بالأصفار",
+      "يضع الأصفار بعد علامة الجمع أو الطرح إن وُجدت في البداية. يشمل العرض العلامة.",
+      ""
+    ],
+    "py.str.expandtabs": [
+      "تحويل علامات الجدولة إلى مسافات",
+      "تنتقل كل علامة إلى موضع الجدولة التالي. يعيد السطر الجديد أو الرجوع إلى بداية السطر عدّ الأعمدة.",
+      ""
+    ],
+    "py.str.encode": [
+      "ترميز النص إلى بايتات",
+      "يعيد بايتات بالترميز المختار. في الوضع الصارم تؤدي المحارف غير المدعومة إلى خطأ في الترميز.",
+      ""
+    ],
+    "py.str.format": [
+      "تعبئة قالب تنسيق",
+      "تستخدم الحقول بين الأقواس المعقوفة وسائط موضعية أو مسماة. تكرار القوس يخرجه كمحرف حرفي.",
+      ""
+    ],
+    "py.str.format_map": [
+      "تعبئة قالب من تعيين",
+      "يستخدم التعيين مباشرة، بما في ذلك سلوكه عند غياب المفتاح.",
+      ""
+    ],
+    "py.str.maketrans": [
+      "إنشاء جدول لتحويل المحارف",
+      "يطابق محارف سلسلتين متساويتي الطول حسب مواضعها. تُحدد محارف السلسلة الثالثة للحذف.",
+      ""
+    ],
+    "py.str.translate": [
+      "تحويل المحارف بجدول",
+      "يبحث عن رموز المحارف في table. القيمة None تحذف المحرف، وعدم وجود المفتاح يبقيه.",
+      ""
+    ],
+    "py.str.isalnum": [
+      "التحقق من وجود حروف أو محارف رقمية فقط",
+      "يعيد True لنص غير فارغ لا يحتوي إلا على حروف أو محارف رقمية في Unicode.",
+      ""
+    ],
+    "py.str.isalpha": [
+      "التحقق من أن النص حروف فقط",
+      "يتطلب محرفًا واحدًا على الأقل. تحدد فئات Unicode المحارف التي تُعد حروفًا.",
+      ""
+    ],
+    "py.str.isascii": [
+      "التحقق من أن المحارف من ASCII",
+      "يعيد True للسلسلة الفارغة أو التي لا تحوي إلا محارف من U+0000 إلى U+007F.",
+      ""
+    ],
+    "py.str.isdecimal": [
+      "التحقق من الأرقام العشرية",
+      "يقبل فئة Unicode Nd. لا يقبل سلسلة فارغة أو إشارة أو فاصلًا عشريًا.",
+      ""
+    ],
+    "py.str.isdigit": [
+      "التحقق من الأرقام",
+      "يقبل الأرقام العشرية وبعض أرقام Unicode الأخرى، ومنها الأرقام العلوية.",
+      ""
+    ],
+    "py.str.isnumeric": [
+      "التحقق من المحارف العددية",
+      "يشمل الأرقام العشرية والمحارف العددية الأخرى في Unicode مثل ½.",
+      ""
+    ],
+    "py.str.isidentifier": [
+      "التحقق من صيغة معرّف Python",
+      "يفحص صلاحية صيغة النص كمعرّف. استخدم keyword.iskeyword لفحص الكلمات المحجوزة.",
+      ""
+    ],
+    "py.str.islower": [
+      "التحقق من أن الحروف صغيرة",
+      "يلزم وجود محرف واحد على الأقل له حالة حروف، وأن تكون كل المحارف من هذا النوع صغيرة.",
+      ""
+    ],
+    "py.str.isupper": [
+      "التحقق من أن الحروف كبيرة",
+      "يلزم وجود محرف واحد على الأقل له حالة حروف، وأن تكون جميع تلك المحارف كبيرة.",
+      ""
+    ],
+    "py.str.istitle": [
+      "التحقق من حالة العنوان",
+      "يلزم محرف له حالة حروف. تبدأ كل مجموعة بحرف كبير وتستمر بحروف صغيرة.",
+      ""
+    ],
+    "py.str.isspace": [
+      "التحقق من أن النص محارف بيضاء فقط",
+      "تُعد المسافات وعلامات الجدولة والأسطر الجديدة محارف بيضاء. السلسلة الفارغة تعيد False.",
+      ""
+    ],
+    "py.str.isprintable": [
+      "التحقق من قابلية محارف النص للطباعة",
+      "يتبع قواعد Unicode في repr. يقبل السلسلة الفارغة والمسافة العادية، ولا يقبل الجدولة أو نهاية السطر.",
+      ""
+    ],
+    "py.list.append": [
+      "إلحاق عنصر واحد",
+      "يضيف x بوصفه عنصرًا واحدًا، ويغيّر القائمة، ويعيد None.",
+      ""
+    ],
+    "py.list.extend": [
+      "إلحاق عناصر كائن قابل للتكرار",
+      "يضيف عناصر الكائن فرادى إلى القائمة الموجودة.",
+      ""
+    ],
+    "py.list.insert": [
+      "إدراج عنصر قبل فهرس",
+      "يزيح العناصر بدءًا من الفهرس إلى اليمين ويعيد None.",
+      ""
+    ],
+    "py.list.remove": [
+      "إزالة أول عنصر مساوٍ",
+      "يقارن العناصر بحسب المساواة. إذا غاب x، يطلق ValueError.",
+      ""
+    ],
+    "py.list.pop": [
+      "حذف عنصر باستخدام فهرسه وإعادته",
+      "يحذف آخر عنصر افتراضيًا. تُطلق القائمة الفارغة أو الفهرس غير الصالح IndexError.",
+      ""
+    ],
+    "py.list.clear": [
+      "إفراغ قائمة",
+      "يحذف كل العناصر من القائمة الأصلية، فتتأثر أيضًا المراجع الأخرى إليها.",
+      ""
+    ],
+    "py.list.index": [
+      "إيجاد فهرس أول تطابق",
+      "يعيد الفهرس في القائمة الأصلية. إذا غابت القيمة، يطلق ValueError.",
+      ""
+    ],
+    "py.list.count": [
+      "عدّ العناصر المتساوية",
+      "يعيد عدد العناصر المساوية لـ x.",
+      ""
+    ],
+    "py.list.sort": [
+      "ترتيب قائمة في مكانها",
+      "يحافظ الترتيب على ترتيب العناصر المتساوية. يحسب key مفتاحًا لكل عنصر. يعدّل التابع القائمة ويعيد None.",
+      ""
+    ],
+    "py.list.reverse": [
+      "عكس ترتيب قائمة في مكانها",
+      "يعكس ترتيب العناصر في القائمة نفسها ويعيد None.",
+      ""
+    ],
+    "py.list.copy": [
+      "عمل نسخة سطحية من قائمة",
+      "ينشئ قائمة خارجية جديدة. قد تبقى الكائنات القابلة للتغيير بداخلها مشتركة.",
+      ""
+    ],
+    "py.dict.get": [
+      "جلب قيمة مع دعم قيمة افتراضية",
+      "يعيد default إذا غاب المفتاح. إذا كان المفتاح موجودًا وقيمته None، يعيد None.",
+      ""
+    ],
+    "py.dict.setdefault": [
+      "جلب قيمة أو تسجيل الافتراضية",
+      "يضيف المفتاح الغائب بالقيمة default ويعيدها. يبقي القيمة الموجودة كما هي.",
+      ""
+    ],
+    "py.dict.update": [
+      "تحديث قاموس من مصدر آخر",
+      "يقبل التعيينات وأزواج المفتاح والقيمة والوسائط المسماة. تحل القيم الواردة محل القيم الحالية للمفاتيح نفسها.",
+      ""
+    ],
+    "py.dict.pop": [
+      "حذف مفتاح وإعادة قيمته",
+      "إذا غاب المفتاح يعيد القيمة الافتراضية المعطاة. يطلق KeyError عند غياب المفتاح دون قيمة افتراضية.",
+      ""
+    ],
+    "py.dict.popitem": [
+      "حذف المدخل المضاف أخيرًا",
+      "يعيد صفًا من المفتاح والقيمة وفق مبدأ الداخل أخيرًا يخرج أولًا. القاموس الفارغ يطلق KeyError.",
+      ""
+    ],
+    "py.dict.keys": [
+      "الحصول على عرض للمفاتيح",
+      "يعكس العرض تغييرات القاموس ويجتاز المفاتيح بترتيب إدراجها.",
+      ""
+    ],
+    "py.dict.values": [
+      "الحصول على عرض للقيم",
+      "تتبع القيم ترتيب إدراج المفاتيح. يعكس العرض التغييرات اللاحقة.",
+      ""
+    ],
+    "py.dict.items": [
+      "الحصول على عرض لأزواج المفتاح والقيمة",
+      "يعطي التكرار صفوفًا من الأزواج. يعكس العرض تغييرات القاموس.",
+      ""
+    ],
+    "py.dict.copy": [
+      "عمل نسخة سطحية من قاموس",
+      "يمكن أن تكون مدخلات النسخة مستقلة مع بقاء القيم الموجودة القابلة للتغيير مشتركة.",
+      ""
+    ],
+    "py.dict.clear": [
+      "إفراغ قاموس",
+      "يفرغ القاموس الأصلي، وتصبح عروض المفاتيح والقيم الموجودة فارغة أيضًا.",
+      ""
+    ],
+    "py.dict.fromkeys": [
+      "إنشاء قاموس من مفاتيح",
+      "تشترك كل المفاتيح في كائن قيمة واحد. استخدم تعبير الاستيعاب لإنشاء قيم قابلة للتغيير مستقلة.",
+      ""
+    ],
+    "py.set.add": [
+      "إضافة عنصر إلى مجموعة",
+      "القيمة المساوية لا تُضاف مرة أخرى. يجب أن تكون العناصر قابلة للتجزئة.",
+      ""
+    ],
+    "py.set.remove": [
+      "إزالة عنصر موجود من مجموعة",
+      "يطلق KeyError إذا لم يكن العنصر موجودًا. استخدم discard لتجاهل العنصر الغائب.",
+      ""
+    ],
+    "py.set.discard": [
+      "إزالة عنصر من مجموعة إن وُجد",
+      "إذا لم يوجد العنصر، لا تتغير المجموعة.",
+      ""
+    ],
+    "py.set.union": [
+      "حساب اتحاد المجموعات",
+      "يعيد مجموعة جديدة تضم عناصر المجموعة الأصلية وجميع الكائنات القابلة للتكرار المعطاة.",
+      ""
+    ],
+    "py.set.intersection": [
+      "حساب تقاطع المجموعات",
+      "يعيد مجموعة جديدة تضم العناصر المشتركة بين المجموعة الأصلية وكل الكائنات القابلة للتكرار المعطاة.",
+      ""
+    ],
+    "py.set.difference": [
+      "حساب فرق المجموعات",
+      "يبقي فقط عناصر المجموعة الأصلية التي لا تظهر في أي من الكائنات القابلة للتكرار المعطاة.",
+      ""
+    ],
+    "py.set.symmetric_difference": [
+      "حساب الفرق المتماثل للمجموعات",
+      "يبقي العناصر التي تنتمي إلى طرف واحد بالضبط.",
+      ""
+    ],
+    "py.set.isdisjoint": [
+      "التحقق من عدم تقاطع مجموعتين",
+      "يعيد True عندما يكون التقاطع مع other فارغًا.",
+      ""
+    ],
+    "py.set.issubset": [
+      "التحقق من أن المجموعة جزئية",
+      "يعيد True إذا وُجدت كل عناصر المجموعة في other. المجموعتان المتساويتان تحققان الشرط.",
+      ""
+    ],
+    "py.set.issuperset": [
+      "التحقق من أن المجموعة تشمل أخرى",
+      "يعيد True إذا احتوت المجموعة كل عناصر other. المجموعتان المتساويتان تحققان الشرط.",
+      ""
+    ],
+    "py.set.copy": [
+      "عمل نسخة سطحية من مجموعة",
+      "يعيد مجموعة جديدة. إضافة عنصر إلى النسخة أو حذفه منها لا يغير الأصل.",
+      ""
+    ],
+    "py.set.pop": [
+      "إزالة عنصر عشوائي الاختيار وإعادته",
+      "ترتيب الاختيار غير محدد. المجموعة الفارغة تطلق KeyError.",
+      ""
+    ],
+    "py.set.clear": [
+      "إفراغ مجموعة",
+      "يزيل كل العناصر من المجموعة القابلة للتغيير ويعيد None.",
+      ""
+    ],
+    "py.set.update": [
+      "إضافة عناصر إلى المجموعة الحالية",
+      "يعدّل المجموعة لتشمل عناصر جميع الكائنات القابلة للتكرار المعطاة.",
+      ""
+    ],
+    "py.set.intersection_update": [
+      "الإبقاء على العناصر المشتركة فقط",
+      "يعدّل المجموعة بحيث تبقى العناصر الموجودة في كل الكائنات القابلة للتكرار المعطاة.",
+      ""
+    ],
+    "py.set.difference_update": [
+      "إزالة العناصر الموجودة في مجموعات أخرى",
+      "يعدّل المجموعة بحذف العناصر الموجودة في أي من الكائنات القابلة للتكرار المعطاة.",
+      ""
+    ],
+    "py.set.symmetric_difference_update": [
+      "استبدال المجموعة بفرقها المتماثل",
+      "يعدّل المجموعة لتشمل العناصر الموجودة في طرف واحد بالضبط.",
+      ""
+    ],
+    "py.tuple.count": [
+      "عدّ العناصر المتساوية في صف",
+      "يحسب عدد عناصر الصف المساوية لـ x.",
+      ""
+    ],
+    "py.tuple.index": [
+      "إيجاد أول تطابق في صف",
+      "يعيد فهرسًا محسوبًا من بداية الصف الأصلي. إذا غابت القيمة، يطلق ValueError.",
+      ""
+    ],
+    "java.String.split(java.lang.String)": [
+      "تقسيم سلسلة باستخدام تعبير نمطي",
+      "الفاصل تعبير نمطي. تتجاهل هذه الصيغة المحمّلة السلاسل الفارغة في النهاية.",
+      ""
+    ],
+    "java.String.split(java.lang.String,int)": [
+      "تقسيم سلسلة بعدد أجزاء محدود",
+      "تحد القيمة الموجبة لـ limit من عدد الأجزاء. أما القيمة السالبة فتحفظ العناصر الفارغة النهائية.",
+      ""
+    ],
+    "java.String.strip()": [
+      "إزالة المحارف البيضاء من الطرفين",
+      "يستخدم Character.isWhitespace. يعيد السلسلة دون تغيير إذا لم يحتاج أي طرف إلى قص.",
+      ""
+    ],
+    "java.String.trim()": [
+      "إزالة المحارف حتى U+0020 من الطرفين",
+      "يحذف من الطرفين المحارف التي لا تتجاوز قيمتها U+0020. لقواعد Character.isWhitespace استخدم strip.",
+      ""
+    ],
+    "java.String.replace(java.lang.CharSequence,java.lang.CharSequence)": [
+      "استبدال سلاسل فرعية حرفية",
+      "يتعامل مع الهدف والبديل كنصين حرفيين ويفحص من اليسار إلى اليمين دون تداخل.",
+      ""
+    ],
+    "java.String.replace(char,char)": [
+      "استبدال كل تكرارات محرف char",
+      "يعمل على قيم char منفردة. كائنات String غير قابلة للتغيير.",
+      ""
+    ],
+    "java.String.replaceAll(java.lang.String,java.lang.String)": [
+      "استبدال تطابقات تعبير نمطي",
+      "يتبع التعبير قواعد Pattern. يستطيع نص البديل الإشارة إلى المجموعات الملتقطة بعلامة الدولار.",
+      ""
+    ],
+    "java.String.contains(java.lang.CharSequence)": [
+      "التحقق من وجود سلسلة فرعية حرفية",
+      "البحث حساس لحالة الحروف ويعامل الوسيط كنص حرفي.",
+      ""
+    ],
+    "java.String.substring(int)": [
+      "استخراج سلسلة فرعية من فهرس",
+      "يتضمن فهرس البداية، الذي يُقاس بوحدات ترميز UTF-16.",
+      ""
+    ],
+    "java.String.substring(int,int)": [
+      "استخراج سلسلة فرعية بين فهرسين",
+      "يشمل البداية ويستثني النهاية. الفهرسان المتساويان يعطيان سلسلة فارغة.",
+      ""
+    ],
+    "java.String.indexOf(java.lang.String)": [
+      "إيجاد أول تطابق لسلسلة فرعية",
+      "يعيد فهرسًا بوحدات ترميز UTF-16 أو -1 إن لم يوجد تطابق.",
+      ""
+    ],
+    "java.String.indexOf(java.lang.String,int)": [
+      "البحث عن سلسلة فرعية من موضع",
+      "يعيد الفهرس بالنسبة إلى السلسلة كاملة. يُعامل fromIndex السالب على أنه 0.",
+      ""
+    ],
+    "java.String.lastIndexOf(java.lang.String)": [
+      "إيجاد آخر تطابق لسلسلة فرعية",
+      "يبحث من اليمين ويعيد فهرس بداية التطابق أو -1 إذا غاب.",
+      ""
+    ],
+    "java.String.startsWith(java.lang.String)": [
+      "التحقق من بادئة السلسلة",
+      "يقارن المحارف من البداية. البادئة الفارغة تطابق جميع السلاسل.",
+      ""
+    ],
+    "java.String.endsWith(java.lang.String)": [
+      "التحقق من لاحقة السلسلة",
+      "يقارن المحارف في النهاية. اللاحقة الفارغة تطابق جميع السلاسل.",
+      ""
+    ],
+    "java.String.equals(java.lang.Object)": [
+      "مقارنة محتوى سلسلتين",
+      "تتساوى السلاسل إذا تطابق تسلسل محارفها. القيمة null وأنواع الكائنات الأخرى تعطي false.",
+      ""
+    ],
+    "java.String.equalsIgnoreCase(java.lang.String)": [
+      "مقارنة سلاسل دون تمييز حالة الحروف",
+      "يتجاهل الإعدادات المحلية ويشترط تساوي الطول حتى لو أمكن أن يصير محرف واحد محرفين عند تحويل حالته.",
+      ""
+    ],
+    "java.String.isBlank()": [
+      "التحقق من أن السلسلة فارغة أو محارف بيضاء فقط",
+      "يعيد true للسلسلة الفارغة أو عندما يحقق كل موضع ترميز قاعدة Character.isWhitespace.",
+      ""
+    ],
+    "java.String.isEmpty()": [
+      "التحقق من أن طول السلسلة صفر",
+      "المسافات ونهايات الأسطر تدخل في حساب الطول. السلسلة التي تحتويها ليست فارغة.",
+      ""
+    ],
+    "java.String.length()": [
+      "عدّ وحدات ترميز UTF-16",
+      "قد يشغل محرف Unicode تكميلي قيمتي char. استخدم codePointCount لعدّ نقاط الترميز.",
+      ""
+    ],
+    "java.String.charAt(int)": [
+      "جلب وحدة ترميز UTF-16 بالفهرس",
+      "يعيد char قد يكون نصف زوج بديل. الفهارس الصالحة من صفر إلى length() ناقص واحد.",
+      ""
+    ],
+    "java.String.lines()": [
+      "الحصول على تدفق لأسطر السلسلة",
+      "يتعرف على LF وCR وCRLF. لا ينتج عن محرف انتهاء السطر في النهاية سطر فارغ إضافي.",
+      ""
+    ],
+    "java.String.join(java.lang.CharSequence,java.lang.Iterable)": [
+      "وصل سلاسل باستخدام فاصل",
+      "يضع التابع الساكن delimiter بين العناصر. يتحول العنصر null إلى النص null.",
+      ""
+    ],
+    "java.String.repeat(int)": [
+      "تكرار سلسلة عددًا محددًا من المرات",
+      "الصفر ينتج سلسلة فارغة. العدد السالب يطلق IllegalArgumentException.",
+      ""
+    ],
+    "java.String.toLowerCase(java.util.Locale)": [
+      "التحويل إلى حروف صغيرة وفق إعدادات محلية",
+      "استخدم Locale.ROOT للمعرّفات المحايدة لغويًا. تختلف قواعد حالة الحروف بحسب اللغة.",
+      ""
+    ],
+    "java.String.toUpperCase(java.util.Locale)": [
+      "التحويل إلى حروف كبيرة وفق إعدادات محلية",
+      "قد يتغيّر عدد قيم char. مثلًا، تتحول ß إلى SS مع Locale.ROOT.",
+      ""
+    ],
+    "java.String.splitWithDelimiters(java.lang.String,int)": [
+      "تقسيم سلسلة مع الاحتفاظ بالفواصل",
+      "أُضيف في Java 21. تتناوب أجزاء النص والفواصل المطابقة في الناتج.",
+      ""
+    ],
+    "java.ArrayList.add(E)": [
+      "إلحاق عنصر بالقائمة",
+      "يعدّل ArrayList نفسها ويعيد true. يُسمح بالتكرار وبالقيمة null.",
+      ""
+    ],
+    "java.ArrayList.add(int,E)": [
+      "إدراج عنصر عند فهرس",
+      "يزيح العنصر الموجود عند الفهرس والعناصر اللاحقة. يسمح بالإدراج عند size().",
+      ""
+    ],
+    "java.ArrayList.get(int)": [
+      "قراءة عنصر باستخدام فهرسه",
+      "الفهارس الصالحة من صفر إلى size() ناقص واحد. يطلق IndexOutOfBoundsException خارج هذا النطاق.",
+      ""
+    ],
+    "java.ArrayList.set(int,E)": [
+      "استبدال عنصر وإعادة القيمة القديمة",
+      "لا يتغير الحجم. يعيد العنصر المخزّن سابقًا عند الفهرس.",
+      ""
+    ],
+    "java.ArrayList.remove(int)": [
+      "إزالة عنصر بواسطة فهرسه",
+      "يعيد العنصر المحذوف ويزيح العناصر التالية يسارًا. الوسيط int يختار هذه الصيغة المحمّلة مع ArrayList<Integer>.",
+      ""
+    ],
+    "java.ArrayList.remove(java.lang.Object)": [
+      "إزالة أول عنصر مساوٍ",
+      "يعيد true عند حذف تطابق. لحذف Integer بالقيمة مرّر كائن Integer.",
+      ""
+    ],
+    "java.ArrayList.subList(int,int)": [
+      "الحصول على عرض لنطاق من قائمة",
+      "لا يشمل فهرس النهاية. تظهر التغييرات عبر العرض في الأصل. تجنّب تغيير بنية القائمة الأصلية من خارج العرض.",
+      ""
+    ],
+    "java.ArrayList.sort(java.util.Comparator)": [
+      "ترتيب قائمة باستخدام مقارن",
+      "يرتب في المكان مع حفظ ترتيب العناصر المتساوية. المقارن null يستخدم الترتيب الطبيعي.",
+      ""
+    ],
+    "java.ArrayList.getFirst()": [
+      "جلب أول عنصر",
+      "متاح منذ Java 21. القائمة الفارغة تطلق NoSuchElementException.",
+      ""
+    ],
+    "java.ArrayList.getLast()": [
+      "جلب آخر عنصر",
+      "متاح منذ Java 21. القائمة الفارغة تطلق NoSuchElementException.",
+      ""
+    ],
+    "java.ArrayList.removeIf(java.util.function.Predicate)": [
+      "إزالة العناصر المطابقة لشرط",
+      "يحذف العناصر التي يعيد شرطها true. تدل القيمة المعادة على تغيّر القائمة.",
+      ""
+    ],
+    "java.HashMap.get(java.lang.Object)": [
+      "جلب قيمة بمفتاح",
+      "يعيد null إذا غاب المفتاح أو كان مرتبطًا بـ null. استخدم containsKey للتمييز بين الحالتين.",
+      ""
+    ],
+    "java.HashMap.put(K,V)": [
+      "إضافة قيمة أو استبدالها",
+      "يستبدل التعيين السابق للمفتاح نفسه. يعيد القيمة السابقة أو null.",
+      ""
+    ],
+    "java.HashMap.getOrDefault(java.lang.Object,V)": [
+      "جلب قيمة أو استخدام بديل",
+      "يستخدم البديل عند غياب المفتاح فقط. إذا كان المفتاح موجودًا وقيمته null، يعيد null.",
+      ""
+    ],
+    "java.HashMap.putIfAbsent(K,V)": [
+      "تخزين قيمة لمفتاح غائب",
+      "وجود قيمة null يسمح بالإدراج أيضًا. تبقى القيمة التي ليست null وتُعاد.",
+      ""
+    ],
+    "java.HashMap.containsKey(java.lang.Object)": [
+      "التحقق من وجود مفتاح",
+      "يختبر وجود المفتاح بصرف النظر عن القيمة المخزنة.",
+      ""
+    ],
+    "java.HashMap.remove(java.lang.Object)": [
+      "إزالة تعيين باستخدام مفتاح",
+      "يعيد القيمة السابقة. المفتاح الغائب والمفتاح ذو القيمة السابقة null كلاهما يعيدان null.",
+      ""
+    ],
+    "java.HashMap.computeIfAbsent(K,java.util.function.Function)": [
+      "حساب قيمة عند غياب المفتاح",
+      "يستدعي الدالة إذا غاب المفتاح أو ارتبط بـ null. النتيجة null لا تنشئ تعيينًا.",
+      ""
+    ],
+    "java.HashMap.merge(K,V,java.util.function.BiFunction)": [
+      "إضافة قيمة أو دمجها",
+      "يخزن القيمة المعطاة إن لم توجد قيمة قديمة غير null. وإلا يستدعي دالة الدمج، ويزيل المدخل إذا أعادت null.",
+      ""
+    ],
+    "java.HashMap.entrySet()": [
+      "الحصول على عرض للمدخلات",
+      "العرض مرتبط بالخريطة الأصلية. لا تضمن HashMap ترتيب التكرار.",
+      ""
+    ],
+    "java.HashSet.add(E)": [
+      "إضافة عنصر فريد",
+      "يعيد true فقط عند إضافة عنصر جديد. تسمح HashSet بعنصر null واحد.",
+      ""
+    ],
+    "java.HashSet.contains(java.lang.Object)": [
+      "التحقق من أن المجموعة تحتوي عنصرًا",
+      "يعتمد على المساواة لاختبار العضوية. اجعل equals وhashCode متسقين في الأصناف المخصصة.",
+      ""
+    ],
+    "java.HashSet.remove(java.lang.Object)": [
+      "إزالة عنصر من المجموعة",
+      "يعيد true إذا كان العنصر موجودًا وحُذف.",
+      ""
+    ],
+    "java.HashSet.size()": [
+      "عدّ عناصر المجموعة",
+      "يعيد عدد العناصر الفريدة. ترتيب التكرار غير محدد.",
+      ""
+    ],
+    "java.HashSet.clear()": [
+      "إزالة جميع عناصر المجموعة",
+      "يعدّل HashSet الأصلية. يعيد isEmpty القيمة true بعد ذلك.",
+      ""
+    ]
+  }
+}

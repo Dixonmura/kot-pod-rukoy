@@ -1,0 +1,903 @@
+{
+  "schema": 1,
+  "language": "ur",
+  "interface": {
+    "{count} cards": "{count} کارڈ",
+    "{type} methods": "{type} کے میتھڈز",
+    "A method card ID is duplicated.": "دو میتھڈ کارڈز کی شناخت ایک جیسی ہے۔",
+    "About {size} KiB": "تقریباً {size} KiB",
+    "About {size} KiB for the interface and method cards.": "انٹرفیس اور میتھڈ کارڈز کے لیے تقریباً {size} KiB۔",
+    "Accent color": "نمایاں رنگ",
+    "Add": "شامل کریں",
+    "Add to favorites": "پسندیدہ میں شامل کریں",
+    "All classes": "تمام کلاسیں",
+    "All downloaded libraries": "تمام ڈاؤن لوڈ شدہ لائبریریاں",
+    "All languages": "تمام پروگرامنگ زبانیں",
+    "An archived file is damaged.": "آرکائیو میں ایک فائل خراب ہے۔",
+    "Android could not open the APK installer.": "Android، APK انسٹالر نہیں کھول سکا۔",
+    "Android permission": "Android میں انسٹال کرنے کی اجازت",
+    "Android requires permission to install from this app. Grant permission, then return and tap Install.": "Android کی سیٹنگز میں اس ایپ سے انسٹال کرنے کی اجازت دیں۔ پھر واپس آ کر «انسٹال کریں» دبائیں۔",
+    "Appearance": "ظاہری شکل",
+    "Archive on the website": "ویب سائٹ پر آرکائیو",
+    "Blue": "نیلا",
+    "Bookmark a method from its details": "میتھڈ کی تفصیل سے اسے پسندیدہ میں شامل کریں",
+    "Bottom": "نیچے",
+    "Built in": "ایپ میں شامل",
+    "C language and standard library · DevDocs": "C زبان اور معیاری لائبریری · DevDocs",
+    "C# language specification · v8 edition": "C# زبان کی تفصیلات · ورژن 8",
+    "C++ language and standard library · DevDocs": "C++ زبان اور معیاری لائبریری · DevDocs",
+    "Cancel": "منسوخ کریں",
+    "Check for updates": "اپ ڈیٹس چیک کریں",
+    "Check the connection and available device space.": "کنکشن اور ڈیوائس میں خالی جگہ چیک کریں۔",
+    "Checks published versions on GitHub.": "GitHub پر جاری کردہ ورژن چیک کرتا ہے۔",
+    "Class": "کلاس",
+    "Classes": "کلاسیں",
+    "Clear search": "تلاش صاف کریں",
+    "Code from another device": "دوسری ڈیوائس کا کوڈ",
+    "Collapse search": "تلاش سمیٹیں",
+    "Confirm installation in Android to finish.": "مکمل کرنے کے لیے Android میں انسٹالیشن کی تصدیق کریں۔",
+    "Copied": "کاپی ہو گیا",
+    "Copy example": "مثال کاپی کریں",
+    "Copy favorites": "پسندیدہ کاپی کریں",
+    "Copy link": "لنک کاپی کریں",
+    "Copy method card": "میتھڈ کارڈ کاپی کریں",
+    "Copy output": "آؤٹ پٹ کاپی کریں",
+    "Copy transfer code": "منتقلی کا کوڈ کاپی کریں",
+    "Could not change the language pack. Try again.": "زبان کا پیک تبدیل نہیں ہو سکا۔ دوبارہ کوشش کریں۔",
+    "Could not check releases. Check the GitHub connection.": "ریلیز چیک نہیں ہو سکیں۔ GitHub سے کنکشن چیک کریں۔",
+    "Could not copy": "کاپی نہیں ہو سکا",
+    "Could not determine the app version.": "ایپ کا ورژن معلوم نہیں ہو سکا۔",
+    "Could not download the update. Check the connection and free space.": "اپ ڈیٹ ڈاؤن لوڈ نہیں ہو سکی۔ کنکشن اور خالی جگہ چیک کریں۔",
+    "Could not open library storage.": "لائبریری کی اسٹوریج نہیں کھل سکی۔",
+    "Could not open the browser": "براؤزر نہیں کھل سکا",
+    "Could not open the reference": "حوالہ نہیں کھل سکا",
+    "Could not open the system installer.": "سسٹم انسٹالر نہیں کھل سکا۔",
+    "Could not read the archive contents.": "آرکائیو کے مندرجات نہیں پڑھے جا سکے۔",
+    "Could not read the index. Retry": "اشاریہ نہیں پڑھا جا سکا۔ دوبارہ کوشش کریں",
+    "Could not read the OpenJDK package.": "OpenJDK پیکیج نہیں پڑھا جا سکا۔",
+    "Could not read the page": "صفحہ نہیں پڑھا جا سکا",
+    "Could not save the appearance settings": "ظاہری شکل کی سیٹنگز محفوظ نہیں ہو سکیں",
+    "Could not save the changes": "تبدیلیاں محفوظ نہیں ہو سکیں",
+    "Could not save the reference settings.": "حوالے کی سیٹنگز محفوظ نہیں ہو سکیں۔",
+    "Day": "دن",
+    "Documentation language": "دستاویزات کی زبان",
+    "Documentation on the website": "ویب سائٹ پر دستاویزات",
+    "Download": "ڈاؤن لوڈ کریں",
+    "Download {language}": "{language} ڈاؤن لوڈ کریں",
+    "Download {language} documentation?": "{language} کی دستاویزات ڈاؤن لوڈ کریں؟",
+    "Download {language}?": "{language} ڈاؤن لوڈ کریں؟",
+    "Download a library to read and search it on this device without internet access.": "اس ڈیوائس پر انٹرنیٹ کے بغیر پڑھنے اور تلاش کرنے کے لیے لائبریری ڈاؤن لوڈ کریں۔",
+    "Download size {size}.": "ڈاؤن لوڈ کا حجم {size} ہے۔",
+    "Download version {version}?": "ورژن {version} ڈاؤن لوڈ کریں؟",
+    "Downloading…": "ڈاؤن لوڈ ہو رہا ہے…",
+    "Evening": "شام",
+    "Example": "مثال",
+    "Favorites": "پسندیدہ",
+    "Favorites updated": "پسندیدہ اپ ڈیٹ ہو گئے",
+    "Full page": "پورا صفحہ",
+    "Function": "فنکشن",
+    "GitHub rejected the request (HTTP 403). Open GitHub releases or try another network.": "GitHub نے درخواست رد کی (HTTP 403)۔ GitHub ریلیز کھولیں یا دوسرا نیٹ ورک آزمائیں۔",
+    "GitHub returned an unknown release format.": "GitHub نے نامعلوم ریلیز فارمیٹ واپس کیا۔",
+    "GitHub temporarily limited requests. Try again later or open GitHub releases.": "GitHub نے عارضی طور پر درخواستیں محدود کر دی ہیں۔ بعد میں دوبارہ کوشش کریں یا GitHub ریلیز کھولیں۔",
+    "GNU Bash manual · DevDocs": "GNU Bash ہدایت نامہ · DevDocs",
+    "Go guide and standard library · DevDocs": "Go گائیڈ اور معیاری لائبریری · DevDocs",
+    "HTML ZIP archive": "HTML کا ZIP آرکائیو",
+    "If this language is active, the app will switch that setting to English.": "اگر یہ زبان استعمال ہو رہی ہے تو متعلقہ سیٹنگ واپس انگریزی پر آ جائے گی۔",
+    "Import transfer code": "منتقلی کا کوڈ درآمد کریں",
+    "Import ZIP": "ZIP درآمد کریں",
+    "Install": "انسٹال کریں",
+    "Install the {language} archive?": "{language} کا آرکائیو انسٹال کریں؟",
+    "Install version {version}?": "ورژن {version} انسٹال کریں؟",
+    "Installation is unavailable on this platform.": "اس پلیٹ فارم پر انسٹالیشن دستیاب نہیں۔",
+    "Installed · {size}": "انسٹال ہے · {size}",
+    "Installed · {size} KiB": "انسٹال ہے · {size} KiB",
+    "Installed version {version}": "انسٹال شدہ ورژن {version}",
+    "Interface language": "انٹرفیس کی زبان",
+    "Invalid documentation path.": "دستاویزات کا پاتھ غلط ہے۔",
+    "Kotlin guide and API · DevDocs": "Kotlin گائیڈ اور API · DevDocs",
+    "Language": "زبان",
+    "Languages": "زبانیں",
+    "Later": "بعد میں",
+    "Lavender": "لیونڈر",
+    "Library search": "لائبریری میں تلاش",
+    "MDN CSS reference · DevDocs": "MDN کا CSS حوالہ · DevDocs",
+    "MDN HTML reference · DevDocs": "MDN کا HTML حوالہ · DevDocs",
+    "MDN JavaScript reference · DevDocs": "MDN کا JavaScript حوالہ · DevDocs",
+    "Method details": "میتھڈ کی تفصیل",
+    "Method, class, or section": "میتھڈ، کلاس یا حصہ",
+    "Method, class, or task": "میتھڈ، کلاس یا کام",
+    "Methods": "میتھڈز",
+    "Mint": "پودینے کا رنگ",
+    "Module": "ماڈیول",
+    "Needs ≈ {size} MiB": "تقریباً {size} MiB درکار ہیں",
+    "Night": "رات",
+    "No matches in the downloaded libraries": "ڈاؤن لوڈ شدہ لائبریریوں میں کوئی نتیجہ نہیں",
+    "No methods match these filters": "ان فلٹرز سے کوئی میتھڈ نہیں ملتا",
+    "No newer build is available for this device.": "اس ڈیوائس کے لیے کوئی نیا ورژن دستیاب نہیں۔",
+    "Official book The Swift Programming Language": "آفیشل کتاب The Swift Programming Language",
+    "Official documentation": "آفیشل دستاویزات",
+    "Offline": "آف لائن",
+    "Offline libraries": "آف لائن لائبریریاں",
+    "On demand": "ضرورت پر",
+    "Open GitHub releases": "GitHub ریلیز کھولیں",
+    "Open search": "تلاش کھولیں",
+    "OpenJDK 21 API reference from Debian": "Debian کا OpenJDK 21 API حوالہ",
+    "Output": "آؤٹ پٹ",
+    "Package": "پیکیج",
+    "Paste the code copied from the app.": "ایپ سے کاپی کیا گیا کوڈ پیسٹ کریں۔",
+    "Peach": "آڑو کا رنگ",
+    "PHP guide and reference · DevDocs": "PHP گائیڈ اور حوالہ · DevDocs",
+    "PostgreSQL guide with SQL commands · DevDocs": "SQL کمانڈز کے ساتھ PostgreSQL گائیڈ · DevDocs",
+    "PowerShell commands and modules · DevDocs": "PowerShell کمانڈز اور ماڈیولز · DevDocs",
+    "Pre-release": "ابتدائی ریلیز",
+    "Preparing documents…": "دستاویزات تیار ہو رہی ہیں…",
+    "Python guide and standard library": "Python گائیڈ اور معیاری لائبریری",
+    "Read offline": "آف لائن پڑھیں",
+    "Reference": "حوالہ",
+    "Remove": "ہٹائیں",
+    "Remove {language}": "{language} ہٹائیں",
+    "Remove {language}?": "{language} ہٹائیں؟",
+    "Remove from favorites": "پسندیدہ سے ہٹائیں",
+    "Remove the {language} library?": "{language} کی لائبریری ہٹائیں؟",
+    "Removing…": "ہٹایا جا رہا ہے…",
+    "Results": "نتائج",
+    "Retry": "دوبارہ کوشش کریں",
+    "Ruby language and standard library · DevDocs": "Ruby زبان اور معیاری لائبریری · DevDocs",
+    "Rust reference and standard library · DevDocs": "Rust حوالہ اور معیاری لائبریری · DevDocs",
+    "Search": "تلاش کریں",
+    "Search all languages and classes": "تمام پروگرامنگ زبانوں اور کلاسوں میں تلاش کریں",
+    "Search layout": "تلاش کی جگہ",
+    "Search libraries": "لائبریریوں میں تلاش کریں",
+    "Search offline libraries": "آف لائن لائبریریوں میں تلاش کریں",
+    "Section": "حصہ",
+    "Select a method from the list": "فہرست سے میتھڈ منتخب کریں",
+    "Settings": "سیٹنگز",
+    "Some cards from this code are missing from the reference.": "اس کوڈ کے کچھ کارڈز حوالے میں نہیں ہیں۔",
+    "Table of contents": "فہرستِ مضامین",
+    "The APK build number must exceed the installed one.": "APK کا بلڈ نمبر انسٹال شدہ بلڈ نمبر سے زیادہ ہونا چاہیے۔",
+    "The APK signature differs from the installed version.": "APK کے دستخط انسٹال شدہ ورژن کے دستخط سے مختلف ہیں۔",
+    "The app did not recognize the transfer format.": "ایپ منتقلی کا فارمیٹ نہیں پہچان سکی۔",
+    "The app will close and Windows Installer will open.": "ایپ بند ہو گی اور Windows Installer کھلے گا۔",
+    "The archive contains invalid files.": "آرکائیو میں غلط فائلیں ہیں۔",
+    "The archive does not contain the required documentation version.": "آرکائیو میں دستاویزات کا مطلوبہ ورژن نہیں ہے۔",
+    "The archive is too large.": "آرکائیو بہت بڑا ہے۔",
+    "The download had too many redirects.": "ڈاؤن لوڈ کے دوران بہت زیادہ ری ڈائریکٹس ہوئیں۔",
+    "The download is about {archive} MiB. Installation needs about {space} MiB free.": "ڈاؤن لوڈ تقریباً {archive} MiB ہے۔ انسٹالیشن کے لیے تقریباً {space} MiB خالی جگہ چاہیے۔",
+    "The download link is unsupported.": "یہ ڈاؤن لوڈ لنک تعاون یافتہ نہیں۔",
+    "The downloaded documentation will be removed from this device.": "ڈاؤن لوڈ شدہ دستاویزات اس ڈیوائس سے ہٹا دی جائیں گی۔",
+    "The file checksum did not match.": "فائل کا چیک سم نہیں ملا۔",
+    "The file download is incomplete.": "فائل کا ڈاؤن لوڈ نامکمل ہے۔",
+    "The file size differs from the expected size.": "فائل کا حجم متوقع حجم سے مختلف ہے۔",
+    "The GitHub reply did not contain the release feed.": "GitHub کے جواب میں ریلیز فیڈ شامل نہیں تھی۔",
+    "The language pack contains an invalid label.": "زبان کے پیک میں ایک غلط لیبل ہے۔",
+    "The language pack contains an invalid method.": "زبان کے پیک میں ایک غلط میتھڈ ہے۔",
+    "The language pack could not be read.": "زبان کا پیک نہیں پڑھا جا سکا۔",
+    "The OpenJDK package has no HTML archive.": "OpenJDK پیکیج میں HTML آرکائیو نہیں ہے۔",
+    "The Python index is damaged.": "Python کا اشاریہ خراب ہے۔",
+    "The selected documentation index is missing from the archive.": "منتخب دستاویزات کا اشاریہ آرکائیو میں نہیں ہے۔",
+    "The server response is too large.": "سرور کا جواب بہت بڑا ہے۔",
+    "The server returned HTTP {status}.": "سرور نے HTTP {status} لوٹایا۔",
+    "The size will appear when the download starts.": "ڈاؤن لوڈ شروع ہونے پر حجم دکھائی دے گا۔",
+    "The system installer is open.": "سسٹم انسٹالر کھل گیا ہے۔",
+    "The transfer code is too long.": "منتقلی کا کوڈ بہت طویل ہے۔",
+    "Theme": "تھیم",
+    "This APK is for a different app package.": "یہ APK کسی دوسرے ایپ پیکیج کے لیے ہے۔",
+    "This page is missing from the downloaded library": "یہ صفحہ ڈاؤن لوڈ شدہ لائبریری میں نہیں ہے",
+    "This page is missing from the package": "یہ صفحہ پیکیج میں نہیں ہے",
+    "Top": "اوپر",
+    "Transfer between devices": "ڈیوائسز کے درمیان منتقلی",
+    "Transfer code copied": "منتقلی کا کوڈ کاپی ہو گیا",
+    "Transfer favorites": "پسندیدہ منتقل کریں",
+    "Type · {package}": "ٹائپ · {package}",
+    "Types": "ٹائپس",
+    "TypeScript guide and reference · DevDocs": "TypeScript گائیڈ اور حوالہ · DevDocs",
+    "Updates": "اپ ڈیٹس",
+    "Updates are available on Android and Windows.": "اپ ڈیٹس Android اور Windows پر دستیاب ہیں۔",
+    "Version {version}": "ورژن {version}",
+    "Wait for the library operation to finish.": "لائبریری کا عمل مکمل ہونے تک انتظار کریں۔",
+    "Wait for the offline library operation to finish.": "آف لائن لائبریری کا عمل مکمل ہونے تک انتظار کریں۔",
+    "Short explanation · {language}": "مختصر وضاحت · {language}"
+  },
+  "methods": {
+    "py.str.split": [
+      "سٹرنگ کو حصوں میں تقسیم کرنا",
+      "sep نہ دینے پر مسلسل خالی جگہ ایک جداکار شمار ہوتی ہے۔ واضح sep خالی حصے بنا سکتا ہے۔ خالی جداکار ValueError دیتا ہے۔",
+      ""
+    ],
+    "py.str.strip": [
+      "دونوں سروں سے کریکٹر ہٹانا",
+      "پہلے سے طے شدہ صورت میں خالی جگہ ہٹتی ہے۔ chars ان الگ الگ کریکٹرز کا مجموعہ ہے جو دونوں سروں سے بار بار ہٹتے ہیں۔",
+      ""
+    ],
+    "py.str.replace": [
+      "ذیلی سٹرنگ بدلنا",
+      "نئی سٹرنگ لوٹاتا ہے۔ غیر منفی count تبدیلی کو بائیں جانب سے پہلے ملنے والے حصوں تک محدود کرتا ہے۔",
+      ""
+    ],
+    "py.str.startswith": [
+      "سٹرنگ کا آغاز جانچنا",
+      "prefix سٹرنگ یا سٹرنگز کا ٹپل ہو سکتا ہے۔ start اور end سلائس کی طرح حد مقرر کرتے ہیں۔",
+      ""
+    ],
+    "py.str.endswith": [
+      "سٹرنگ کا اختتام جانچنا",
+      "ٹپل میں سے کوئی بھی لاحقہ مل سکتا ہے۔ start اور end جانچ کے حصے کو محدود کرتے ہیں۔",
+      ""
+    ],
+    "py.str.join": [
+      "جداکار کے ساتھ سٹرنگز جوڑنا",
+      "میتھڈ کے بائیں جانب کی سٹرنگ جداکار ہے۔ iterable کا ہر آئٹم سٹرنگ ہونا چاہیے، ورنہ TypeError ہوتا ہے۔",
+      ""
+    ],
+    "py.str.find": [
+      "ذیلی سٹرنگ کا پہلا میل تلاش کرنا",
+      "اصل سٹرنگ میں انڈیکس لوٹاتا ہے۔ کوئی میل نہ ہو تو -1 لوٹاتا ہے۔",
+      ""
+    ],
+    "py.str.rfind": [
+      "ذیلی سٹرنگ کا آخری میل تلاش کرنا",
+      "سب سے دائیں میل کا انڈیکس یا -1 لوٹاتا ہے۔ start اور end سلائس کی طرح تلاش محدود کرتے ہیں۔",
+      ""
+    ],
+    "py.str.index": [
+      "ذیلی سٹرنگ کا انڈیکس ڈھونڈنا",
+      "find کی طرح پہلا میل تلاش کرتا ہے۔ نہ ملے تو ValueError ہوتا ہے۔",
+      ""
+    ],
+    "py.str.rindex": [
+      "ذیلی سٹرنگ کا آخری انڈیکس ڈھونڈنا",
+      "rfind کی طرح سب سے دائیں میل ڈھونڈتا ہے۔ نہ ملے تو ValueError ہوتا ہے۔",
+      ""
+    ],
+    "py.str.count": [
+      "ذیلی سٹرنگ کے میل گننا",
+      "میل ایک دوسرے پر نہیں چڑھتے۔ خالی سٹرنگ منتخب حصے کی لمبائی سے ایک بار زیادہ ملتی ہے۔",
+      ""
+    ],
+    "py.str.rsplit": [
+      "دائیں سے سٹرنگ تقسیم کرنا",
+      "maxsplit محدود ہو تو جداکاروں کے مقام دائیں جانب سے منتخب ہوتے ہیں۔ نتیجے کے حصوں کی اصل ترتیب قائم رہتی ہے۔",
+      ""
+    ],
+    "py.str.splitlines": [
+      "متن کو سطروں میں تقسیم کرنا",
+      "CRLF سمیت مختلف سطر اختتام پہچانتا ہے۔ اختتام محفوظ رکھنے کے لیے keepends=True استعمال کریں۔",
+      ""
+    ],
+    "py.str.partition": [
+      "پہلے جداکار پر تقسیم کرنا",
+      "جداکار سے پہلے کا متن، جداکار اور اس کے بعد کا متن لوٹاتا ہے۔ جداکار نہ ملے تو اصل سٹرنگ کے بعد دو خالی سٹرنگز لوٹاتا ہے۔",
+      ""
+    ],
+    "py.str.rpartition": [
+      "آخری جداکار پر تقسیم کرنا",
+      "جداکار سے پہلے کا متن، جداکار اور اس کے بعد کا متن لوٹاتا ہے۔ جداکار نہ ملے تو دو خالی سٹرنگز کے بعد اصل سٹرنگ لوٹاتا ہے۔",
+      ""
+    ],
+    "py.str.removeprefix": [
+      "عین سابقہ ہٹانا",
+      "اگر سٹرنگ prefix سے شروع ہو تو اسے ایک بار ہٹاتا ہے۔",
+      ""
+    ],
+    "py.str.removesuffix": [
+      "عین لاحقہ ہٹانا",
+      "اگر سٹرنگ کسی غیر خالی مخصوص لاحقے پر ختم ہو تو اسے ایک بار ہٹاتا ہے۔",
+      ""
+    ],
+    "py.str.lstrip": [
+      "بائیں جانب سے کریکٹر ہٹانا",
+      "طے شدہ صورت میں شروع کی خالی جگہ ہٹتی ہے۔ chars الگ الگ کریکٹرز کا مجموعہ ہے۔",
+      ""
+    ],
+    "py.str.rstrip": [
+      "دائیں جانب سے کریکٹر ہٹانا",
+      "طے شدہ صورت میں آخر کی خالی جگہ ہٹتی ہے۔ عین لاحقہ ہٹانے کے لیے removesuffix استعمال کریں۔",
+      ""
+    ],
+    "py.str.lower": [
+      "حروف کو چھوٹی شکل میں بدلنا",
+      "Unicode کے چھوٹے حروف کے قواعد استعمال کرتا ہے۔ حروف کی بڑی یا چھوٹی شکل سے قطع نظر موازنے کے لیے casefold استعمال کریں۔",
+      ""
+    ],
+    "py.str.upper": [
+      "حروف کو بڑی شکل میں بدلنا",
+      "ایک کریکٹر سے متعدد کریکٹر بن سکتے ہیں۔ مثلاً ß سے SS بنتا ہے۔",
+      ""
+    ],
+    "py.str.casefold": [
+      "بڑی اور چھوٹی شکل کا فرق نظرانداز کر کے موازنے کی تیاری",
+      "Unicode کیس فولڈنگ لگاتا ہے، جس سے ß اور ss برابر سمجھے جا سکتے ہیں۔",
+      ""
+    ],
+    "py.str.capitalize": [
+      "پہلے کریکٹر کو ٹائٹل کیس میں بدلنا",
+      "پہلے کریکٹر کو ٹائٹل کیس اور باقی کو چھوٹی شکل میں بدلتا ہے۔ خالی سٹرنگ خالی رہتی ہے۔",
+      ""
+    ],
+    "py.str.title": [
+      "الفاظ کے پہلے حرف کو بڑا کرنا",
+      "حروف کے گروہ کا پہلا حرف بڑا کرتا ہے۔ اپاسٹروف لفظ کی حد ہو سکتا ہے۔",
+      ""
+    ],
+    "py.str.swapcase": [
+      "بڑے اور چھوٹے حروف الٹنا",
+      "چھوٹے حروف کو بڑا اور بڑے کو چھوٹا کرتا ہے۔ کچھ Unicode تبدیلیاں الٹ نہیں سکتیں۔",
+      ""
+    ],
+    "py.str.center": [
+      "سٹرنگ کو درمیان میں رکھنا",
+      "دونوں جانب width تک بھرتا ہے۔ width لمبائی سے زیادہ نہ ہو تو سٹرنگ نہیں بدلتی۔",
+      ""
+    ],
+    "py.str.ljust": [
+      "سٹرنگ کو بائیں جانب رکھنا",
+      "مطلوبہ چوڑائی تک دائیں طرف ایک ہی fillchar کریکٹر دہراتا ہے۔",
+      ""
+    ],
+    "py.str.rjust": [
+      "سٹرنگ کو دائیں جانب رکھنا",
+      "مطلوبہ چوڑائی تک بائیں طرف ایک ہی fillchar کریکٹر دہراتا ہے۔",
+      ""
+    ],
+    "py.str.zfill": [
+      "شروع میں صفر لگانا",
+      "اگر ابتدا میں مثبت یا منفی علامت ہو تو اس کے بعد صفر لگاتا ہے۔ چوڑائی میں علامت بھی شمار ہوتی ہے۔",
+      ""
+    ],
+    "py.str.expandtabs": [
+      "ٹیب کو اسپیس میں بدلنا",
+      "ہر ٹیب اگلے ٹیب اسٹاپ تک جاتا ہے۔ نئی سطر یا کیرج ریٹرن کالم دوبارہ شروع کرتا ہے۔",
+      ""
+    ],
+    "py.str.encode": [
+      "متن کو بائٹس میں انکوڈ کرنا",
+      "منتخب انکوڈنگ میں bytes لوٹاتا ہے۔ سخت موڈ میں غیر معاون کریکٹر سے انکوڈنگ ایرر ہوتا ہے۔",
+      ""
+    ],
+    "py.str.format": [
+      "فارمیٹ ٹیمپلیٹ بھرنا",
+      "ٹیڑھے قوسین کے اندر فیلڈز مقام یا نام والے آرگیومنٹس لیتے ہیں۔ دہرائے ہوئے قوسین لفظی طور پر ظاہر ہوتے ہیں۔",
+      ""
+    ],
+    "py.str.format_map": [
+      "میپنگ سے ٹیمپلیٹ بھرنا",
+      "میپنگ براہ راست استعمال کرتا ہے، بشمول غائب کلید کے لیے اس کے قواعد۔",
+      ""
+    ],
+    "py.str.maketrans": [
+      "کریکٹر تبدیل کرنے کا جدول بنانا",
+      "دو برابر لمبائی کی سٹرنگز کے کریکٹر مقام کے لحاظ سے ملائے جاتے ہیں۔ تیسری سٹرنگ کے کریکٹر حذف ہونے کے لیے نشان زد ہوتے ہیں۔",
+      ""
+    ],
+    "py.str.translate": [
+      "جدول سے کریکٹر تبدیل کرنا",
+      "کریکٹر کوڈ table میں تلاش کرتا ہے۔ None کریکٹر حذف کرتا ہے اور غائب کلید اسے برقرار رکھتی ہے۔",
+      ""
+    ],
+    "py.str.isalnum": [
+      "صرف حروف یا عددی کریکٹر ہونے کی جانچ",
+      "غیر خالی متن کے تمام کریکٹر Unicode حروف یا عددی کریکٹر ہوں تو True لوٹاتا ہے۔",
+      ""
+    ],
+    "py.str.isalpha": [
+      "صرف حروف ہونے کی جانچ",
+      "کم از کم ایک کریکٹر چاہیے۔ Unicode کی درجہ بندیاں طے کرتی ہیں کہ کریکٹر حرف ہے یا نہیں۔",
+      ""
+    ],
+    "py.str.isascii": [
+      "ASCII کریکٹر ہونے کی جانچ",
+      "خالی سٹرنگ یا صرف U+0000 سے U+007F تک کریکٹرز کے لیے True لوٹاتا ہے۔",
+      ""
+    ],
+    "py.str.isdecimal": [
+      "اعشاری ہندسوں کی جانچ",
+      "Unicode کا زمرہ Nd قبول کرتا ہے۔ خالی سٹرنگ، علامت یا اعشاری جداکار قبول نہیں۔",
+      ""
+    ],
+    "py.str.isdigit": [
+      "ہندسوں کی جانچ",
+      "اعشاری ہندسوں اور بعض دوسرے Unicode ہندسوں، مثلاً بالائی ہندسوں، کو قبول کرتا ہے۔",
+      ""
+    ],
+    "py.str.isnumeric": [
+      "عددی کریکٹرز کی جانچ",
+      "اعشاری ہندسوں کے ساتھ ½ جیسے دوسرے Unicode عددی کریکٹر بھی شامل ہیں۔",
+      ""
+    ],
+    "py.str.isidentifier": [
+      "Python شناخت کنندہ کی شکل جانچنا",
+      "جانچتا ہے کہ متن شناخت کنندہ کے طور پر لکھا جا سکتا ہے یا نہیں۔ مخصوص الفاظ جانچنے کے لیے keyword.iskeyword استعمال کریں۔",
+      ""
+    ],
+    "py.str.islower": [
+      "حروف کی چھوٹی شکل جانچنا",
+      "کم از کم ایک کریکٹر کی بڑی یا چھوٹی شکل ہونی چاہیے۔ ایسے تمام کریکٹر چھوٹی شکل میں ہونے چاہییں۔",
+      ""
+    ],
+    "py.str.isupper": [
+      "حروف کی بڑی شکل جانچنا",
+      "کم از کم ایک کریکٹر کی بڑی یا چھوٹی شکل ہونی چاہیے۔ ایسے تمام کریکٹر بڑی شکل میں ہونے چاہییں۔",
+      ""
+    ],
+    "py.str.istitle": [
+      "ٹائٹل کیس جانچنا",
+      "کم از کم ایک بڑی یا چھوٹی شکل والا کریکٹر چاہیے۔ ہر گروہ کا آغاز بڑے اور باقی حروف چھوٹے ہونے چاہییں۔",
+      ""
+    ],
+    "py.str.isspace": [
+      "صرف خالی جگہ ہونے کی جانچ",
+      "اسپیس، ٹیب اور نئی سطر خالی جگہ شمار ہوتے ہیں۔ خالی سٹرنگ False لوٹاتی ہے۔",
+      ""
+    ],
+    "py.str.isprintable": [
+      "قابلِ طباعت کریکٹرز کی جانچ",
+      "repr کے Unicode قواعد استعمال کرتا ہے۔ خالی سٹرنگ اور عام اسپیس قبول ہیں، ٹیب اور نئی سطر نہیں۔",
+      ""
+    ],
+    "py.list.append": [
+      "ایک آئٹم آخر میں شامل کرنا",
+      "x کو ایک آئٹم کے طور پر شامل کرتا ہے، اصل لسٹ بدلتا ہے اور None لوٹاتا ہے۔",
+      ""
+    ],
+    "py.list.extend": [
+      "اِٹریبل سے آئٹمز شامل کرنا",
+      "اِٹریبل کے الگ الگ آئٹم موجودہ لسٹ میں شامل کرتا ہے۔",
+      ""
+    ],
+    "py.list.insert": [
+      "انڈیکس سے پہلے آئٹم داخل کرنا",
+      "اس انڈیکس اور اس کے بعد کے آئٹم دائیں کھسکاتا ہے اور None لوٹاتا ہے۔",
+      ""
+    ],
+    "py.list.remove": [
+      "پہلا برابر آئٹم ہٹانا",
+      "آئٹمز کا موازنہ برابری سے کرتا ہے۔ x نہ ملے تو ValueError ہوتا ہے۔",
+      ""
+    ],
+    "py.list.pop": [
+      "انڈیکس والا آئٹم ہٹا کر لوٹانا",
+      "طے شدہ صورت میں آخری آئٹم ہٹاتا ہے۔ خالی لسٹ یا غلط انڈیکس پر IndexError ہوتا ہے۔",
+      ""
+    ],
+    "py.list.clear": [
+      "لسٹ خالی کرنا",
+      "اصل لسٹ کے تمام آئٹم ہٹاتا ہے، اس لیے اس کے دوسرے ریفرنسز میں بھی تبدیلی نظر آتی ہے۔",
+      ""
+    ],
+    "py.list.index": [
+      "پہلے میل کا انڈیکس تلاش کرنا",
+      "اصل لسٹ کا انڈیکس لوٹاتا ہے۔ قدر نہ ملے تو ValueError ہوتا ہے۔",
+      ""
+    ],
+    "py.list.count": [
+      "برابر آئٹم گننا",
+      "x کے برابر آئٹمز کی تعداد لوٹاتا ہے۔",
+      ""
+    ],
+    "py.list.sort": [
+      "اسی لسٹ کو ترتیب دینا",
+      "ترتیب مستحکم ہے۔ key ہر آئٹم کی کلید نکالتا ہے۔ اصل لسٹ بدلتی ہے اور None لوٹتا ہے۔",
+      ""
+    ],
+    "py.list.reverse": [
+      "اسی لسٹ کی ترتیب الٹنا",
+      "اسی لسٹ میں آئٹمز کی ترتیب الٹتا ہے اور None لوٹاتا ہے۔",
+      ""
+    ],
+    "py.list.copy": [
+      "لسٹ کی سطحی نقل بنانا",
+      "ایک نئی بیرونی لسٹ بناتا ہے۔ اندر کے قابلِ تبدیلی آبجیکٹس مشترک رہ سکتے ہیں۔",
+      ""
+    ],
+    "py.dict.get": [
+      "طے شدہ متبادل کے ساتھ قدر لینا",
+      "کلید نہ ملے تو default لوٹاتا ہے۔ موجودہ کلید کی قدر None ہو تو None لوٹاتا ہے۔",
+      ""
+    ],
+    "py.dict.setdefault": [
+      "قدر لینا یا طے شدہ قدر رکھنا",
+      "غائب کلید کو default کے ساتھ شامل کر کے قدر لوٹاتا ہے۔ پہلے سے موجود قدر نہیں بدلتی۔",
+      ""
+    ],
+    "py.dict.update": [
+      "دوسرے ذریعے سے ڈکشنری اپ ڈیٹ کرنا",
+      "میپنگز، کلید اور قدر کے جوڑے، اور نام والے آرگیومنٹس لیتا ہے۔ اسی کلید کے لیے نئی قدر پرانی قدر بدل دیتی ہے۔",
+      ""
+    ],
+    "py.dict.pop": [
+      "کلید حذف کر کے اس کی قدر لوٹانا",
+      "غائب کلید کے لیے دیا گیا متبادل لوٹاتا ہے۔ متبادل نہ ہو تو KeyError ہوتا ہے۔",
+      ""
+    ],
+    "py.dict.popitem": [
+      "سب سے آخر میں شامل ہونے والا اندراج ہٹانا",
+      "LIFO ترتیب سے کلید اور قدر کا ٹپل لوٹاتا ہے۔ خالی ڈکشنری پر KeyError ہوتا ہے۔",
+      ""
+    ],
+    "py.dict.keys": [
+      "کلیدوں کا ویو لینا",
+      "ویو ڈکشنری کی تبدیلی دکھاتا ہے اور کلیدیں درج کرنے کی ترتیب میں دیتا ہے۔",
+      ""
+    ],
+    "py.dict.values": [
+      "قدروں کا ویو لینا",
+      "قدریں کلیدوں کے درج ہونے کی ترتیب میں ملتی ہیں۔ بعد کی تبدیلیاں بھی ویو میں دکھتی ہیں۔",
+      ""
+    ],
+    "py.dict.items": [
+      "کلید اور قدر کے جوڑوں کا ویو لینا",
+      "اِٹریشن میں جوڑوں کے ٹپل ملتے ہیں۔ ویو ڈکشنری کی تبدیلیاں دکھاتا ہے۔",
+      ""
+    ],
+    "py.dict.copy": [
+      "ڈکشنری کی سطحی نقل بنانا",
+      "نقل کے اندراجات الگ ہو سکتے ہیں، مگر پہلے سے موجود قابلِ تبدیلی قدریں مشترک رہ سکتی ہیں۔",
+      ""
+    ],
+    "py.dict.clear": [
+      "ڈکشنری خالی کرنا",
+      "اصل ڈکشنری خالی کرتا ہے۔ کلیدوں اور قدروں کے موجودہ ویوز بھی خالی ہو جاتے ہیں۔",
+      ""
+    ],
+    "py.dict.fromkeys": [
+      "کلیدوں سے ڈکشنری بنانا",
+      "تمام کلیدیں ایک ہی قدر آبجیکٹ استعمال کرتی ہیں۔ جدا قابلِ تبدیلی قدروں کے لیے کمپری ہینشن استعمال کریں۔",
+      ""
+    ],
+    "py.set.add": [
+      "سیٹ میں آئٹم شامل کرنا",
+      "برابر قدر کی نقل نہیں بنتی۔ آئٹم کا ہیش بننا ممکن ہونا چاہیے۔",
+      ""
+    ],
+    "py.set.remove": [
+      "سیٹ سے موجود آئٹم ہٹانا",
+      "آئٹم نہ ہو تو KeyError ہوتا ہے۔ غائب آئٹم نظرانداز کرنے کے لیے discard استعمال کریں۔",
+      ""
+    ],
+    "py.set.discard": [
+      "موجود ہونے پر سیٹ سے آئٹم ہٹانا",
+      "آئٹم نہ ہو تو سیٹ نہیں بدلتا۔",
+      ""
+    ],
+    "py.set.union": [
+      "سیٹوں کا اتحاد نکالنا",
+      "نیا سیٹ لوٹاتا ہے جس میں اصل سیٹ اور دیے گئے تمام اِٹریبلز کے آئٹم ہوتے ہیں۔",
+      ""
+    ],
+    "py.set.intersection": [
+      "سیٹوں کا اشتراک نکالنا",
+      "نیا سیٹ لوٹاتا ہے جس میں اصل سیٹ اور دیے گئے تمام اِٹریبلز کے مشترک آئٹم ہوتے ہیں۔",
+      ""
+    ],
+    "py.set.difference": [
+      "سیٹوں کا فرق نکالنا",
+      "صرف اصل سیٹ کے وہ آئٹم رکھتا ہے جو دیے گئے کسی بھی اِٹریبل میں نہیں ہیں۔",
+      ""
+    ],
+    "py.set.symmetric_difference": [
+      "متناظر فرق نکالنا",
+      "صرف وہ آئٹم رکھتا ہے جو دونوں میں سے ایک جانب ہوں۔",
+      ""
+    ],
+    "py.set.isdisjoint": [
+      "دونوں سیٹوں میں مشترک آئٹم نہ ہونا جانچنا",
+      "other کے ساتھ اشتراک خالی ہو تو True لوٹاتا ہے۔",
+      ""
+    ],
+    "py.set.issubset": [
+      "ذیلی مجموعہ ہونا جانچنا",
+      "اصل سیٹ کے تمام آئٹم other میں ہوں تو True لوٹاتا ہے۔ برابر سیٹ بھی شرط پوری کرتے ہیں۔",
+      ""
+    ],
+    "py.set.issuperset": [
+      "بڑا مجموعہ ہونا جانچنا",
+      "اصل سیٹ میں other کے تمام آئٹم ہوں تو True لوٹاتا ہے۔ برابر سیٹ بھی شرط پوری کرتے ہیں۔",
+      ""
+    ],
+    "py.set.copy": [
+      "سیٹ کی سطحی نقل بنانا",
+      "نیا سیٹ لوٹاتا ہے۔ نقل میں آئٹم ڈالنے یا ہٹانے سے اصل سیٹ نہیں بدلتا۔",
+      ""
+    ],
+    "py.set.pop": [
+      "کوئی ایک آئٹم ہٹا کر لوٹانا",
+      "انتخاب کی ترتیب مقرر نہیں۔ خالی سیٹ پر KeyError ہوتا ہے۔",
+      ""
+    ],
+    "py.set.clear": [
+      "سیٹ خالی کرنا",
+      "قابلِ تبدیلی سیٹ سے تمام آئٹم ہٹاتا ہے اور None لوٹاتا ہے۔",
+      ""
+    ],
+    "py.set.update": [
+      "موجودہ سیٹ میں آئٹم شامل کرنا",
+      "اصل سیٹ بدل کر دیے گئے تمام اِٹریبلز کے آئٹم شامل کرتا ہے۔",
+      ""
+    ],
+    "py.set.intersection_update": [
+      "صرف مشترک آئٹم رکھنا",
+      "سیٹ میں صرف وہ آئٹم رکھتا ہے جو دیے گئے ہر اِٹریبل میں ہیں۔",
+      ""
+    ],
+    "py.set.difference_update": [
+      "دوسرے سیٹوں میں موجود آئٹم ہٹانا",
+      "دیے گئے کسی بھی اِٹریبل میں ملنے والے آئٹم اصل سیٹ سے ہٹاتا ہے۔",
+      ""
+    ],
+    "py.set.symmetric_difference_update": [
+      "سیٹ کو متناظر فرق سے بدلنا",
+      "اصل سیٹ کو بدل کر صرف ایک جانب موجود آئٹم باقی رکھتا ہے۔",
+      ""
+    ],
+    "py.tuple.count": [
+      "ٹپل میں برابر آئٹمز گننا",
+      "ٹپل میں x کے برابر آئٹموں کی تعداد لوٹاتا ہے۔",
+      ""
+    ],
+    "py.tuple.index": [
+      "ٹپل میں پہلا میل تلاش کرنا",
+      "اصل ٹپل کے آغاز سے شمار کیا ہوا انڈیکس لوٹاتا ہے۔ قدر نہ ملے تو ValueError ہوتا ہے۔",
+      ""
+    ],
+    "java.String.split(java.lang.String)": [
+      "ریگولر ایکسپریشن سے سٹرنگ تقسیم کرنا",
+      "جداکار ریگولر ایکسپریشن ہے۔ یہ اوورلوڈ آخر کی خالی سٹرنگز ہٹا دیتا ہے۔",
+      ""
+    ],
+    "java.String.split(java.lang.String,int)": [
+      "حد کے ساتھ سٹرنگ تقسیم کرنا",
+      "مثبت limit حصوں کی تعداد محدود کرتا ہے۔ منفی limit آخر کے خالی حصے محفوظ رکھتا ہے۔",
+      ""
+    ],
+    "java.String.strip()": [
+      "دونوں سروں سے خالی جگہ ہٹانا",
+      "Character.isWhitespace استعمال کرتا ہے۔ اگر کسی سرے پر کچھ ہٹانے کی ضرورت نہ ہو تو وہی سٹرنگ لوٹاتا ہے۔",
+      ""
+    ],
+    "java.String.trim()": [
+      "سروں سے U+0020 تک کے کریکٹر ہٹانا",
+      "دونوں سروں سے U+0020 یا اس سے کم قدر والے کریکٹر ہٹاتا ہے۔ Character.isWhitespace کے قواعد کے لیے strip استعمال کریں۔",
+      ""
+    ],
+    "java.String.replace(java.lang.CharSequence,java.lang.CharSequence)": [
+      "لفظی ذیلی سٹرنگز بدلنا",
+      "ہدف اور متبادل کو لفظی متن سمجھتا ہے۔ بائیں سے دائیں ایسے میل ڈھونڈتا ہے جو ایک دوسرے پر نہ چڑھیں۔",
+      ""
+    ],
+    "java.String.replace(char,char)": [
+      "ایک char کے تمام میل بدلنا",
+      "الگ الگ char قدروں پر کام کرتا ہے۔ String آبجیکٹس تبدیل نہیں ہوتے۔",
+      ""
+    ],
+    "java.String.replaceAll(java.lang.String,java.lang.String)": [
+      "ریگولر ایکسپریشن کے میل بدلنا",
+      "ایکسپریشن Pattern کے قواعد کے مطابق ہے۔ متبادل میں ڈالر کی علامت سے کیپچر گروپس کا حوالہ دے سکتے ہیں۔",
+      ""
+    ],
+    "java.String.contains(java.lang.CharSequence)": [
+      "لفظی ذیلی سٹرنگ موجود ہونے کی جانچ",
+      "تلاش بڑے اور چھوٹے حروف میں فرق کرتی ہے اور آرگیومنٹ کو لفظی سمجھتی ہے۔",
+      ""
+    ],
+    "java.String.substring(int)": [
+      "انڈیکس سے ذیلی سٹرنگ لینا",
+      "ابتدائی انڈیکس شامل ہے اور UTF-16 کوڈ یونٹس میں شمار ہوتا ہے۔",
+      ""
+    ],
+    "java.String.substring(int,int)": [
+      "دو انڈیکسز کے درمیان ذیلی سٹرنگ لینا",
+      "آغاز شامل اور اختتام شامل نہیں۔ انڈیکس برابر ہوں تو خالی سٹرنگ ملتی ہے۔",
+      ""
+    ],
+    "java.String.indexOf(java.lang.String)": [
+      "ذیلی سٹرنگ کا پہلا میل ڈھونڈنا",
+      "UTF-16 کوڈ یونٹ کا انڈیکس لوٹاتا ہے۔ میل نہ ہو تو -1 لوٹاتا ہے۔",
+      ""
+    ],
+    "java.String.indexOf(java.lang.String,int)": [
+      "مخصوص مقام سے ذیلی سٹرنگ ڈھونڈنا",
+      "پوری سٹرنگ کے لحاظ سے انڈیکس لوٹاتا ہے۔ منفی fromIndex کو 0 سمجھا جاتا ہے۔",
+      ""
+    ],
+    "java.String.lastIndexOf(java.lang.String)": [
+      "ذیلی سٹرنگ کا آخری میل ڈھونڈنا",
+      "دائیں سے تلاش کرتا ہے اور میل کے آغاز کا انڈیکس یا -1 لوٹاتا ہے۔",
+      ""
+    ],
+    "java.String.startsWith(java.lang.String)": [
+      "سٹرنگ کا سابقہ جانچنا",
+      "ابتدا سے کریکٹرز کا موازنہ کرتا ہے۔ خالی سابقہ ہر سٹرنگ سے ملتا ہے۔",
+      ""
+    ],
+    "java.String.endsWith(java.lang.String)": [
+      "سٹرنگ کا لاحقہ جانچنا",
+      "سٹرنگ کے آخر میں کریکٹرز کا موازنہ کرتا ہے۔ خالی لاحقہ ہر سٹرنگ سے ملتا ہے۔",
+      ""
+    ],
+    "java.String.equals(java.lang.Object)": [
+      "سٹرنگز کے متن کا موازنہ کرنا",
+      "کریکٹرز کی ترتیب ایک جیسی ہو تو سٹرنگز برابر ہیں۔ null یا دوسرے آبجیکٹ ٹائپس پر false لوٹاتا ہے۔",
+      ""
+    ],
+    "java.String.equalsIgnoreCase(java.lang.String)": [
+      "حروف کی بڑی یا چھوٹی شکل نظرانداز کر کے سٹرنگز کا موازنہ کرنا",
+      "لوکیل نظرانداز کرتا ہے اور لمبائی برابر ہونا لازم ہے، چاہے شکل بدلنے پر ایک کریکٹر دو بن سکتا ہو۔",
+      ""
+    ],
+    "java.String.isBlank()": [
+      "خالی یا صرف خالی جگہ والی سٹرنگ جانچنا",
+      "سٹرنگ خالی ہو یا ہر کوڈ پوائنٹ Character.isWhitespace کو پورا کرے تو true لوٹاتا ہے۔",
+      ""
+    ],
+    "java.String.isEmpty()": [
+      "صفر لمبائی کی سٹرنگ جانچنا",
+      "اسپیس اور نئی سطر بھی لمبائی میں شمار ہیں۔ ان والی سٹرنگ خالی نہیں۔",
+      ""
+    ],
+    "java.String.length()": [
+      "UTF-16 کوڈ یونٹس گننا",
+      "ایک اضافی Unicode کریکٹر دو char قدریں لے سکتا ہے۔ کوڈ پوائنٹس کے لیے codePointCount استعمال کریں۔",
+      ""
+    ],
+    "java.String.charAt(int)": [
+      "انڈیکس سے UTF-16 کوڈ یونٹ لینا",
+      "ایک char لوٹاتا ہے جو سروگیٹ جوڑے کا نصف ہو سکتا ہے۔ درست انڈیکس 0 سے length() سے ایک کم تک ہیں۔",
+      ""
+    ],
+    "java.String.lines()": [
+      "سٹرنگ کی سطروں کا اسٹریم لینا",
+      "LF، CR اور CRLF پہچانتا ہے۔ آخر کا سطر اختتام اضافی خالی سطر نہیں بناتا۔",
+      ""
+    ],
+    "java.String.join(java.lang.CharSequence,java.lang.Iterable)": [
+      "جداکار سے سٹرنگز جوڑنا",
+      "سٹیٹک میتھڈ آئٹمز کے بیچ delimiter رکھتا ہے۔ null آئٹم متن null بن جاتا ہے۔",
+      ""
+    ],
+    "java.String.repeat(int)": [
+      "سٹرنگ متعین بار دہرانا",
+      "صفر بار پر خالی سٹرنگ ملتی ہے۔ منفی تعداد IllegalArgumentException دیتی ہے۔",
+      ""
+    ],
+    "java.String.toLowerCase(java.util.Locale)": [
+      "لوکیل کے تحت چھوٹے حروف بنانا",
+      "زبان سے آزاد شناخت کنندوں کے لیے Locale.ROOT استعمال کریں۔ قواعد زبان کے لحاظ سے بدلتے ہیں۔",
+      ""
+    ],
+    "java.String.toUpperCase(java.util.Locale)": [
+      "لوکیل کے تحت بڑے حروف بنانا",
+      "char قدروں کی تعداد بدل سکتی ہے۔ مثلاً Locale.ROOT کے تحت ß سے SS بنتا ہے۔",
+      ""
+    ],
+    "java.String.splitWithDelimiters(java.lang.String,int)": [
+      "جداکار رکھتے ہوئے سٹرنگ تقسیم کرنا",
+      "Java 21 میں شامل ہوا۔ نتیجے میں متن کے حصے اور ملنے والے جداکار باری باری آتے ہیں۔",
+      ""
+    ],
+    "java.ArrayList.add(E)": [
+      "لسٹ کے آخر میں آئٹم شامل کرنا",
+      "اسی ArrayList کو بدلتا ہے اور true لوٹاتا ہے۔ نقل شدہ آئٹمز اور null قبول ہیں۔",
+      ""
+    ],
+    "java.ArrayList.add(int,E)": [
+      "انڈیکس پر آئٹم داخل کرنا",
+      "اس انڈیکس پر موجود اور بعد کے آئٹم کھسک جاتے ہیں۔ size() پر بھی داخل کر سکتے ہیں۔",
+      ""
+    ],
+    "java.ArrayList.get(int)": [
+      "انڈیکس سے آئٹم پڑھنا",
+      "درست انڈیکس 0 سے size() سے ایک کم تک ہیں۔ اس حد سے باہر IndexOutOfBoundsException ہوتا ہے۔",
+      ""
+    ],
+    "java.ArrayList.set(int,E)": [
+      "آئٹم بدل کر پرانی قدر لوٹانا",
+      "لسٹ کا حجم نہیں بدلتا۔ اس انڈیکس پر پہلے سے رکھا آئٹم لوٹاتا ہے۔",
+      ""
+    ],
+    "java.ArrayList.remove(int)": [
+      "انڈیکس سے آئٹم ہٹانا",
+      "ہٹایا ہوا آئٹم لوٹاتا ہے اور بعد کے آئٹم بائیں کھسکاتا ہے۔ ArrayList<Integer> میں int اس اوورلوڈ کو منتخب کرتا ہے۔",
+      ""
+    ],
+    "java.ArrayList.remove(java.lang.Object)": [
+      "پہلا برابر آئٹم ہٹانا",
+      "آئٹم ہٹانے پر true لوٹاتا ہے۔ Integer کی قدر سے ہٹانے کے لیے Integer آبجیکٹ دیں۔",
+      ""
+    ],
+    "java.ArrayList.subList(int,int)": [
+      "لسٹ کے ایک حصے کا ویو لینا",
+      "آخری انڈیکس شامل نہیں۔ ویو کی تبدیلی اصل لسٹ میں دکھتی ہے۔ ویو سے باہر اصل لسٹ کی ساخت میں تبدیلی نہ کریں۔",
+      ""
+    ],
+    "java.ArrayList.sort(java.util.Comparator)": [
+      "کمپیریٹر کے ساتھ لسٹ ترتیب دینا",
+      "اسی لسٹ میں ترتیب بدلتا ہے اور برابر عناصر کی ترتیب قائم رکھتا ہے۔ null کمپیریٹر قدرتی ترتیب استعمال کرتا ہے۔",
+      ""
+    ],
+    "java.ArrayList.getFirst()": [
+      "پہلا آئٹم لینا",
+      "Java 21 سے دستیاب ہے۔ خالی لسٹ پر NoSuchElementException ہوتا ہے۔",
+      ""
+    ],
+    "java.ArrayList.getLast()": [
+      "آخری آئٹم لینا",
+      "Java 21 سے دستیاب ہے۔ خالی لسٹ پر NoSuchElementException ہوتا ہے۔",
+      ""
+    ],
+    "java.ArrayList.removeIf(java.util.function.Predicate)": [
+      "شرط پوری کرنے والے آئٹم ہٹانا",
+      "وہ آئٹم ہٹاتا ہے جن کے لیے پریڈیکیٹ true لوٹائے۔ نتیجہ بتاتا ہے کہ لسٹ بدلی یا نہیں۔",
+      ""
+    ],
+    "java.HashMap.get(java.lang.Object)": [
+      "کلید سے قدر لینا",
+      "غائب کلید یا null قدر کے لیے null لوٹاتا ہے۔ دونوں صورتوں کا فرق جاننے کے لیے containsKey استعمال کریں۔",
+      ""
+    ],
+    "java.HashMap.put(K,V)": [
+      "قدر شامل کرنا یا بدلنا",
+      "اسی کلید کی پرانی میپنگ بدلتا ہے۔ پرانی قدر یا null لوٹاتا ہے۔",
+      ""
+    ],
+    "java.HashMap.getOrDefault(java.lang.Object,V)": [
+      "قدر یا اس کا متبادل لینا",
+      "صرف غائب کلید پر متبادل استعمال کرتا ہے۔ موجودہ null میپنگ null لوٹاتی ہے۔",
+      ""
+    ],
+    "java.HashMap.putIfAbsent(K,V)": [
+      "غائب کلید کے لیے قدر رکھنا",
+      "موجودہ null کی جگہ بھی نئی قدر رکھ سکتے ہیں۔ غیر null قدر برقرار رہتی ہے اور لوٹتی ہے۔",
+      ""
+    ],
+    "java.HashMap.containsKey(java.lang.Object)": [
+      "کلید کی موجودگی جانچنا",
+      "محفوظ قدر دیکھے بغیر کلید کی موجودگی جانچتا ہے۔",
+      ""
+    ],
+    "java.HashMap.remove(java.lang.Object)": [
+      "کلید سے میپنگ ہٹانا",
+      "پرانی قدر لوٹاتا ہے۔ غائب کلید یا پرانی null قدر پر null لوٹتا ہے۔",
+      ""
+    ],
+    "java.HashMap.computeIfAbsent(K,java.util.function.Function)": [
+      "غائب کلید کے لیے قدر نکالنا",
+      "کلید نہ ہو یا null سے میپ ہو تو فنکشن چلاتا ہے۔ null نتیجے سے میپنگ نہیں بنتی۔",
+      ""
+    ],
+    "java.HashMap.merge(K,V,java.util.function.BiFunction)": [
+      "قدر شامل کرنا یا ملانا",
+      "کوئی سابقہ غیر null قدر نہ ہو تو دی گئی قدر رکھتا ہے۔ ورنہ ملانے والا فنکشن چلاتا ہے۔ اس کا نتیجہ null ہو تو اندراج ہٹ جاتا ہے۔",
+      ""
+    ],
+    "java.HashMap.entrySet()": [
+      "کلید اور قدر کے اندراجات کا ویو لینا",
+      "ویو اصل میپ سے منسلک ہے۔ HashMap اِٹریشن کی ترتیب کی ضمانت نہیں دیتا۔",
+      ""
+    ],
+    "java.HashSet.add(E)": [
+      "منفرد آئٹم شامل کرنا",
+      "صرف نیا آئٹم شامل ہونے پر true لوٹاتا ہے۔ HashSet ایک null آئٹم قبول کرتا ہے۔",
+      ""
+    ],
+    "java.HashSet.contains(java.lang.Object)": [
+      "سیٹ میں آئٹم موجود ہونا جانچنا",
+      "رکنیت کے لیے برابری استعمال کرتا ہے۔ اپنی کلاسوں میں equals اور hashCode کو ہم آہنگ رکھیں۔",
+      ""
+    ],
+    "java.HashSet.remove(java.lang.Object)": [
+      "سیٹ سے آئٹم ہٹانا",
+      "آئٹم موجود تھا اور ہٹا دیا گیا تو true لوٹاتا ہے۔",
+      ""
+    ],
+    "java.HashSet.size()": [
+      "سیٹ کے آئٹمز گننا",
+      "منفرد آئٹمز کی تعداد لوٹاتا ہے۔ اِٹریشن کی ترتیب طے نہیں۔",
+      ""
+    ],
+    "java.HashSet.clear()": [
+      "سیٹ کے تمام آئٹم ہٹانا",
+      "اصل HashSet بدلتا ہے۔ اس کے بعد isEmpty true لوٹاتا ہے۔",
+      ""
+    ]
+  }
+}
