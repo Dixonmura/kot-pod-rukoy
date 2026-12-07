@@ -12,6 +12,13 @@ const studioLabels = <AppLanguage, Map<String, String>>{
     'Third-party materials follow their own license terms.':
         'На сторонние материалы распространяются условия их лицензий.',
     'Third-party licenses': 'Лицензии сторонних материалов',
+    'Method cards': 'Карточки методов',
+    'Export PDF': 'В PDF',
+    'Choose cards for the PDF': 'Выбери карточки для PDF',
+    'PDF preview': 'Просмотр PDF',
+    'Save PDF': 'Сохранить PDF',
+    'PDF saved': 'PDF сохранён',
+    'Could not save the PDF': 'Не удалось сохранить PDF',
   },
   AppLanguage.es: {
     'About': 'Acerca de la aplicación',
@@ -25,6 +32,13 @@ const studioLabels = <AppLanguage, Map<String, String>>{
     'Third-party materials follow their own license terms.':
         'Los materiales de terceros se rigen por sus propias licencias.',
     'Third-party licenses': 'Licencias de terceros',
+    'Method cards': 'Fichas de métodos',
+    'Export PDF': 'Exportar PDF',
+    'Choose cards for the PDF': 'Elige fichas para el PDF',
+    'PDF preview': 'Vista previa del PDF',
+    'Save PDF': 'Guardar PDF',
+    'PDF saved': 'PDF guardado',
+    'Could not save the PDF': 'No se pudo guardar el PDF',
   },
   AppLanguage.zh: {
     'About': '关于应用',
@@ -34,6 +48,13 @@ const studioLabels = <AppLanguage, Map<String, String>>{
     'Rights holder of original material': '原创材料权利人',
     'Third-party materials follow their own license terms.': '第三方材料适用各自的许可条款。',
     'Third-party licenses': '第三方许可',
+    'Method cards': '方法卡片',
+    'Export PDF': '导出 PDF',
+    'Choose cards for the PDF': '选择要导出的卡片',
+    'PDF preview': 'PDF 预览',
+    'Save PDF': '保存 PDF',
+    'PDF saved': 'PDF 已保存',
+    'Could not save the PDF': '无法保存 PDF',
   },
   AppLanguage.hi: {
     'About': 'ऐप के बारे में',
@@ -44,6 +65,13 @@ const studioLabels = <AppLanguage, Map<String, String>>{
     'Third-party materials follow their own license terms.':
         'तृतीय-पक्ष सामग्री पर उसकी अपनी लाइसेंस शर्तें लागू होती हैं।',
     'Third-party licenses': 'तृतीय-पक्ष लाइसेंस',
+    'Method cards': 'मेथड कार्ड',
+    'Export PDF': 'PDF निर्यात करें',
+    'Choose cards for the PDF': 'PDF के लिए कार्ड चुनें',
+    'PDF preview': 'PDF का पूर्वावलोकन',
+    'Save PDF': 'PDF सहेजें',
+    'PDF saved': 'PDF सहेजी गई',
+    'Could not save the PDF': 'PDF सहेजी नहीं जा सकी',
   },
   AppLanguage.ar: {
     'About': 'حول التطبيق',
@@ -54,6 +82,13 @@ const studioLabels = <AppLanguage, Map<String, String>>{
     'Third-party materials follow their own license terms.':
         'تخضع مواد الجهات الخارجية لشروط تراخيصها.',
     'Third-party licenses': 'تراخيص الجهات الخارجية',
+    'Method cards': 'بطاقات الدوال',
+    'Export PDF': 'تصدير PDF',
+    'Choose cards for the PDF': 'اختر البطاقات لملف PDF',
+    'PDF preview': 'معاينة PDF',
+    'Save PDF': 'حفظ PDF',
+    'PDF saved': 'تم حفظ PDF',
+    'Could not save the PDF': 'تعذر حفظ ملف PDF',
   },
   AppLanguage.fr: {
     'About': 'À propos de l’application',
@@ -65,6 +100,13 @@ const studioLabels = <AppLanguage, Map<String, String>>{
     'Third-party materials follow their own license terms.':
         'Les contenus tiers sont soumis à leurs propres licences.',
     'Third-party licenses': 'Licences des contenus tiers',
+    'Method cards': 'Fiches de méthodes',
+    'Export PDF': 'Exporter en PDF',
+    'Choose cards for the PDF': 'Choisir les fiches pour le PDF',
+    'PDF preview': 'Aperçu du PDF',
+    'Save PDF': 'Enregistrer le PDF',
+    'PDF saved': 'PDF enregistré',
+    'Could not save the PDF': 'Impossible d’enregistrer le PDF',
   },
   AppLanguage.bn: {
     'About': 'অ্যাপ সম্পর্কে',
@@ -75,6 +117,13 @@ const studioLabels = <AppLanguage, Map<String, String>>{
     'Third-party materials follow their own license terms.':
         'তৃতীয় পক্ষের উপকরণে তাদের নিজস্ব লাইসেন্সের শর্ত প্রযোজ্য।',
     'Third-party licenses': 'তৃতীয় পক্ষের লাইসেন্স',
+    'Method cards': 'মেথড কার্ড',
+    'Export PDF': 'PDF রপ্তানি করুন',
+    'Choose cards for the PDF': 'PDF-এর জন্য কার্ড বেছে নিন',
+    'PDF preview': 'PDF পূর্বরূপ',
+    'Save PDF': 'PDF সংরক্ষণ করুন',
+    'PDF saved': 'PDF সংরক্ষিত',
+    'Could not save the PDF': 'PDF সংরক্ষণ করা যায়নি',
   },
   AppLanguage.pt: {
     'About': 'Sobre o aplicativo',
@@ -87,6 +136,13 @@ const studioLabels = <AppLanguage, Map<String, String>>{
     'Third-party materials follow their own license terms.':
         'Os materiais de terceiros seguem suas próprias licenças.',
     'Third-party licenses': 'Licenças de terceiros',
+    'Method cards': 'Cartões de métodos',
+    'Export PDF': 'Exportar PDF',
+    'Choose cards for the PDF': 'Escolha os cartões para o PDF',
+    'PDF preview': 'Prévia do PDF',
+    'Save PDF': 'Salvar PDF',
+    'PDF saved': 'PDF salvo',
+    'Could not save the PDF': 'Não foi possível salvar o PDF',
   },
   AppLanguage.id: {
     'About': 'Tentang aplikasi',
@@ -97,6 +153,13 @@ const studioLabels = <AppLanguage, Map<String, String>>{
     'Third-party materials follow their own license terms.':
         'Materi pihak ketiga tunduk pada ketentuan lisensinya masing-masing.',
     'Third-party licenses': 'Lisensi pihak ketiga',
+    'Method cards': 'Kartu metode',
+    'Export PDF': 'Ekspor PDF',
+    'Choose cards for the PDF': 'Pilih kartu untuk PDF',
+    'PDF preview': 'Pratinjau PDF',
+    'Save PDF': 'Simpan PDF',
+    'PDF saved': 'PDF tersimpan',
+    'Could not save the PDF': 'PDF tidak dapat disimpan',
   },
   AppLanguage.ur: {
     'About': 'ایپ کے بارے میں',
@@ -107,6 +170,13 @@ const studioLabels = <AppLanguage, Map<String, String>>{
     'Third-party materials follow their own license terms.':
         'تیسرے فریق کے مواد پر اس کے لائسنس کی شرائط لاگو ہوتی ہیں۔',
     'Third-party licenses': 'تیسرے فریق کے لائسنس',
+    'Method cards': 'میتھڈ کارڈز',
+    'Export PDF': 'PDF برآمد کریں',
+    'Choose cards for the PDF': 'PDF کے لیے کارڈ منتخب کریں',
+    'PDF preview': 'PDF کا پیش منظر',
+    'Save PDF': 'PDF محفوظ کریں',
+    'PDF saved': 'PDF محفوظ ہوگئی',
+    'Could not save the PDF': 'PDF محفوظ نہیں ہو سکی',
   },
   AppLanguage.de: {
     'About': 'Über die App',
@@ -118,6 +188,13 @@ const studioLabels = <AppLanguage, Map<String, String>>{
     'Third-party materials follow their own license terms.':
         'Für Drittmaterial gelten dessen Lizenzbedingungen.',
     'Third-party licenses': 'Drittanbieterlizenzen',
+    'Method cards': 'Methodenkarten',
+    'Export PDF': 'PDF exportieren',
+    'Choose cards for the PDF': 'Karten für die PDF auswählen',
+    'PDF preview': 'PDF-Vorschau',
+    'Save PDF': 'PDF speichern',
+    'PDF saved': 'PDF gespeichert',
+    'Could not save the PDF': 'PDF konnte nicht gespeichert werden',
   },
   AppLanguage.ja: {
     'About': 'アプリについて',
@@ -128,5 +205,12 @@ const studioLabels = <AppLanguage, Map<String, String>>{
     'Third-party materials follow their own license terms.':
         '第三者の素材にはそれぞれのライセンス条件が適用されます。',
     'Third-party licenses': '第三者のライセンス',
+    'Method cards': 'メソッドカード',
+    'Export PDF': 'PDF に書き出す',
+    'Choose cards for the PDF': 'PDF に含めるカードを選択',
+    'PDF preview': 'PDF プレビュー',
+    'Save PDF': 'PDF を保存',
+    'PDF saved': 'PDF を保存しました',
+    'Could not save the PDF': 'PDF を保存できませんでした',
   },
 };

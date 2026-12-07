@@ -10,6 +10,7 @@ import 'copy_text_button.dart';
 import 'home_tabs.dart';
 import 'languages/packs.dart';
 import 'method_details.dart';
+import 'method_pdf_preview.dart';
 import 'native_docs.dart';
 import 'offline/library.dart';
 import 'offline/library_panel.dart';
@@ -1172,49 +1173,113 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
     },
   );
 
-  Widget _transferActions() => Padding(
-    padding: const EdgeInsets.fromLTRB(14, 0, 14, 8),
-    child: Wrap(
-      spacing: 4,
-      children: [
-        CopyTextButton(
-          text: [
-            for (final method in _resultsForCurrentFilters())
-              formatMethodForSharing(method),
-          ].join('\n\n—\n\n'),
-          tooltip: context.tr('Copy favorites'),
-        ),
-        PopupMenuButton<_TransferAction>(
-          tooltip: context.tr('Transfer between devices'),
-          icon: const Icon(Icons.swap_horiz),
-          onSelected: (action) async {
-            switch (action) {
-              case _TransferAction.export:
-                final copied = context.tr('Transfer code copied');
-                if (await copyPlainText(
-                  context,
-                  widget.profile.value.exportFavorites(),
-                )) {
-                  _notice(copied);
-                }
-              case _TransferAction.import:
-                _importFavorites();
-            }
-          },
-          itemBuilder: (context) => [
-            PopupMenuItem(
-              value: _TransferAction.export,
-              child: Text(context.tr('Copy transfer code')),
+  Widget _transferActions() {
+    final methods = _resultsForCurrentFilters();
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(14, 0, 14, 8),
+      child: Wrap(
+        spacing: 4,
+        children: [
+          CopyTextButton(
+            text: [for (final method in methods) formatMethodForSharing(method)]
+                .join('\n\n—\n\n'),
+            tooltip: context.tr('Copy favorites'),
+          ),
+          if (methods.isNotEmpty)
+            TextButton.icon(
+              onPressed: () => _exportFavoritesPdf(methods),
+              icon: const Icon(Icons.picture_as_pdf_outlined),
+              label: const Text('PDF'),
             ),
-            PopupMenuItem(
-              value: _TransferAction.import,
-              child: Text(context.tr('Import transfer code')),
+          PopupMenuButton<_TransferAction>(
+            tooltip: context.tr('Transfer between devices'),
+            icon: const Icon(Icons.swap_horiz),
+            onSelected: (action) async {
+              switch (action) {
+                case _TransferAction.export:
+                  final copied = context.tr('Transfer code copied');
+                  if (await copyPlainText(
+                    context,
+                    widget.profile.value.exportFavorites(),
+                  )) {
+                    _notice(copied);
+                  }
+                case _TransferAction.import:
+                  _importFavorites();
+              }
+            },
+            itemBuilder: (context) => [
+              PopupMenuItem(
+                value: _TransferAction.export,
+                child: Text(context.tr('Copy transfer code')),
+              ),
+              PopupMenuItem(
+                value: _TransferAction.import,
+                child: Text(context.tr('Import transfer code')),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _exportFavoritesPdf(List<MethodCard> methods) async {
+    if (methods.length == 1) {
+      await previewMethodPdf(context, methods);
+      return;
+    }
+    final selected = methods.map((method) => method.id).toSet();
+    final picked = await showDialog<List<MethodCard>>(
+      context: context,
+      builder: (context) => StatefulBuilder(
+        builder: (context, setSelection) => AlertDialog(
+          title: Text(context.tr('Choose cards for the PDF')),
+          content: SizedBox(
+            width: 440,
+            height: MediaQuery.sizeOf(context).height * .46,
+            child: ListView.builder(
+              itemCount: methods.length,
+              itemBuilder: (context, index) {
+                final method = methods[index];
+                return CheckboxListTile(
+                  value: selected.contains(method.id),
+                  title: Text(
+                    method.qualifiedName,
+                    textDirection: TextDirection.ltr,
+                  ),
+                  subtitle: Text(method.language.label),
+                  onChanged: (checked) => setSelection(() {
+                    if (checked == true) {
+                      selected.add(method.id);
+                    } else {
+                      selected.remove(method.id);
+                    }
+                  }),
+                );
+              },
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: Text(context.tr('Cancel')),
+            ),
+            FilledButton(
+              onPressed: selected.isEmpty
+                  ? null
+                  : () => Navigator.pop(context, [
+                      for (final method in methods)
+                        if (selected.contains(method.id)) method,
+                    ]),
+              child: Text(context.tr('PDF preview')),
             ),
           ],
         ),
-      ],
-    ),
-  );
+      ),
+    );
+    if (picked != null && mounted) await previewMethodPdf(context, picked);
+  }
 
   Future<void> _importFavorites() async {
     var code = '';

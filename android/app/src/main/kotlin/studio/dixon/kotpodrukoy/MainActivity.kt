@@ -16,6 +16,9 @@ import java.io.File
 import java.io.IOException
 
 class MainActivity : FlutterActivity() {
+    private data class PendingPdf(val bytes: ByteArray, val reply: MethodChannel.Result)
+    private var pendingPdf: PendingPdf? = null
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "studio.dixon.kotpodrukoy/system")
@@ -28,6 +31,7 @@ class MainActivity : FlutterActivity() {
                                 launch(Intent(Intent.ACTION_VIEW, uri)),
                         )
                     }
+                    "savePdf" -> savePdf(call.argument("name"), call.argument("bytes"), result)
                     "installUpdate" -> {
                         val path = call.arguments as? String
                         result.success(if (path == null) "error" else installUpdate(path))
@@ -49,6 +53,57 @@ class MainActivity : FlutterActivity() {
                     else -> result.notImplemented()
                 }
             }
+    }
+
+    @Suppress("DEPRECATION")
+    private fun savePdf(name: String?, bytes: ByteArray?, reply: MethodChannel.Result) {
+        if (name == null || bytes == null || pendingPdf != null) {
+            reply.error("pdfSaveInvalid", "Cannot create a PDF with the supplied arguments", null)
+            return
+        }
+        val picker = Intent(Intent.ACTION_CREATE_DOCUMENT)
+            .addCategory(Intent.CATEGORY_OPENABLE)
+            .setType("application/pdf")
+            .putExtra(Intent.EXTRA_TITLE, name)
+        pendingPdf = PendingPdf(bytes, reply)
+        try {
+            startActivityForResult(picker, SAVE_PDF)
+        } catch (_: ActivityNotFoundException) {
+            pendingPdf = null
+            reply.error("pdfSaveUnavailable", "Android file picker unavailable", null)
+        } catch (_: SecurityException) {
+            pendingPdf = null
+            reply.error("pdfSaveUnavailable", "Android file picker unavailable", null)
+        }
+    }
+
+    @Suppress("DEPRECATION")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode != SAVE_PDF) return
+        val pending = pendingPdf ?: return
+        pendingPdf = null
+        val destination = data?.data
+        if (resultCode != RESULT_OK || destination == null) {
+            pending.reply.success(false)
+            return
+        }
+        Thread {
+            try {
+                val output = contentResolver.openOutputStream(destination, "wt")
+                    ?: throw IOException("Could not open selected document")
+                output.use { it.write(pending.bytes) }
+                runOnUiThread { pending.reply.success(true) }
+            } catch (error: IOException) {
+                runOnUiThread { pending.reply.error("pdfSaveFailed", error.message, null) }
+            } catch (error: SecurityException) {
+                runOnUiThread { pending.reply.error("pdfSaveFailed", error.message, null) }
+            }
+        }.start()
+    }
+
+    private companion object {
+        const val SAVE_PDF = 1811
     }
 
     private fun launch(intent: Intent): Boolean = try {

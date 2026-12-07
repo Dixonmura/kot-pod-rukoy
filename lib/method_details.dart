@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'catalog.dart';
 import 'copy_text_button.dart';
+import 'method_pdf_preview.dart';
 import 'reading_theme.dart';
 
 String formatMethodForSharing(MethodCard method) => [
@@ -58,6 +59,11 @@ class MethodDetails extends StatelessWidget {
             CopyTextButton(
               text: formatMethodForSharing(method),
               tooltip: context.tr('Copy method card'),
+            ),
+            IconButton(
+              tooltip: context.tr('Export PDF'),
+              icon: const Icon(Icons.picture_as_pdf_outlined),
+              onPressed: () => previewMethodPdf(context, [method]),
             ),
             ?trailing,
           ],
