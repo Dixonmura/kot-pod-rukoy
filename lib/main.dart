@@ -66,7 +66,11 @@ class _AppState extends State<App> {
 
   Future<Catalog> _restoreStartupState() async {
     // Let the catalog and saved settings load while the launch scene is visible.
-    await Future.wait([widget.catalog, _restoreProfile()]);
+    await Future.wait([
+      widget.catalog,
+      _restoreProfile(),
+      if (widget.languages case final packs?) packs.initialize(),
+    ]);
     return widget.catalog;
   }
 
@@ -153,6 +157,11 @@ class _AppState extends State<App> {
               }
               final catalog = snapshot.data;
               if (catalog == null) {
+                if (widget.loadProfile == null) {
+                  return const Scaffold(
+                    body: Center(child: CircularProgressIndicator()),
+                  );
+                }
                 return StudioSplash(
                   title: appDisplayName(profile.interfaceLanguage),
                   palette: palette,
