@@ -20,6 +20,7 @@ class StudioSplash extends StatelessWidget {
       child: LayoutBuilder(
         builder: (context, constraints) {
           final portrait = constraints.maxHeight >= constraints.maxWidth;
+          final tall = constraints.maxHeight > constraints.maxWidth * 16 / 9;
           final orientation = portrait ? 'portrait' : 'landscape';
           final reduceMotion = MediaQuery.disableAnimationsOf(context);
           final image = reduceMotion
@@ -33,8 +34,10 @@ class StudioSplash extends StatelessWidget {
             children: [
               Image.asset(
                 'assets/splash/$image',
-                fit: BoxFit.cover,
-                alignment: const Alignment(0, .1),
+                fit: tall ? BoxFit.fitWidth : BoxFit.cover,
+                alignment: tall
+                    ? Alignment.bottomCenter
+                    : const Alignment(0, .1),
                 excludeFromSemantics: true,
                 errorBuilder: (context, error, stack) =>
                     const SizedBox.shrink(),

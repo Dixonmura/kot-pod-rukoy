@@ -7,11 +7,14 @@ import 'package:kotpodrukoy/main.dart';
 import 'package:kotpodrukoy/profile.dart';
 import 'package:kotpodrukoy/reference_screen.dart';
 import 'package:kotpodrukoy/studio_splash.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   testWidgets('shows studio branding while the catalog or profile is loading', (
     tester,
   ) async {
+    await tester.binding.setSurfaceSize(const Size(390, 860));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
     final catalog = Completer<Catalog>();
     final profile = Completer<LibraryProfile>();
     await tester.pumpWidget(
@@ -26,6 +29,7 @@ void main() {
     expect(find.byType(StudioSplash), findsOneWidget);
     expect(find.text('Кот под рукой'), findsOneWidget);
     expect(find.text('by Dixon Studio'), findsOneWidget);
+    expect(tester.widget<Image>(find.byType(Image)).fit, BoxFit.fitWidth);
 
     catalog.complete(
       Catalog([
