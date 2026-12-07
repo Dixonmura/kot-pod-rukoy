@@ -70,6 +70,7 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
   final _librarySearch = LibrarySearch();
   List<InstalledDocumentation> _searchedDocuments = const [];
   String? _libraryQuery;
+  LibraryKeywords _searchedKeywords = const {};
   Future<List<DocumentationMatch>>? _libraryResults;
 
   bool _showTab(DocumentationSource source) =>
@@ -788,11 +789,14 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
     if (documents.isEmpty) {
       return _resultList(matches, wide: wide, selection: selection);
     }
+    final keywords = context.documentationKeywords;
     if (_libraryResults == null ||
         _libraryQuery != query ||
-        !listEquals(_searchedDocuments, documents)) {
+        !listEquals(_searchedDocuments, documents) ||
+        !mapEquals(_searchedKeywords, keywords)) {
       _libraryQuery = query;
       _searchedDocuments = documents;
+      _searchedKeywords = keywords;
       _librarySearch.retain(library.installed);
       final request = Future<List<DocumentationMatch>>.delayed(
         Duration(milliseconds: query.isEmpty ? 0 : 160),
@@ -802,7 +806,7 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
               _searchedDocuments != documents) {
             return const <DocumentationMatch>[];
           }
-          return _librarySearch.find(documents, query);
+          return _librarySearch.find(documents, query, keywords: keywords);
         },
       );
       _libraryResults = request;

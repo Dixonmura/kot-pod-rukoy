@@ -11,6 +11,7 @@ import 'search.dart';
 import 'search_screen.dart';
 import 'sources.dart';
 import 'storage.dart';
+import 'translations.dart';
 
 class LibraryPanel extends StatefulWidget {
   const LibraryPanel({
@@ -64,7 +65,11 @@ class _LibraryPanelState extends State<LibraryPanel> {
   Widget build(BuildContext context) {
     final storage = widget.library;
     return ListenableBuilder(
-      listenable: Listenable.merge([storage, widget.profile]),
+      listenable: Listenable.merge([
+        storage,
+        storage?.translations,
+        widget.profile,
+      ]),
       builder: (context, child) {
         final page = _page;
         final active =
@@ -257,6 +262,34 @@ class _LibraryCard extends StatelessWidget {
     }
   }
 
+  Future<void> _changeTranslation(
+    BuildContext context,
+    LibraryTranslations translations, {
+    required bool installed,
+  }) async {
+    final summary = russianReference[source]!;
+    final yes = await _confirm(
+      context,
+      title: context.tr(
+        installed ? 'Remove Russian reference?' : 'Download Russian reference?',
+      ),
+      description: installed
+          ? context.tr('The translation will be removed from this device.')
+          : context.tr(
+              'Includes {count} topics. Select Russian as the documentation language to read them.',
+              {'count': summary.topics},
+            ),
+      action: context.tr(installed ? 'Remove' : 'Download'),
+    );
+    if (!yes || !context.mounted) return;
+    await _run(
+      context,
+      () => installed
+          ? translations.remove(source)
+          : translations.download(source),
+    );
+  }
+
   Future<void> _download(BuildContext context) async {
     final yes = await _confirm(
       context,
@@ -322,6 +355,9 @@ class _LibraryCard extends StatelessWidget {
     final current = activity?.source.id == source.id ? activity : null;
     final ready = (library?.ready ?? false) && activity == null;
     final installed = library?[source];
+    final translations = library?.translations;
+    final russian = translations?.installed[source.id];
+    final summary = russianReference[source];
     final scheme = Theme.of(context).colorScheme;
     final state = switch (current?.operation) {
       LibraryOperation.download => context.tr('Downloading…'),
@@ -440,6 +476,35 @@ class _LibraryCard extends StatelessWidget {
                     onSelected: (visible) => _run(
                       context,
                       () => profile.setHomeTab(source.id, visible),
+                    ),
+                  ),
+                if (translations != null &&
+                    summary != null &&
+                    (installed != null || russian != null))
+                  TextButton.icon(
+                    key: ValueKey('russian-reference-${source.id}'),
+                    onPressed: translations.busy
+                        ? null
+                        : () => _changeTranslation(
+                            context,
+                            translations,
+                            installed: russian != null,
+                          ),
+                    icon: Icon(
+                      russian == null
+                          ? Icons.download_outlined
+                          : Icons.delete_outline,
+                      size: 17,
+                    ),
+                    label: Text(
+                      russian == null
+                          ? context.tr(
+                              'Download Russian · {count} topics · ≈ {size} KiB',
+                              {'count': summary.topics, 'size': summary.kib},
+                            )
+                          : context.tr('Remove Russian · {size} KiB', {
+                              'size': (russian.bytes / 1024).ceil(),
+                            }),
                     ),
                   ),
                 if (source.catalogLanguage != null)

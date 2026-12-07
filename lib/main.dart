@@ -79,6 +79,7 @@ class _AppState extends State<App> {
   void initState() {
     super.initState();
     unawaited(widget.library?.initialize());
+    unawaited(widget.library?.translations.initialize());
     unawaited(widget.languages?.initialize());
   }
 
@@ -92,7 +93,11 @@ class _AppState extends State<App> {
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
-    listenable: Listenable.merge([_profile, widget.languages]),
+    listenable: Listenable.merge([
+      _profile,
+      widget.languages,
+      widget.library?.translations,
+    ]),
     builder: (context, child) {
       final profile = _profile.value;
       final interface = widget.languages?[profile.interfaceLanguage];
@@ -110,6 +115,8 @@ class _AppState extends State<App> {
         builder: (context, child) => KotLocalization(
           interface: interface,
           documentation: documentation,
+          libraryTranslations:
+              widget.library?.translations.installed ?? const {},
           child: child!,
         ),
         home: AnnotatedRegion<SystemUiOverlayStyle>(

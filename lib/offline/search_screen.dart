@@ -58,9 +58,12 @@ class _LibrarySearchScreenState extends State<LibrarySearchScreen> {
   Timer? _debounce;
   Future<List<DocumentationMatch>>? _results;
 
+  LibraryKeywords _keywords = const {};
+
   @override
-  void initState() {
-    super.initState();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _keywords = context.documentationKeywords;
     _results = _search();
   }
 
@@ -71,7 +74,7 @@ class _LibrarySearchScreenState extends State<LibrarySearchScreen> {
         .where((doc) => _selection == null || doc.source == _selection)
         .toList();
     _searcher.retain(widget.library.installed);
-    return _searcher.find(documents, query);
+    return _searcher.find(documents, query, keywords: _keywords);
   }
 
   void _submit() {

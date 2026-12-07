@@ -8,6 +8,7 @@ import 'package:path_provider/path_provider.dart';
 import '../downloads.dart';
 import 'sources.dart';
 import 'storage.dart';
+import 'translations.dart';
 
 enum LibraryOperation { download, unpack, remove }
 
@@ -29,6 +30,10 @@ class DocumentationLibrary extends ChangeNotifier {
   final Future<Directory> Function() directory;
   final Downloads downloads;
   final AssetBundle? bundledAssets;
+  late final translations = LibraryTranslations(
+    supportDirectory: directory,
+    downloads: downloads,
+  );
   final _documents = <String, InstalledDocumentation>{};
   Future<void>? _initializing;
   bool _closed = false;
@@ -305,6 +310,7 @@ class DocumentationLibrary extends ChangeNotifier {
   @override
   void dispose() {
     _closed = true;
+    translations.dispose();
     super.dispose();
   }
 }

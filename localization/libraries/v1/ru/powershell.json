@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "language": "ru",
+  "library": "powershell",
+  "pages": {
+    "microsoft.powershell.core/about/about.html": {
+      "title": "PowerShell — оглавление",
+      "keywords": "оглавление начало справка руководство",
+      "markdown": "Русская справка по PowerShell 7.6. Здесь собраны основные темы. Для параметров и подробностей можно открыть английский оригинал.\n\n- [Get-Help](/microsoft.powershell.core/get-help.html)\n- [Get-Command](/microsoft.powershell.core/get-command.html)\n- [Get-ChildItem](/microsoft.powershell.management/get-childitem.html)\n- [Get-Content](/microsoft.powershell.management/get-content.html)\n- [Set-Location](/microsoft.powershell.management/set-location.html)\n- [Get-Location](/microsoft.powershell.management/get-location.html)\n- [Select-Object](/microsoft.powershell.utility/select-object.html)\n- [Where-Object](/microsoft.powershell.core/where-object.html)\n- [ForEach-Object](/microsoft.powershell.core/foreach-object.html)\n- [Sort-Object](/microsoft.powershell.utility/sort-object.html)\n- [Test-Path](/microsoft.powershell.management/test-path.html)\n- [Copy-Item](/microsoft.powershell.management/copy-item.html)\n- [Join-Path](/microsoft.powershell.management/join-path.html)\n- [Get-Member](/microsoft.powershell.utility/get-member.html)"
+    },
+    "microsoft.powershell.core/get-help.html": {
+      "title": "Get-Help",
+      "keywords": "помощь справка параметры примеры",
+      "markdown": "Показывает справку о команде, функции или теме `about_*`. `-Examples` выводит примеры, если они есть в справке. При отсутствии полного локального файла PowerShell может вывести справку, построенную по синтаксису.\n\n### Пример\n\n```powershell\nGet-Help Get-ChildItem -Examples\n```"
+    },
+    "microsoft.powershell.core/get-command.html": {
+      "title": "Get-Command",
+      "keywords": "найти команды командлеты модуль поиск синтаксис",
+      "markdown": "Находит команды по имени, шаблону, модулю или типу. Выводит сведения о команде. С `-Syntax` можно посмотреть допустимые способы вызова.\n\n### Пример\n\n```powershell\nGet-Command -Name Get-Content -Syntax\n```"
+    },
+    "microsoft.powershell.management/get-childitem.html": {
+      "title": "Get-ChildItem",
+      "keywords": "файлы каталоги содержимое список перечислить рекурсивно",
+      "markdown": "Перечисляет дочерние элементы указанного места. В файловой системе `-File` оставляет файлы, `-Directory` — каталоги, а `-Recurse` добавляет вложенные уровни. Используй `-LiteralPath`, когда путь нужно трактовать буквально.\n\n### Пример\n\n```powershell\nGet-ChildItem -LiteralPath . -File\n```"
+    },
+    "microsoft.powershell.management/get-content.html": {
+      "title": "Get-Content",
+      "keywords": "прочитать содержимое файл строки текст",
+      "markdown": "Читает содержимое элемента, например текстового файла. Обычный режим возвращает по объекту строки, а `-Raw` возвращает весь текст одним значением. `-TotalCount` позволяет взять первые строки.\n\n### Пример\n\n```powershell\nGet-Content -LiteralPath README.md -TotalCount 5\n```"
+    },
+    "microsoft.powershell.management/set-location.html": {
+      "title": "Set-Location",
+      "keywords": "сменить каталог путь перейти cd рабочая папка",
+      "markdown": "Меняет текущее расположение в сеансе PowerShell. Расположением может быть папка или путь другого поставщика, например реестра. `-LiteralPath` воспринимает квадратные скобки и другие знаки пути буквально.\n\n### Пример\n\n```powershell\nSet-Location -LiteralPath ..\n```"
+    },
+    "microsoft.powershell.management/get-location.html": {
+      "title": "Get-Location",
+      "keywords": "показать каталог текущий путь pwd папка",
+      "markdown": "Возвращает объект текущего расположения. Для получения строки пути используй свойство `Path`. У разных дисков PowerShell могут быть свои запомненные расположения.\n\n### Пример\n\n```powershell\n(Get-Location).Path\n```"
+    },
+    "microsoft.powershell.utility/select-object.html": {
+      "title": "Select-Object",
+      "keywords": "выбор свойства объекты первые элементы колонки",
+      "markdown": "Выбирает свойства или ограничивает количество объектов. `-Property` создаёт объекты с указанными свойствами, а `-ExpandProperty` извлекает само значение одного свойства. `-First` ограничивает количество результатов.\n\n### Пример\n\n```powershell\nGet-ChildItem -File | Select-Object -First 5 -Property Name, Length\n```"
+    },
+    "microsoft.powershell.core/where-object.html": {
+      "title": "Where-Object",
+      "keywords": "фильтр фильтрация отбор условие объекты",
+      "markdown": "Оставляет объекты, для которых условие истинно. В блоке сценария `$_` ссылается на текущий объект. Простое сравнение также можно записать без блока, указав свойство и оператор.\n\n### Пример\n\n```powershell\nGet-ChildItem -File | Where-Object { $_.Length -gt 1KB }\n```"
+    },
+    "microsoft.powershell.core/foreach-object.html": {
+      "title": "ForEach-Object",
+      "keywords": "обработка перебор конвейер каждый объект",
+      "markdown": "Выполняет блок для каждого входного объекта конвейера. Текущий объект доступен как `$_`. Вариант `-Parallel` выполняет блоки параллельно и не гарантирует порядок результатов.\n\n### Пример\n\n```powershell\nGet-ChildItem -File | ForEach-Object { $_.Name }\n```"
+    },
+    "microsoft.powershell.utility/sort-object.html": {
+      "title": "Sort-Object",
+      "keywords": "сортировка порядок сравнение объекты",
+      "markdown": "Сортирует объекты по указанным свойствам. `-Descending` обращает порядок, а `-Unique` оставляет по одному из равных при сортировке объектов.\n\n### Пример\n\n```powershell\nGet-ChildItem -File | Sort-Object Length -Descending\n```"
+    },
+    "microsoft.powershell.management/test-path.html": {
+      "title": "Test-Path",
+      "keywords": "проверить существует путь файл каталог",
+      "markdown": "Проверяет, существует ли путь, и возвращает логическое значение. `-PathType Leaf` проверяет конечный элемент, например обычный файл, а `-PathType Container` — контейнер, например каталог.\n\n### Пример\n\n```powershell\nTest-Path -LiteralPath README.md -PathType Leaf\n```"
+    },
+    "microsoft.powershell.management/copy-item.html": {
+      "title": "Copy-Item",
+      "keywords": "копировать файл каталог скопировать резервная копия",
+      "markdown": "Копирует элемент по указанному пути. Для копирования дерева каталогов добавь `-Recurse`. Чтобы проверить план действий без копирования, используй `-WhatIf`.\n\n### Пример\n\n```powershell\nCopy-Item -LiteralPath README.md -Destination README.copy.md -WhatIf\n```"
+    },
+    "microsoft.powershell.management/join-path.html": {
+      "title": "Join-Path",
+      "keywords": "соединить объединить составить путь каталоги",
+      "markdown": "Соединяет компоненты пути, используя разделитель поставщика. Для обычного соединения существование результата не требуется. `-Resolve` дополнительно разрешает путь к существующим элементам.\n\n### Пример\n\n```powershell\nJoin-Path -Path (Get-Location).Path -ChildPath README.md\n```"
+    },
+    "microsoft.powershell.utility/get-member.html": {
+      "title": "Get-Member",
+      "keywords": "посмотреть свойства методы тип объекта",
+      "markdown": "Показывает тип и доступные члены входных объектов. С `-MemberType Property` можно увидеть свойства, которые затем удобно использовать для отбора и вывода.\n\n### Пример\n\n```powershell\nGet-Item -LiteralPath . | Get-Member -MemberType Property\n```"
+    }
+  }
+}

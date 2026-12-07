@@ -3,6 +3,18 @@ import 'packs.dart';
 // These labels are also available to packs downloaded before the library update.
 const bundledLibraryLabels = <AppLanguage, Map<String, String>>{
   AppLanguage.ru: {
+    'Russian reference': 'Русская справка',
+    'English original': 'Английский оригинал',
+    'Download Russian reference?': 'Скачать русскую справку?',
+    'Remove Russian reference?': 'Удалить русскую справку?',
+    'The translation will be removed from this device.':
+        'Перевод будет удалён с этого устройства.',
+    'Includes {count} topics. Select Russian as the documentation language to read them.': 'Тем в пакете: {count}. Для чтения выбери русский в настройках языка документации.',
+    'Download Russian · {count} topics · ≈ {size} KiB':
+        'Скачать русский · тем: {count} · ≈ {size} КиБ',
+    'Remove Russian · {size} KiB': 'Удалить русский · {size} КиБ',
+    'The reference translation is invalid.':
+        'Не удалось прочитать пакет перевода справочника.',
     'All': 'Все',
     'More': 'Ещё',
     'Show on home': 'Показывать на главной',

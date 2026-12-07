@@ -7,6 +7,8 @@ import 'package:path/path.dart' as p;
 import 'storage.dart';
 import 'sources.dart';
 
+typedef LibraryKeywords = Map<String, Map<(String, String), String>>;
+
 class DocumentationLocation {
   const DocumentationLocation(this.path, [this.fragment = '']);
 
@@ -53,7 +55,12 @@ class DocumentationEntry {
   static String _key(String value) =>
       value.trim().toLowerCase().replaceAll(' ', '');
 
-  int? rank(String exact, String identifier, List<String> words) {
+  int? rank(
+    String exact,
+    String identifier,
+    List<String> words, {
+    String? localized,
+  }) {
     if (_fullName == exact) return 0;
     if (_shortName == exact) return 1;
     if (_identifier(_fullName) == identifier ||
@@ -64,7 +71,11 @@ class DocumentationEntry {
       return 3;
     }
     if (_fullName.contains(identifier)) return 4;
-    if (words.isNotEmpty && words.every(_terms.contains)) return 5;
+    if (words.every(
+      (word) => _terms.contains(word) || (localized?.contains(word) ?? false),
+    )) {
+      return 5;
+    }
     return null;
   }
 }
@@ -85,6 +96,7 @@ List<DocumentationMatch> searchDocumentation(
   Map<InstalledDocumentation, List<DocumentationEntry>> indexes,
   String query, {
   int limit = 100,
+  LibraryKeywords keywords = const {},
 }) {
   final exact = DocumentationEntry._key(query);
   if (exact.isEmpty) return const [];
@@ -92,8 +104,14 @@ List<DocumentationMatch> searchDocumentation(
   final words = query.toLowerCase().trim().split(RegExp(r'\s+'));
   final ranked = List.generate(6, (_) => <DocumentationMatch>[]);
   for (final index in indexes.entries) {
+    final localized = keywords[index.key.source.id];
     for (final entry in index.value) {
-      final rank = entry.rank(exact, identifier, words);
+      final rank = entry.rank(
+        exact,
+        identifier,
+        words,
+        localized: localized?[(entry.location.path, entry.location.fragment)],
+      );
       if (rank != null && ranked[rank].length < limit) {
         ranked[rank].add(DocumentationMatch(index.key, entry));
       }
@@ -110,8 +128,9 @@ class LibrarySearch {
 
   Future<List<DocumentationMatch>> find(
     Iterable<InstalledDocumentation> documents,
-    String query,
-  ) async {
+    String query, {
+    LibraryKeywords keywords = const {},
+  }) async {
     final indexes = <InstalledDocumentation, List<DocumentationEntry>>{};
     Exception? failure;
     for (final document in documents) {
@@ -132,7 +151,7 @@ class LibrarySearch {
           for (final entry in index.value) DocumentationMatch(index.key, entry),
       ];
     }
-    return searchDocumentation(indexes, query);
+    return searchDocumentation(indexes, query, keywords: keywords);
   }
 }
 

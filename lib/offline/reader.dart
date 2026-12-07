@@ -12,9 +12,11 @@ import 'package:path/path.dart' as p;
 
 import '../catalog.dart';
 import '../copy_text_button.dart';
+import '../languages/packs.dart';
 import 'search.dart';
 import 'sources.dart';
 import 'storage.dart';
+import 'translations.dart';
 
 typedef DocumentationPageOpener = void Function(
   InstalledDocumentation document,
@@ -27,6 +29,7 @@ void openLocalPage(
   DocumentationLocation location,
   void Function(Uri) openLink, {
   MethodCard? note,
+  bool showOriginal = false,
 }) {
   Navigator.of(context).push(
     MaterialPageRoute<void>(
@@ -35,6 +38,7 @@ void openLocalPage(
         location: location,
         openLink: openLink,
         note: note,
+        showOriginal: showOriginal,
       ),
     ),
   );
@@ -72,12 +76,14 @@ class DocumentationReader extends StatefulWidget {
     required this.location,
     required this.openLink,
     this.note,
+    this.showOriginal = false,
   });
 
   final InstalledDocumentation document;
   final DocumentationLocation location;
   final void Function(Uri) openLink;
   final MethodCard? note;
+  final bool showOriginal;
 
   @override
   State<DocumentationReader> createState() => _DocumentationReaderState();
@@ -85,6 +91,7 @@ class DocumentationReader extends StatefulWidget {
 
 class _DocumentationReaderState extends State<DocumentationReader> {
   late final _page = _read(widget.document, widget.location);
+  late bool _showOriginal = widget.showOriginal;
 
   static Future<({String body, bool focused})> _read(
     InstalledDocumentation document,
@@ -176,114 +183,174 @@ class _DocumentationReaderState extends State<DocumentationReader> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return FutureBuilder(
-      future: _page,
-      builder: (context, snapshot) => Scaffold(
-        appBar: AppBar(
-          title: Text(widget.document.source.label),
-          actions: [
-            if (snapshot.data?.focused ?? false)
-              IconButton(
-                tooltip: context.tr('Full page'),
-                onPressed: () => openLocalPage(
-                  context,
-                  widget.document,
-                  DocumentationLocation(widget.location.path),
-                  widget.openLink,
+    final source = widget.document.source;
+    final showLanguage =
+        context.documentationLanguage == AppLanguage.ru &&
+        russianReference.containsKey(source);
+    final topic = context
+        .translationFor(source)
+        ?.topics[(widget.location.path, widget.location.fragment)];
+    final translated = topic != null && !_showOriginal;
+    return FutureBuilder<({String body, bool focused})>(
+      future: translated ? null : _page,
+      builder: (context, snapshot) {
+        final article = translated
+            ? AsyncSnapshot.withData(ConnectionState.done, (
+                body: _articleBody(
+                  md.markdownToHtml(
+                    '# ${topic.title}\n\n${topic.markdown}',
+                    extensionSet: md.ExtensionSet.gitHubFlavored,
+                  ),
+                ).innerHtml,
+                focused: false,
+              ))
+            : snapshot;
+        return Scaffold(
+          appBar: AppBar(
+            title: Text(widget.document.source.label),
+            actions: [
+              if (article.data?.focused ?? false)
+                IconButton(
+                  tooltip: context.tr('Full page'),
+                  onPressed: () => openLocalPage(
+                    context,
+                    widget.document,
+                    DocumentationLocation(widget.location.path),
+                    widget.openLink,
+                    showOriginal: true,
+                  ),
+                  icon: const Icon(Icons.article_outlined),
                 ),
-                icon: const Icon(Icons.article_outlined),
-              ),
-          ],
-        ),
-        body: SafeArea(
-          top: false,
-          child: switch (snapshot) {
-            AsyncSnapshot(:final data?) => Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 950),
-                child: SelectionArea(
-                  child: CustomScrollView(
-                    slivers: [
-                      if (widget.note case final MethodCard note)
-                        SliverToBoxAdapter(
-                          child: Padding(
-                            padding: const EdgeInsets.fromLTRB(16, 12, 16, 2),
-                            child: Card(
-                              child: Padding(
-                                padding: const EdgeInsets.all(14),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      context.tr(
-                                        'Short explanation · {language}',
-                                        {
-                                          'language': context
-                                              .documentationLanguage
-                                              .nativeName,
-                                        },
-                                      ),
-                                      style: theme.textTheme.titleSmall,
+            ],
+          ),
+          body: SafeArea(
+            top: false,
+            child: switch (article) {
+              AsyncSnapshot(:final data?) => Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 950),
+                  child: SelectionArea(
+                    child: CustomScrollView(
+                      slivers: [
+                        if (showLanguage)
+                          SliverToBoxAdapter(
+                            child: Padding(
+                              padding: const EdgeInsets.fromLTRB(18, 8, 18, 0),
+                              child: Wrap(
+                                alignment: WrapAlignment.spaceBetween,
+                                crossAxisAlignment: WrapCrossAlignment.center,
+                                spacing: 10,
+                                children: [
+                                  Text(
+                                    context.tr(
+                                      translated
+                                          ? 'Russian reference'
+                                          : 'English original',
                                     ),
-                                    const SizedBox(height: 8),
-                                    Text(note.summary),
-                                    Text(note.detail),
-                                  ],
+                                    style: theme.textTheme.labelLarge,
+                                  ),
+                                  if (topic != null)
+                                    TextButton(
+                                      key: const ValueKey(
+                                        'toggle-reference-language',
+                                      ),
+                                      onPressed: () => setState(
+                                        () => _showOriginal = !_showOriginal,
+                                      ),
+                                      child: Text(
+                                        context.tr(
+                                          translated
+                                              ? 'English original'
+                                              : 'Russian reference',
+                                        ),
+                                      ),
+                                    ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        if (widget.note case final MethodCard note)
+                          SliverToBoxAdapter(
+                            child: Padding(
+                              padding: const EdgeInsets.fromLTRB(16, 12, 16, 2),
+                              child: Card(
+                                child: Padding(
+                                  padding: const EdgeInsets.all(14),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        context.tr(
+                                          'Short explanation · {language}',
+                                          {
+                                            'language': context
+                                                .documentationLanguage
+                                                .nativeName,
+                                          },
+                                        ),
+                                        style: theme.textTheme.titleSmall,
+                                      ),
+                                      const SizedBox(height: 8),
+                                      Text(note.summary),
+                                      Text(note.detail),
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),
                           ),
-                        ),
-                      SliverPadding(
-                        padding: const EdgeInsets.fromLTRB(18, 12, 18, 34),
-                        sliver: HtmlWidget(
-                          data.body,
-                          renderMode: RenderMode.sliverList,
-                          textStyle: theme.textTheme.bodyMedium?.copyWith(
-                            height: 1.48,
+                        SliverPadding(
+                          padding: const EdgeInsets.fromLTRB(18, 12, 18, 34),
+                          sliver: HtmlWidget(
+                            data.body,
+                            renderMode: RenderMode.sliverList,
+                            textStyle: theme.textTheme.bodyMedium?.copyWith(
+                              height: 1.48,
+                            ),
+                            onTapUrl: _tap,
+                            customWidgetBuilder: _articleWidget,
+                            customStylesBuilder: (element) => switch (element
+                                .localName) {
+                              'pre' => {
+                                'padding': '12px',
+                                'white-space': 'pre',
+                                'border':
+                                    '1px solid ${_cssColor(_articleCodeBorder(theme.colorScheme))}',
+                                'border-radius': '8px',
+                                'background-color': _cssColor(
+                                  theme.colorScheme.surfaceContainerHighest,
+                                ),
+                              },
+                              'a' => {
+                                'color': _cssColor(theme.colorScheme.primary),
+                              },
+                              _ => null,
+                            },
                           ),
-                          onTapUrl: _tap,
-                          customWidgetBuilder: _articleWidget,
-                          customStylesBuilder: (element) => switch (element
-                              .localName) {
-                            'pre' => {
-                              'padding': '12px',
-                              'white-space': 'pre',
-                              'border':
-                                  '1px solid ${_cssColor(_articleCodeBorder(theme.colorScheme))}',
-                              'border-radius': '8px',
-                              'background-color': _cssColor(
-                                theme.colorScheme.surfaceContainerHighest,
-                              ),
-                            },
-                            'a' => {
-                              'color': _cssColor(theme.colorScheme.primary),
-                            },
-                            _ => null,
-                          },
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
-            AsyncSnapshot(:final error?) => Center(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Text(
-                  error is FileSystemException
-                      ? context.tr(
-                          'This page is missing from the downloaded library',
-                        )
-                      : context.tr('Could not read the page'),
+              AsyncSnapshot(:final error?) => Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Text(
+                    error is FileSystemException
+                        ? context.tr(
+                            'This page is missing from the downloaded library',
+                          )
+                        : context.tr('Could not read the page'),
+                  ),
                 ),
               ),
-            ),
-            _ => const Center(child: CircularProgressIndicator()),
-          },
-        ),
-      ),
+              _ => const Center(child: CircularProgressIndicator()),
+            },
+          ),
+        );
+      },
     );
   }
 }
@@ -348,16 +415,7 @@ String _cssColor(Color color) =>
   final article = document.content(location.path).readAsStringSync();
   final isMarkdown = location.path.endsWith('.md');
   final rendered = isMarkdown ? _markdown(document, article) : article;
-  final parsed = html_parser.parse(rendered);
-  final body = parsed.querySelector('main, [role=main]') ?? parsed.body!;
-  for (final element in body.querySelectorAll(
-    'script, style, meta, link, iframe, object, embed, form, input, video, audio, nav, .headerlink',
-  )) {
-    element.remove();
-  }
-  for (final element in body.querySelectorAll('[style]')) {
-    element.attributes.remove('style');
-  }
+  final body = _articleBody(rendered);
   if (isMarkdown) {
     final headings = markdownHeadings(article);
     for (final (index, element)
@@ -377,6 +435,20 @@ String _cssColor(Color color) =>
     }
   }
   return (body: body.innerHtml, focused: false);
+}
+
+html.Element _articleBody(String rendered) {
+  final parsed = html_parser.parse(rendered);
+  final body = parsed.querySelector('main, [role=main]') ?? parsed.body!;
+  for (final element in body.querySelectorAll(
+    'script, style, meta, link, iframe, object, embed, form, input, video, audio, nav, .headerlink',
+  )) {
+    element.remove();
+  }
+  for (final element in body.querySelectorAll('[style]')) {
+    element.attributes.remove('style');
+  }
+  return body;
 }
 
 String? _section(html.Element anchor) {

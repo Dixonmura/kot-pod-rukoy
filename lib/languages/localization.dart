@@ -1,5 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../offline/search.dart';
+import '../offline/sources.dart';
+import '../offline/translations.dart';
 import 'library_labels.dart';
 import 'packs.dart';
 
@@ -11,16 +14,19 @@ class KotLocalization extends InheritedWidget {
     super.key,
     required this.interface,
     required this.documentation,
+    this.libraryTranslations = const {},
     required super.child,
   });
 
   final LanguagePack? interface;
   final LanguagePack? documentation;
+  final Map<String, LibraryTranslation> libraryTranslations;
 
   @override
   bool updateShouldNotify(KotLocalization oldWidget) =>
       interface != oldWidget.interface ||
-      documentation != oldWidget.documentation;
+      documentation != oldWidget.documentation ||
+      libraryTranslations != oldWidget.libraryTranslations;
 }
 
 final _placeholder = RegExp(r'\{([a-zA-Z0-9_]+)\}');
@@ -34,6 +40,20 @@ extension KotText on BuildContext {
 
   AppLanguage get documentationLanguage =>
       _localization?.documentation?.language ?? AppLanguage.en;
+
+  LibraryTranslation? translationFor(DocumentationSource source) =>
+      documentationLanguage == AppLanguage.ru
+      ? _localization?.libraryTranslations[source.id]
+      : null;
+
+  LibraryKeywords get documentationKeywords {
+    final scope = _localization;
+    if (scope?.documentation?.language != AppLanguage.ru) return const {};
+    return {
+      for (final entry in scope!.libraryTranslations.entries)
+        entry.key: entry.value.keywords,
+    };
+  }
 
   TextDirection get documentationDirection => switch (documentationLanguage) {
     AppLanguage.ar || AppLanguage.ur => TextDirection.rtl,
