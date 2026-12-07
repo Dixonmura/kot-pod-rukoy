@@ -99,7 +99,7 @@ class _AppState extends State<App> {
       final documentation = widget.languages?[profile.documentationLanguage];
       final palette = ReadingColors.of(profile.theme, profile.accent);
       return MaterialApp(
-        title: 'Кот под рукой',
+        title: appDisplayName(interface?.language ?? AppLanguage.en),
         theme: palette.materialTheme(),
         debugShowCheckedModeBanner: false,
         locale: Locale(interface?.language.name ?? 'en'),

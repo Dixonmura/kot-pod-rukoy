@@ -552,7 +552,7 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
   );
 
   Widget _title() => Text(
-    'Кот под рукой',
+    context.displayName,
     style: TextStyle(
       fontSize: 20,
       letterSpacing: -0.55,

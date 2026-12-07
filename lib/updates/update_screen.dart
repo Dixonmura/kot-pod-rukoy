@@ -185,7 +185,7 @@ class _UpdateScreenState extends State<UpdateScreen> {
                   future: _device,
                   builder: (context, snapshot) => Text(
                     snapshot.data == null
-                        ? 'Кот под рукой'
+                        ? context.displayName
                         : context.tr('Installed version {version}', {
                             'version': snapshot.data!.version,
                           }),

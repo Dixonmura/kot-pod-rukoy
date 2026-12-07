@@ -103,6 +103,11 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.byTooltip('Ajustes'), findsOneWidget);
+    expect(
+      tester.widget<MaterialApp>(find.byType(MaterialApp)).title,
+      'Code at Paw',
+    );
+    expect(find.text('Code at Paw'), findsOneWidget);
     expect(find.text('Разбить строку на части'), findsOneWidget);
     await tester.tap(find.byTooltip('Ajustes'));
     await tester.pumpAndSettle();
@@ -115,9 +120,17 @@ void main() {
       tester.widget<DropdownButton<AppLanguage>>(menu).value,
       AppLanguage.es,
     );
-    tester.widget<DropdownButton<AppLanguage>>(menu).onChanged!(AppLanguage.en);
+    tester.widget<DropdownButton<AppLanguage>>(menu).onChanged!(AppLanguage.ru);
     await tester.pumpAndSettle();
-    expect(find.text('Languages'), findsOneWidget);
+    expect(
+      tester.widget<MaterialApp>(find.byType(MaterialApp)).title,
+      'Кот под рукой',
+    );
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text('Кот под рукой'), findsOneWidget);
     expect(saved.last.documentationLanguage, AppLanguage.ru);
   });
 }
