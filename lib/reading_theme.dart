@@ -16,7 +16,7 @@ enum ReadingAccent {
   lavender('Lavender', Color(0xFFDCCCF3), Color(0xFF594184)),
   mint('Mint', Color(0xFFBAE8D5), Color(0xFF205946)),
   peach('Peach', Color(0xFFF7CEB8), Color(0xFF783C31)),
-  blue('Blue', Color(0xFFC7DEFA), Color(0xFF294E7C));
+  blue('Sea Breeze', Color(0xFFC7DEFA), Color(0xFF294E7C));
 
   const ReadingAccent(this.label, this.swatch, this.dayInk);
 

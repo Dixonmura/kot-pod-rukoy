@@ -3,6 +3,7 @@ import 'packs.dart';
 // Available to language packs downloaded before these screens were added.
 const studioLabels = <AppLanguage, Map<String, String>>{
   AppLanguage.ru: {
+    'Sea Breeze': 'Морской бриз',
     'About': 'О программе',
     'Developed by Dixon Studio': 'Разработано Dixon Studio',
     'Version {version} · build {build}': 'Версия {version} · сборка {build}',
@@ -21,6 +22,7 @@ const studioLabels = <AppLanguage, Map<String, String>>{
     'Could not save the PDF': 'Не удалось сохранить PDF',
   },
   AppLanguage.es: {
+    'Sea Breeze': 'Brisa marina',
     'About': 'Acerca de la aplicación',
     'Developed by Dixon Studio': 'Desarrollado por Dixon Studio',
     'Version {version} · build {build}':
@@ -41,6 +43,7 @@ const studioLabels = <AppLanguage, Map<String, String>>{
     'Could not save the PDF': 'No se pudo guardar el PDF',
   },
   AppLanguage.zh: {
+    'Sea Breeze': '海风',
     'About': '关于应用',
     'Developed by Dixon Studio': '由 Dixon Studio 开发',
     'Version {version} · build {build}': '版本 {version} · 构建 {build}',
@@ -57,6 +60,7 @@ const studioLabels = <AppLanguage, Map<String, String>>{
     'Could not save the PDF': '无法保存 PDF',
   },
   AppLanguage.hi: {
+    'Sea Breeze': 'समुद्री बयार',
     'About': 'ऐप के बारे में',
     'Developed by Dixon Studio': 'Dixon Studio द्वारा विकसित',
     'Version {version} · build {build}': 'संस्करण {version} · बिल्ड {build}',
@@ -74,6 +78,7 @@ const studioLabels = <AppLanguage, Map<String, String>>{
     'Could not save the PDF': 'PDF सहेजी नहीं जा सकी',
   },
   AppLanguage.ar: {
+    'Sea Breeze': 'نسيم البحر',
     'About': 'حول التطبيق',
     'Developed by Dixon Studio': 'تطوير Dixon Studio',
     'Version {version} · build {build}': 'الإصدار {version} · البنية {build}',
@@ -91,6 +96,7 @@ const studioLabels = <AppLanguage, Map<String, String>>{
     'Could not save the PDF': 'تعذر حفظ ملف PDF',
   },
   AppLanguage.fr: {
+    'Sea Breeze': 'Brise marine',
     'About': 'À propos de l’application',
     'Developed by Dixon Studio': 'Développé par Dixon Studio',
     'Version {version} · build {build}': 'Version {version} · build {build}',
@@ -109,6 +115,7 @@ const studioLabels = <AppLanguage, Map<String, String>>{
     'Could not save the PDF': 'Impossible d’enregistrer le PDF',
   },
   AppLanguage.bn: {
+    'Sea Breeze': 'সমুদ্রের হাওয়া',
     'About': 'অ্যাপ সম্পর্কে',
     'Developed by Dixon Studio': 'Dixon Studio দ্বারা তৈরি',
     'Version {version} · build {build}': 'সংস্করণ {version} · বিল্ড {build}',
@@ -126,6 +133,7 @@ const studioLabels = <AppLanguage, Map<String, String>>{
     'Could not save the PDF': 'PDF সংরক্ষণ করা যায়নি',
   },
   AppLanguage.pt: {
+    'Sea Breeze': 'Brisa do mar',
     'About': 'Sobre o aplicativo',
     'Developed by Dixon Studio': 'Desenvolvido pelo Dixon Studio',
     'Version {version} · build {build}':
@@ -145,6 +153,7 @@ const studioLabels = <AppLanguage, Map<String, String>>{
     'Could not save the PDF': 'Não foi possível salvar o PDF',
   },
   AppLanguage.id: {
+    'Sea Breeze': 'Angin laut',
     'About': 'Tentang aplikasi',
     'Developed by Dixon Studio': 'Dikembangkan oleh Dixon Studio',
     'Version {version} · build {build}': 'Versi {version} · build {build}',
@@ -162,6 +171,7 @@ const studioLabels = <AppLanguage, Map<String, String>>{
     'Could not save the PDF': 'PDF tidak dapat disimpan',
   },
   AppLanguage.ur: {
+    'Sea Breeze': 'سمندری ہوا',
     'About': 'ایپ کے بارے میں',
     'Developed by Dixon Studio': 'Dixon Studio کی تیار کردہ',
     'Version {version} · build {build}': 'ورژن {version} · بلڈ {build}',
@@ -179,6 +189,7 @@ const studioLabels = <AppLanguage, Map<String, String>>{
     'Could not save the PDF': 'PDF محفوظ نہیں ہو سکی',
   },
   AppLanguage.de: {
+    'Sea Breeze': 'Meeresbrise',
     'About': 'Über die App',
     'Developed by Dixon Studio': 'Entwickelt von Dixon Studio',
     'Version {version} · build {build}': 'Version {version} · Build {build}',
@@ -197,6 +208,7 @@ const studioLabels = <AppLanguage, Map<String, String>>{
     'Could not save the PDF': 'PDF konnte nicht gespeichert werden',
   },
   AppLanguage.ja: {
+    'Sea Breeze': '潮風',
     'About': 'アプリについて',
     'Developed by Dixon Studio': 'Dixon Studio が開発',
     'Version {version} · build {build}': 'バージョン {version} · ビルド {build}',
