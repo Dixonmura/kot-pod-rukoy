@@ -18,6 +18,7 @@ import 'offline/search.dart';
 import 'offline/search_screen.dart';
 import 'offline/sources.dart';
 import 'offline/storage.dart';
+import 'offline/translations.dart';
 import 'profile.dart';
 import 'reading_theme.dart';
 import 'search_layout.dart';
@@ -64,8 +65,13 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
   DocumentationSource? _source = pythonDocs;
   String? _selectedType = 'str';
   String? _selection;
-  ({InstalledDocumentation document, DocumentationLocation location})?
+  ({
+    InstalledDocumentation document,
+    DocumentationLocation location,
+    bool showOriginal,
+  })?
   _openedPage;
+  AppLanguage? _shownDocumentationLanguage;
   int _readerRevision = 0;
   final _librarySearch = LibrarySearch();
   List<InstalledDocumentation> _searchedDocuments = const [];
@@ -92,6 +98,10 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
         : widget.library?[source];
   }
 
+  bool get _hasLibraryContents =>
+      _section == _Section.reference &&
+      russianReference.containsKey(_activeSource);
+
   ({
     Catalog catalog,
     String query,
@@ -109,6 +119,16 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
 
   ReadingColors get _palette =>
       ReadingColors.of(widget.profile.value.theme, widget.profile.value.accent);
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final language = context.documentationLanguage;
+    if (_shownDocumentationLanguage != language && _hasLibraryContents) {
+      _openedPage = null;
+    }
+    _shownDocumentationLanguage = language;
+  }
 
   @override
   void dispose() {
@@ -144,7 +164,13 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
   }
 
   void _selectSource(DocumentationSource? source) => setState(() {
-    if (_source != source || source == null) {
+    final opensContents = russianReference.containsKey(source);
+    if (opensContents) {
+      _query.clear();
+      _searchFocus.unfocus();
+      _searchOpen = false;
+    }
+    if (_source != source || source == null || opensContents) {
       _source = source;
       _selectedType = null;
       _selection = null;
@@ -272,11 +298,16 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
     InstalledDocumentation document,
     DocumentationLocation location, {
     required bool wide,
+    bool showOriginal = false,
   }) {
     if (wide) {
       _searchFocus.unfocus();
       setState(() {
-        _openedPage = (document: document, location: location);
+        _openedPage = (
+          document: document,
+          location: location,
+          showOriginal: showOriginal,
+        );
         _readerRevision++;
       });
       return;
@@ -286,7 +317,13 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
     } else {
       _searchFocus.unfocus();
     }
-    openLocalPage(context, document, location, _openLink);
+    openLocalPage(
+      context,
+      document,
+      location,
+      _openLink,
+      showOriginal: showOriginal,
+    );
   }
 
   List<MethodCard> _resultsForCurrentFilters() {
@@ -412,6 +449,7 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
         document: page.document,
         location: page.location,
         openLink: _openLink,
+        showOriginal: page.showOriginal,
       );
     }
     return ColoredBox(
@@ -426,11 +464,13 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
             )
           : Center(
               child: Text(
-                context.tr(
-                  library == null
-                      ? 'Select a method from the list'
-                      : 'Select a topic from the list',
-                ),
+                _hasLibraryContents
+                    ? context.docTr('Select a topic from the list')
+                    : context.tr(
+                        library == null
+                            ? 'Select a method from the list'
+                            : 'Select a topic from the list',
+                      ),
               ),
             ),
     );
@@ -613,16 +653,20 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
     decoration: InputDecoration(
       filled: true,
       fillColor: _palette.surface,
-      hintText: context.tr(
-        _selectedLibrary == null
-            ? 'Method, class, or task'
-            : 'Command or topic',
-      ),
+      hintText: _hasLibraryContents
+          ? context.docTr('Command or topic')
+          : context.tr(
+              _selectedLibrary == null
+                  ? 'Method, class, or task'
+                  : 'Command or topic',
+            ),
       hintStyle: TextStyle(color: _palette.muted, fontSize: 14),
       prefixIcon: const Icon(Icons.search, size: 20),
       suffixIcon: _query.text.isNotEmpty
           ? IconButton(
-              tooltip: context.tr('Clear search'),
+              tooltip: (_hasLibraryContents ? context.docTr : context.tr)(
+                'Clear search',
+              ),
               onPressed: _clearSearch,
               icon: const Icon(Icons.close, size: 18),
             )
@@ -776,6 +820,30 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
     final library = widget.library;
     final selected = _selectedLibrary;
     final query = _query.text.trim();
+    if (selected != null && _hasLibraryContents) {
+      final translation = context.translationFor(selected.source);
+      final russian = context.documentationLanguage == AppLanguage.ru;
+      if (query.isEmpty || (russian && translation == null)) {
+        return _contents(selected, wide: wide, translation: translation);
+      }
+      if (russian && translation != null) {
+        final topics = [
+          for (final entry in translation.topics.entries)
+            if (entry.key != (selected.home, ''))
+              DocumentationEntry(
+                entry.value.title,
+                '',
+                DocumentationLocation(entry.key.$1, entry.key.$2),
+              ),
+        ];
+        final hits = searchDocumentation(
+          {selected: topics},
+          query,
+          keywords: {selected.source.id: translation.keywords},
+        );
+        return _resultList(matches, wide: wide, libraryMatches: hits);
+      }
+    }
     if (_section != _Section.reference ||
         library == null ||
         _type != null ||
@@ -828,6 +896,84 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
     );
   }
 
+  Widget _contents(
+    InstalledDocumentation document, {
+    required bool wide,
+    required LibraryTranslation? translation,
+  }) {
+    final language = context.documentationLanguage;
+    final russian = language == AppLanguage.ru;
+    final location = DocumentationLocation(document.home);
+    final hasRussianContents =
+        translation?.topics.containsKey((document.home, '')) ?? false;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(17, 10, 12, 3),
+          child: Row(
+            children: [
+              Expanded(
+                child: Semantics(
+                  header: true,
+                  child: Text(
+                    context.docTr('Table of contents'),
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                ),
+              ),
+              if (russian)
+                IconButton(
+                  tooltip: context.docTr('English contents'),
+                  icon: const Icon(Icons.translate),
+                  onPressed: () => _openLibraryPage(
+                    document,
+                    location,
+                    wide: wide,
+                    showOriginal: true,
+                  ),
+                ),
+            ],
+          ),
+        ),
+        Expanded(
+          child: russian && !hasRussianContents
+              ? Center(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.all(20),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          context.docTr(
+                            'Download the Russian reference to open this table of contents.',
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: 8),
+                        FilledButton(
+                          onPressed: () =>
+                              _selectSection(_Section.offline.index),
+                          child: Text(context.docTr('Offline libraries')),
+                        ),
+                      ],
+                    ),
+                  ),
+                )
+              : DocumentationReader(
+                  key: PageStorageKey((document, language)),
+                  document: document,
+                  location: location,
+                  openLink: _openLink,
+                  onOpenPage: (document, location) =>
+                      _openLibraryPage(document, location, wide: wide),
+                ),
+        ),
+        if (wide && _layout == SearchLayout.bottom) _bottomSearch(wide: true),
+      ],
+    );
+  }
+
   Widget _resultList(
     List<MethodCard> matches, {
     required bool wide,
@@ -843,7 +989,9 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
     final title = favorites
         ? context.tr('Favorites')
         : _query.text.trim().isNotEmpty
-        ? context.tr('Results')
+        ? _hasLibraryContents
+              ? context.docTr('Results')
+              : context.tr('Results')
         : selected != null
         ? selected.source.label
         : _type == null
@@ -872,12 +1020,13 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
               ),
               Text(
                 '$count',
-                semanticsLabel: context.tr(
-                  selected != null || libraryMatches.isNotEmpty
-                      ? '{count} results'
-                      : '{count} cards',
-                  {'count': count},
-                ),
+                semanticsLabel:
+                    (_hasLibraryContents ? context.docTr : context.tr)(
+                      selected != null || libraryMatches.isNotEmpty
+                          ? '{count} results'
+                          : '{count} cards',
+                      {'count': count},
+                    ),
                 style: _palette.mono(size: 13, color: _palette.muted),
               ),
             ],
@@ -890,13 +1039,19 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
             child: Align(
               alignment: Alignment.centerLeft,
               child: TextButton.icon(
-                onPressed: () => _openLibraryPage(
-                  selected,
-                  DocumentationLocation(selected.home),
-                  wide: wide,
-                ),
+                onPressed: _hasLibraryContents
+                    ? _clearSearch
+                    : () => _openLibraryPage(
+                        selected,
+                        DocumentationLocation(selected.home),
+                        wide: wide,
+                      ),
                 icon: const Icon(Icons.menu_book_outlined),
-                label: Text(context.tr('Table of contents')),
+                label: Text(
+                  _hasLibraryContents
+                      ? context.docTr('Table of contents')
+                      : context.tr('Table of contents'),
+                ),
               ),
             ),
           ),
@@ -904,7 +1059,11 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
         if (libraryError)
           TextButton(
             onPressed: () => setState(() => _libraryResults = null),
-            child: Text(context.tr('Could not read the index. Retry')),
+            child: Text(
+              (_hasLibraryContents ? context.docTr : context.tr)(
+                'Could not read the index. Retry',
+              ),
+            ),
           ),
         Expanded(
           child: count == 0
@@ -924,6 +1083,7 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
                     if (index >= matches.length) {
                       return DocumentationMatchTile(
                         hit: libraryMatches[index - matches.length],
+                        documentationLabels: _hasLibraryContents,
                         open: (document, location) =>
                             _openLibraryPage(document, location, wide: wide),
                       );
@@ -954,7 +1114,7 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
           Text(
             favorites
                 ? context.tr('Bookmark a method from its details')
-                : context.tr(
+                : (_hasLibraryContents ? context.docTr : context.tr)(
                     _activeSource?.catalogLanguage == null
                         ? 'No results match these filters'
                         : 'No methods match these filters',
@@ -966,7 +1126,11 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
               (_activeSource != null || _type != null))
             TextButton(
               onPressed: () => _selectSource(null),
-              child: Text(context.tr('Search all sources')),
+              child: Text(
+                (_hasLibraryContents ? context.docTr : context.tr)(
+                  'Search all sources',
+                ),
+              ),
             ),
         ],
       ),

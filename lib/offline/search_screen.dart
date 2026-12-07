@@ -227,16 +227,22 @@ class DocumentationMatchTile extends StatelessWidget {
     super.key,
     required this.hit,
     required this.open,
+    this.documentationLabels = false,
   });
 
   final DocumentationMatch hit;
   final DocumentationPageOpener open;
+  final bool documentationLabels;
 
   @override
   Widget build(BuildContext context) => ListTile(
     title: Text(hit.entry.title, maxLines: 2, overflow: TextOverflow.ellipsis),
     subtitle: Text(
-      '${hit.document.source.label} · ${context.tr(hit.entry.context)}',
+      [
+        hit.document.source.label,
+        if (hit.entry.context.isNotEmpty)
+          (documentationLabels ? context.docTr : context.tr)(hit.entry.context),
+      ].join(' · '),
     ),
     trailing: const Icon(Icons.chevron_right),
     onTap: () => open(hit.document, hit.entry.location),

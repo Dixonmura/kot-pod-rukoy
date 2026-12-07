@@ -3,6 +3,9 @@ import 'packs.dart';
 // These labels are also available to packs downloaded before the library update.
 const bundledLibraryLabels = <AppLanguage, Map<String, String>>{
   AppLanguage.ru: {
+    'Download the Russian reference to open this table of contents.':
+        'Скачай русскую справку, чтобы открыть это оглавление.',
+    'English contents': 'Английское оглавление',
     'Russian reference': 'Русская справка',
     'English original': 'Английский оригинал',
     'Download Russian reference?': 'Скачать русскую справку?',

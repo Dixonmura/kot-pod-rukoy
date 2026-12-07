@@ -389,7 +389,9 @@ void main() {
         final content = documentationFile(target, source.defaultHome);
         await content.parent.create(recursive: true);
         await content.writeAsString(
-          '<main><p>${source.label} reference</p></main>',
+          source == gitDocs
+              ? '<main><a href="git-merge">git-merge</a></main>'
+              : '<main><p>${source.label} reference</p></main>',
         );
         await File(p.join(target.path, 'manifest.json')).writeAsString(
           jsonEncode({
@@ -465,7 +467,9 @@ void main() {
     expect(sixth.hitTestable(), findsOneWidget);
     await tester.tap(sixth);
     await tester.pump();
-    final reader = find.byType(DocumentationReader);
+    final reader = find.byWidgetPredicate(
+      (widget) => widget is DocumentationReader && widget.onOpenPage == null,
+    );
     expect(reader, findsOneWidget);
     expect(
       tester.widget<DocumentationReader>(reader).document.source,
@@ -481,9 +485,15 @@ void main() {
     final gitTab = find.byKey(const ValueKey('reference-tab-git'));
     await tester.tap(gitTab);
     await _waitForTopic(tester, 'git-merge');
-    await tester.tap(find.text('git-merge'));
+    expect(find.text('Table of contents'), findsOneWidget);
+    final chapter = tester.getRect(find.text('git-merge', findRichText: true));
+    await tester.tapAt(chapter.centerLeft + const Offset(12, 0));
     await tester.pump();
     expect(tester.widget<DocumentationReader>(reader).document.source, gitDocs);
+    expect(
+      tester.widget<DocumentationReader>(reader).location.path,
+      'git-merge.html',
+    );
 
     await tester.tap(find.text('Offline'));
     await tester.pump();
@@ -522,7 +532,7 @@ final _libraryScroll = find.descendant(
 );
 
 Future<void> _waitForTopic(WidgetTester tester, String name) async {
-  final topic = find.text(name);
+  final topic = find.text(name, findRichText: true);
   for (var attempt = 0; attempt < 35 && topic.evaluate().isEmpty; attempt++) {
     await tester.pump(const Duration(milliseconds: 180));
     await tester.runAsync(

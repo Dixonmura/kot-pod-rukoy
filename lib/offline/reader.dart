@@ -50,11 +50,13 @@ class DocumentationPane extends StatelessWidget {
     required this.document,
     required this.location,
     required this.openLink,
+    this.showOriginal = false,
   });
 
   final InstalledDocumentation document;
   final DocumentationLocation location;
   final void Function(Uri) openLink;
+  final bool showOriginal;
 
   @override
   Widget build(BuildContext context) => Navigator(
@@ -64,6 +66,7 @@ class DocumentationPane extends StatelessWidget {
         document: document,
         location: location,
         openLink: openLink,
+        showOriginal: showOriginal,
       ),
     ),
   );
@@ -77,6 +80,7 @@ class DocumentationReader extends StatefulWidget {
     required this.openLink,
     this.note,
     this.showOriginal = false,
+    this.onOpenPage,
   });
 
   final InstalledDocumentation document;
@@ -84,19 +88,28 @@ class DocumentationReader extends StatefulWidget {
   final void Function(Uri) openLink;
   final MethodCard? note;
   final bool showOriginal;
+  final DocumentationPageOpener? onOpenPage;
 
   @override
   State<DocumentationReader> createState() => _DocumentationReaderState();
 }
 
 class _DocumentationReaderState extends State<DocumentationReader> {
-  late final _page = _read(widget.document, widget.location);
+  late final _page = _read(widget.document, widget.location, _embedded);
   late bool _showOriginal = widget.showOriginal;
+  bool get _embedded => widget.onOpenPage != null;
+
+  String _label(String key) =>
+      russianReference.containsKey(widget.document.source)
+      ? context.docTr(key)
+      : context.tr(key);
 
   static Future<({String body, bool focused})> _read(
     InstalledDocumentation document,
     DocumentationLocation location,
-  ) => Isolate.run(() => prepareArticle(document, location));
+    bool contents,
+  ) =>
+      Isolate.run(() => prepareArticle(document, location, contents: contents));
 
   DocumentationLocation? _resolve(String raw) {
     var target = DocumentationLocation.resolve(widget.location.path, raw);
@@ -131,7 +144,17 @@ class _DocumentationReaderState extends State<DocumentationReader> {
     if (local != null) {
       if (local.path != widget.location.path ||
           local.fragment != widget.location.fragment) {
-        openLocalPage(context, widget.document, local, widget.openLink);
+        if (widget.onOpenPage case final DocumentationPageOpener open) {
+          open(widget.document, local);
+        } else {
+          openLocalPage(
+            context,
+            widget.document,
+            local,
+            widget.openLink,
+            showOriginal: _showOriginal,
+          );
+        }
       }
       return true;
     }
@@ -141,7 +164,7 @@ class _DocumentationReaderState extends State<DocumentationReader> {
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(context.tr('This page is missing from the package')),
+          content: Text(_label('This page is missing from the package')),
         ),
       );
     }
@@ -150,7 +173,10 @@ class _DocumentationReaderState extends State<DocumentationReader> {
 
   Widget? _articleWidget(html.Element element) {
     if (element.localName == 'pre') {
-      return _ArticleCode(code: element.text.trimRight());
+      return _ArticleCode(
+        code: element.text.trimRight(),
+        copyLabel: _label('Copy example'),
+      );
     }
     if (element.localName != 'img') return null;
     final source = element.attributes['src'] ?? '';
@@ -185,6 +211,7 @@ class _DocumentationReaderState extends State<DocumentationReader> {
     final theme = Theme.of(context);
     final source = widget.document.source;
     final showLanguage =
+        !_embedded &&
         context.documentationLanguage == AppLanguage.ru &&
         russianReference.containsKey(source);
     final topic = context
@@ -198,20 +225,144 @@ class _DocumentationReaderState extends State<DocumentationReader> {
             ? AsyncSnapshot.withData(ConnectionState.done, (
                 body: _articleBody(
                   md.markdownToHtml(
-                    '# ${topic.title}\n\n${topic.markdown}',
+                    _embedded
+                        ? topic.markdown
+                        : '# ${topic.title}\n\n${topic.markdown}',
                     extensionSet: md.ExtensionSet.gitHubFlavored,
                   ),
                 ).innerHtml,
                 focused: false,
               ))
             : snapshot;
+        final content = switch (article) {
+          AsyncSnapshot(:final data?) => Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 950),
+              child: SelectionArea(
+                child: CustomScrollView(
+                  slivers: [
+                    if (showLanguage)
+                      SliverToBoxAdapter(
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(18, 8, 18, 0),
+                          child: Wrap(
+                            alignment: WrapAlignment.spaceBetween,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            spacing: 10,
+                            children: [
+                              Text(
+                                _label(
+                                  translated
+                                      ? 'Russian reference'
+                                      : 'English original',
+                                ),
+                                style: theme.textTheme.labelLarge,
+                              ),
+                              if (topic != null)
+                                TextButton(
+                                  key: const ValueKey(
+                                    'toggle-reference-language',
+                                  ),
+                                  onPressed: () => setState(
+                                    () => _showOriginal = !_showOriginal,
+                                  ),
+                                  child: Text(
+                                    _label(
+                                      translated
+                                          ? 'English original'
+                                          : 'Russian reference',
+                                    ),
+                                  ),
+                                ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    if (widget.note case final MethodCard note)
+                      SliverToBoxAdapter(
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(16, 12, 16, 2),
+                          child: Card(
+                            child: Padding(
+                              padding: const EdgeInsets.all(14),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    context.tr(
+                                      'Short explanation · {language}',
+                                      {
+                                        'language': context
+                                            .documentationLanguage
+                                            .nativeName,
+                                      },
+                                    ),
+                                    style: theme.textTheme.titleSmall,
+                                  ),
+                                  const SizedBox(height: 8),
+                                  Text(note.summary),
+                                  Text(note.detail),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    SliverPadding(
+                      padding: const EdgeInsets.fromLTRB(18, 12, 18, 34),
+                      sliver: HtmlWidget(
+                        data.body,
+                        renderMode: RenderMode.sliverList,
+                        factoryBuilder: _OfflineWidgetFactory.new,
+                        textStyle: theme.textTheme.bodyMedium?.copyWith(
+                          height: 1.48,
+                        ),
+                        onTapUrl: _tap,
+                        customWidgetBuilder: _articleWidget,
+                        customStylesBuilder: (element) => switch (element
+                            .localName) {
+                          'pre' => {
+                            'padding': '12px',
+                            'white-space': 'pre',
+                            'border':
+                                '1px solid ${_cssColor(_articleCodeBorder(theme.colorScheme))}',
+                            'border-radius': '8px',
+                            'background-color': _cssColor(
+                              theme.colorScheme.surfaceContainerHighest,
+                            ),
+                          },
+                          'a' => {
+                            'color': _cssColor(theme.colorScheme.primary),
+                          },
+                          _ => null,
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          AsyncSnapshot(:final error?) => Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Text(
+                error is FileSystemException
+                    ? _label('This page is missing from the downloaded library')
+                    : _label('Could not read the page'),
+              ),
+            ),
+          ),
+          _ => const Center(child: CircularProgressIndicator()),
+        };
+        if (_embedded) return content;
         return Scaffold(
           appBar: AppBar(
             title: Text(widget.document.source.label),
             actions: [
               if (article.data?.focused ?? false)
                 IconButton(
-                  tooltip: context.tr('Full page'),
+                  tooltip: _label('Full page'),
                   onPressed: () => openLocalPage(
                     context,
                     widget.document,
@@ -223,142 +374,29 @@ class _DocumentationReaderState extends State<DocumentationReader> {
                 ),
             ],
           ),
-          body: SafeArea(
-            top: false,
-            child: switch (article) {
-              AsyncSnapshot(:final data?) => Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 950),
-                  child: SelectionArea(
-                    child: CustomScrollView(
-                      slivers: [
-                        if (showLanguage)
-                          SliverToBoxAdapter(
-                            child: Padding(
-                              padding: const EdgeInsets.fromLTRB(18, 8, 18, 0),
-                              child: Wrap(
-                                alignment: WrapAlignment.spaceBetween,
-                                crossAxisAlignment: WrapCrossAlignment.center,
-                                spacing: 10,
-                                children: [
-                                  Text(
-                                    context.tr(
-                                      translated
-                                          ? 'Russian reference'
-                                          : 'English original',
-                                    ),
-                                    style: theme.textTheme.labelLarge,
-                                  ),
-                                  if (topic != null)
-                                    TextButton(
-                                      key: const ValueKey(
-                                        'toggle-reference-language',
-                                      ),
-                                      onPressed: () => setState(
-                                        () => _showOriginal = !_showOriginal,
-                                      ),
-                                      child: Text(
-                                        context.tr(
-                                          translated
-                                              ? 'English original'
-                                              : 'Russian reference',
-                                        ),
-                                      ),
-                                    ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        if (widget.note case final MethodCard note)
-                          SliverToBoxAdapter(
-                            child: Padding(
-                              padding: const EdgeInsets.fromLTRB(16, 12, 16, 2),
-                              child: Card(
-                                child: Padding(
-                                  padding: const EdgeInsets.all(14),
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        context.tr(
-                                          'Short explanation · {language}',
-                                          {
-                                            'language': context
-                                                .documentationLanguage
-                                                .nativeName,
-                                          },
-                                        ),
-                                        style: theme.textTheme.titleSmall,
-                                      ),
-                                      const SizedBox(height: 8),
-                                      Text(note.summary),
-                                      Text(note.detail),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        SliverPadding(
-                          padding: const EdgeInsets.fromLTRB(18, 12, 18, 34),
-                          sliver: HtmlWidget(
-                            data.body,
-                            renderMode: RenderMode.sliverList,
-                            textStyle: theme.textTheme.bodyMedium?.copyWith(
-                              height: 1.48,
-                            ),
-                            onTapUrl: _tap,
-                            customWidgetBuilder: _articleWidget,
-                            customStylesBuilder: (element) => switch (element
-                                .localName) {
-                              'pre' => {
-                                'padding': '12px',
-                                'white-space': 'pre',
-                                'border':
-                                    '1px solid ${_cssColor(_articleCodeBorder(theme.colorScheme))}',
-                                'border-radius': '8px',
-                                'background-color': _cssColor(
-                                  theme.colorScheme.surfaceContainerHighest,
-                                ),
-                              },
-                              'a' => {
-                                'color': _cssColor(theme.colorScheme.primary),
-                              },
-                              _ => null,
-                            },
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              AsyncSnapshot(:final error?) => Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(24),
-                  child: Text(
-                    error is FileSystemException
-                        ? context.tr(
-                            'This page is missing from the downloaded library',
-                          )
-                        : context.tr('Could not read the page'),
-                  ),
-                ),
-              ),
-              _ => const Center(child: CircularProgressIndicator()),
-            },
-          ),
+          body: SafeArea(top: false, child: content),
         );
       },
     );
   }
 }
 
+class _OfflineWidgetFactory extends WidgetFactory {
+  @override
+  String? urlFull(String url) {
+    final uri = Uri.tryParse(url);
+    if (url.isNotEmpty && uri != null && !uri.hasScheme && !uri.hasAuthority) {
+      return url;
+    }
+    return super.urlFull(url);
+  }
+}
+
 class _ArticleCode extends StatelessWidget {
-  const _ArticleCode({required this.code});
+  const _ArticleCode({required this.code, required this.copyLabel});
 
   final String code;
+  final String copyLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -376,10 +414,7 @@ class _ArticleCode extends StatelessWidget {
           children: [
             Align(
               alignment: AlignmentDirectional.centerEnd,
-              child: CopyTextButton(
-                text: code,
-                tooltip: context.tr('Copy example'),
-              ),
+              child: CopyTextButton(text: code, tooltip: copyLabel),
             ),
             Directionality(
               textDirection: TextDirection.ltr,
@@ -410,12 +445,20 @@ String _cssColor(Color color) =>
 
 ({String body, bool focused}) prepareArticle(
   InstalledDocumentation document,
-  DocumentationLocation location,
-) {
+  DocumentationLocation location, {
+  bool contents = false,
+}) {
   final article = document.content(location.path).readAsStringSync();
   final isMarkdown = location.path.endsWith('.md');
   final rendered = isMarkdown ? _markdown(document, article) : article;
   final body = _articleBody(rendered);
+  if (contents) {
+    for (final heading in body.querySelectorAll('h1, h2')) {
+      if (heading.text.trim().toLowerCase() == 'table of contents') {
+        heading.remove();
+      }
+    }
+  }
   if (isMarkdown) {
     final headings = markdownHeadings(article);
     for (final (index, element)

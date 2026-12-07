@@ -60,8 +60,17 @@ extension KotText on BuildContext {
     _ => TextDirection.ltr,
   };
 
-  String tr(String source, [Map<String, Object> values = const {}]) {
-    final pack = _localization?.interface;
+  String tr(String source, [Map<String, Object> values = const {}]) =>
+      _translate(source, _localization?.interface, values);
+
+  String docTr(String source, [Map<String, Object> values = const {}]) =>
+      _translate(source, _localization?.documentation, values);
+
+  static String _translate(
+    String source,
+    LanguagePack? pack,
+    Map<String, Object> values,
+  ) {
     final text =
         pack?.interface[source] ??
         bundledLibraryLabels[pack?.language]?[source] ??

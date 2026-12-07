@@ -143,6 +143,22 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    final gitTab = find.byKey(const ValueKey('reference-tab-git'));
+    if (gitTab.evaluate().isNotEmpty) {
+      await tester.tap(gitTab);
+    } else {
+      await tester.tap(find.byKey(const ValueKey('reference-tabs-more')));
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.widgetWithText(CheckedPopupMenuItem<DocumentationSource>, 'Git'),
+      );
+    }
+    await tester.pumpAndSettle();
+    expect(find.text('Оглавление'), findsOneWidget);
+    expect(
+      find.text('Скачай русскую справку, чтобы открыть это оглавление.'),
+      findsOneWidget,
+    );
     await tester.tap(find.text('Офлайн'));
     await tester.pumpAndSettle();
     final russian = find.byKey(const ValueKey('russian-reference-git'));
@@ -181,6 +197,48 @@ void main() {
               .contains('Original Git reference');
     });
     expect(find.text('Английский оригинал'), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Справочник'));
+    await tester.pumpAndSettle();
+    expect(find.text('Оглавление'), findsOneWidget);
+    expect(
+      tester.widget<HtmlWidget>(find.byType(HtmlWidget)).html,
+      contains('git merge — объединить ветки'),
+    );
+
+    final search = find.byKey(const ValueKey('catalog-search'));
+    await tester.enterText(search, 'слияние ветки');
+    await tester.pumpAndSettle();
+    expect(find.text('git merge — объединить ветки'), findsOneWidget);
+    await tester.tap(find.byTooltip('Очистить поиск'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Настройки'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Языки'));
+    await tester.tap(find.text('Языки'));
+    await tester.pumpAndSettle();
+    final picker = find.byKey(const ValueKey('documentation-language'));
+    tester.widget<DropdownButton<AppLanguage>>(picker).onChanged!(
+      AppLanguage.en,
+    );
+    await tester.pumpAndSettle();
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    await tester.binding.handlePopRoute();
+    await _waitFor(tester, () {
+      final html = find.byType(HtmlWidget);
+      return html.evaluate().isNotEmpty &&
+          tester
+              .widget<HtmlWidget>(html)
+              .html
+              .contains('Original Git reference');
+    });
+    await tester.pumpAndSettle();
+    expect(find.text('Table of contents'), findsOneWidget);
+    expect(find.text('Оглавление'), findsNothing);
+    expect(find.byTooltip('Настройки'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }
