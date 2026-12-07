@@ -83,6 +83,12 @@ class _AppState extends State<App> {
     }
   }
 
+  bool _introComplete = false;
+
+  void _completeIntro() {
+    if (mounted && !_introComplete) setState(() => _introComplete = true);
+  }
+
   Catalog? _sourceCatalog;
   Catalog? _localizedCatalog;
   LanguagePack? _catalogLanguage;
@@ -156,15 +162,16 @@ class _AppState extends State<App> {
                 );
               }
               final catalog = snapshot.data;
-              if (catalog == null) {
-                if (widget.loadProfile == null) {
-                  return const Scaffold(
-                    body: Center(child: CircularProgressIndicator()),
-                  );
-                }
+              final isStartup = widget.loadProfile != null;
+              final playIntro = isStartup && !_introComplete;
+              if (isStartup && (playIntro || catalog == null)) {
                 return StudioSplash(
-                  title: appDisplayName(profile.interfaceLanguage),
-                  palette: palette,
+                  onAnimationComplete: playIntro ? _completeIntro : null,
+                );
+              }
+              if (catalog == null) {
+                return const Scaffold(
+                  body: Center(child: CircularProgressIndicator()),
                 );
               }
               return ReferenceScreen(
