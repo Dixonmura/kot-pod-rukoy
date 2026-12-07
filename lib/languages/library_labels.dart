@@ -3,6 +3,10 @@ import 'packs.dart';
 // These labels are also available to packs downloaded before the library update.
 const bundledLibraryLabels = <AppLanguage, Map<String, String>>{
   AppLanguage.ru: {
+    'Visual style': 'Стиль оформления',
+    'Classic': 'Классический',
+    'Soft': 'Мягкий',
+    'Outline': 'Контурный',
     'Download the Russian reference to open this table of contents.':
         'Скачай русскую справку, чтобы открыть это оглавление.',
     'English contents': 'Английское оглавление',
@@ -36,6 +40,10 @@ const bundledLibraryLabels = <AppLanguage, Map<String, String>>{
         'Установленная копия будет удалена с этого устройства.',
   },
   AppLanguage.es: {
+    'Visual style': 'Estilo visual',
+    'Classic': 'Clásico',
+    'Soft': 'Suave',
+    'Outline': 'Contorno',
     'All': 'Todo',
     'More': 'Más',
     'Show on home': 'Mostrar en inicio',
@@ -55,6 +63,10 @@ const bundledLibraryLabels = <AppLanguage, Map<String, String>>{
         'La copia instalada se eliminará de este dispositivo.',
   },
   AppLanguage.zh: {
+    'Visual style': '视觉样式',
+    'Classic': '经典',
+    'Soft': '柔和',
+    'Outline': '描边',
     'All': '全部',
     'More': '更多',
     'Show on home': '在首页显示',
@@ -72,6 +84,10 @@ const bundledLibraryLabels = <AppLanguage, Map<String, String>>{
     'The installed copy will be removed from this device.': '已安装的副本将从本设备移除。',
   },
   AppLanguage.hi: {
+    'Visual style': 'दृश्य शैली',
+    'Classic': 'क्लासिक',
+    'Soft': 'मुलायम',
+    'Outline': 'रेखांकित',
     'All': 'सभी',
     'More': 'और',
     'Show on home': 'मुख्य स्क्रीन पर दिखाएँ',
@@ -90,6 +106,10 @@ const bundledLibraryLabels = <AppLanguage, Map<String, String>>{
         'इंस्टॉल की गई कॉपी इस डिवाइस से हट जाएगी।',
   },
   AppLanguage.ar: {
+    'Visual style': 'النمط المرئي',
+    'Classic': 'كلاسيكي',
+    'Soft': 'ناعم',
+    'Outline': 'محدّد',
     'All': 'الكل',
     'More': 'المزيد',
     'Show on home': 'إظهار في الرئيسية',
@@ -108,6 +128,10 @@ const bundledLibraryLabels = <AppLanguage, Map<String, String>>{
         'ستُحذف النسخة المثبّتة من هذا الجهاز.',
   },
   AppLanguage.fr: {
+    'Visual style': 'Style visuel',
+    'Classic': 'Classique',
+    'Soft': 'Arrondi',
+    'Outline': 'Contour',
     'All': 'Tout',
     'More': 'Plus',
     'Show on home': 'Afficher sur la page d’accueil',
@@ -128,6 +152,10 @@ const bundledLibraryLabels = <AppLanguage, Map<String, String>>{
         'La copie installée sera supprimée de cet appareil.',
   },
   AppLanguage.bn: {
+    'Visual style': 'দৃশ্যশৈলী',
+    'Classic': 'ক্ল্যাসিক',
+    'Soft': 'নরম',
+    'Outline': 'রেখাযুক্ত',
     'All': 'সব',
     'More': 'আরও',
     'Show on home': 'মূল পর্দায় দেখান',
@@ -146,6 +174,10 @@ const bundledLibraryLabels = <AppLanguage, Map<String, String>>{
         'ইনস্টল করা কপিটি এই ডিভাইস থেকে সরানো হবে।',
   },
   AppLanguage.pt: {
+    'Visual style': 'Estilo visual',
+    'Classic': 'Clássico',
+    'Soft': 'Suave',
+    'Outline': 'Contorno',
     'All': 'Tudo',
     'More': 'Mais',
     'Show on home': 'Mostrar na tela inicial',
@@ -166,6 +198,10 @@ const bundledLibraryLabels = <AppLanguage, Map<String, String>>{
         'A cópia instalada será removida deste dispositivo.',
   },
   AppLanguage.id: {
+    'Visual style': 'Gaya visual',
+    'Classic': 'Klasik',
+    'Soft': 'Lembut',
+    'Outline': 'Bingkai',
     'All': 'Semua',
     'More': 'Lainnya',
     'Show on home': 'Tampilkan di beranda',
@@ -185,6 +221,10 @@ const bundledLibraryLabels = <AppLanguage, Map<String, String>>{
         'Salinan terinstal akan dihapus dari perangkat ini.',
   },
   AppLanguage.ur: {
+    'Visual style': 'ظاہری انداز',
+    'Classic': 'کلاسیکی',
+    'Soft': 'نرم',
+    'Outline': 'خاکہ دار',
     'All': 'سب',
     'More': 'مزید',
     'Show on home': 'مرکزی اسکرین پر دکھائیں',
@@ -203,6 +243,10 @@ const bundledLibraryLabels = <AppLanguage, Map<String, String>>{
         'انسٹال شدہ نقل اس ڈیوائس سے ہٹا دی جائے گی۔',
   },
   AppLanguage.de: {
+    'Visual style': 'Darstellungsstil',
+    'Classic': 'Klassisch',
+    'Soft': 'Weich',
+    'Outline': 'Kontur',
     'All': 'Alle',
     'More': 'Mehr',
     'Show on home': 'Auf der Startseite anzeigen',
@@ -222,6 +266,10 @@ const bundledLibraryLabels = <AppLanguage, Map<String, String>>{
         'Die installierte Kopie wird von diesem Gerät entfernt.',
   },
   AppLanguage.ja: {
+    'Visual style': '表示スタイル',
+    'Classic': 'クラシック',
+    'Soft': 'ソフト',
+    'Outline': 'アウトライン',
     'All': 'すべて',
     'More': 'その他',
     'Show on home': 'ホームに表示',

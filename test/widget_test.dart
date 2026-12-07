@@ -320,6 +320,24 @@ void main() {
     await tester.pumpAndSettle();
     expect(saved.last.theme, ReadingTheme.evening);
     expect(saved.last.accent, ReadingAccent.mint);
+    ThemeData materialTheme() =>
+        tester.widget<MaterialApp>(find.byType(MaterialApp)).theme!;
+    final palette = materialTheme().colorScheme;
+    await tester.ensureVisible(find.text('Soft'));
+    await tester.tap(find.text('Soft'));
+    await tester.pumpAndSettle();
+    expect(saved.last.style, ReadingStyle.soft);
+    final softPanel =
+        materialTheme().cardTheme.shape! as RoundedRectangleBorder;
+    await tester.tap(find.text('Outline'));
+    await tester.pumpAndSettle();
+    expect(saved.last.style, ReadingStyle.outline);
+    expect(materialTheme().colorScheme, palette);
+    final outlinePanel =
+        materialTheme().cardTheme.shape! as RoundedRectangleBorder;
+    expect(outlinePanel.borderRadius, isNot(softPanel.borderRadius));
+    expect(outlinePanel.side.width, greaterThan(softPanel.side.width));
+    await tester.scrollUntilVisible(find.text('Offline libraries'), 120);
     await tester.tap(find.text('Offline libraries'));
     await tester.pumpAndSettle();
     expect(find.text('Offline libraries'), findsOneWidget);

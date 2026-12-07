@@ -14,6 +14,7 @@ class LibraryProfile {
   LibraryProfile({
     this.theme = ReadingTheme.day,
     this.accent = ReadingAccent.lavender,
+    this.style = ReadingStyle.classic,
     this.searchLayout = SearchLayout.standard,
     this.interfaceLanguage = AppLanguage.en,
     this.documentationLanguage = AppLanguage.en,
@@ -24,6 +25,7 @@ class LibraryProfile {
 
   final ReadingTheme theme;
   final ReadingAccent accent;
+  final ReadingStyle style;
   final SearchLayout searchLayout;
   final AppLanguage interfaceLanguage;
   final AppLanguage documentationLanguage;
@@ -33,6 +35,7 @@ class LibraryProfile {
   LibraryProfile copyWith({
     ReadingTheme? theme,
     ReadingAccent? accent,
+    ReadingStyle? style,
     SearchLayout? searchLayout,
     AppLanguage? interfaceLanguage,
     AppLanguage? documentationLanguage,
@@ -41,6 +44,7 @@ class LibraryProfile {
   }) => LibraryProfile(
     theme: theme ?? this.theme,
     accent: accent ?? this.accent,
+    style: style ?? this.style,
     searchLayout: searchLayout ?? this.searchLayout,
     interfaceLanguage: interfaceLanguage ?? this.interfaceLanguage,
     documentationLanguage: documentationLanguage ?? this.documentationLanguage,
@@ -67,6 +71,11 @@ class LibraryProfile {
                   .where((item) => item.name == data['accent'])
                   .firstOrNull ??
               ReadingAccent.lavender,
+          style:
+              ReadingStyle.values
+                  .where((item) => item.name == data['visualStyle'])
+                  .firstOrNull ??
+              ReadingStyle.classic,
           searchLayout:
               SearchLayout.values
                   .where((item) => item.name == data['searchLayout'])
@@ -92,6 +101,7 @@ class LibraryProfile {
   String toStorage() => jsonEncode({
     'theme': theme.name,
     'accent': accent.name,
+    'visualStyle': style.name,
     'searchLayout': searchLayout.name,
     'interfaceLanguage': interfaceLanguage.name,
     'documentationLanguage': documentationLanguage.name,
@@ -164,6 +174,9 @@ class ProfileController extends ValueNotifier<LibraryProfile> {
 
   Future<void> changeAccent(ReadingAccent accent) =>
       _change((profile) => profile.copyWith(accent: accent));
+
+  Future<void> changeStyle(ReadingStyle style) =>
+      _change((profile) => profile.copyWith(style: style));
 
   Future<void> changeSearchLayout(SearchLayout layout) =>
       _change((profile) => profile.copyWith(searchLayout: layout));

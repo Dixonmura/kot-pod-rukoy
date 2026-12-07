@@ -105,7 +105,7 @@ class _AppState extends State<App> {
       final palette = ReadingColors.of(profile.theme, profile.accent);
       return MaterialApp(
         title: appDisplayName(interface?.language ?? AppLanguage.en),
-        theme: palette.materialTheme(),
+        theme: palette.materialTheme(profile.style),
         debugShowCheckedModeBanner: false,
         locale: Locale(interface?.language.name ?? 'en'),
         supportedLocales: [

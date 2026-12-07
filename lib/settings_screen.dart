@@ -110,6 +110,29 @@ class SettingsScreen extends StatelessWidget {
                               ),
                           ],
                         ),
+                        const SizedBox(height: 16),
+                        Text(
+                          context.tr('Visual style'),
+                          style: Theme.of(context).textTheme.titleSmall,
+                        ),
+                        const SizedBox(height: 5),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 4,
+                          children: [
+                            for (final style in ReadingStyle.values)
+                              ChoiceChip(
+                                avatar: Icon(style.icon, size: 18),
+                                label: Text(context.tr(style.label)),
+                                selected: value.style == style,
+                                onSelected: (selected) {
+                                  if (selected) {
+                                    _save(context, profile.changeStyle(style));
+                                  }
+                                },
+                              ),
+                          ],
+                        ),
                       ],
                     ),
                   ),

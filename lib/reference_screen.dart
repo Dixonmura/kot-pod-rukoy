@@ -120,6 +120,8 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
   ReadingColors get _palette =>
       ReadingColors.of(widget.profile.value.theme, widget.profile.value.accent);
 
+  ReadingStyle get _style => widget.profile.value.style;
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -626,7 +628,10 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
                 key: const ValueKey('activate-catalog-search'),
                 style: OutlinedButton.styleFrom(
                   backgroundColor: _palette.surface.withValues(alpha: .93),
-                  side: BorderSide(color: _palette.codeBorder),
+                  side: BorderSide(
+                    color: _palette.panelBorder,
+                    width: _style.frameWidth,
+                  ),
                 ),
                 icon: const Icon(Icons.search, size: 19),
                 onPressed: _focusSearch,
@@ -677,11 +682,6 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
             )
           : null,
       contentPadding: const EdgeInsets.symmetric(vertical: 10),
-      border: OutlineInputBorder(borderRadius: BorderRadius.circular(13)),
-      enabledBorder: OutlineInputBorder(
-        borderSide: BorderSide(color: _palette.border),
-        borderRadius: BorderRadius.circular(13),
-      ),
     ),
   );
 
@@ -715,7 +715,7 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
 
   Widget _navigationItem(_Section section) => Material(
     color: section == _section ? _palette.tint : _palette.surface,
-    borderRadius: BorderRadius.circular(9),
+    borderRadius: _style.controlCorners,
     child: ListTile(
       selected: section == _section,
       dense: true,
@@ -745,7 +745,7 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
     bool code = false,
   }) => Material(
     color: selected ? _palette.tint : _palette.surface,
-    borderRadius: BorderRadius.circular(8),
+    borderRadius: _style.controlCorners,
     child: ListTile(
       dense: true,
       visualDensity: const VisualDensity(vertical: -3),
@@ -772,8 +772,8 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
   Widget _classPicker() => DecoratedBox(
     decoration: BoxDecoration(
       color: _palette.surface,
-      border: Border.all(color: _palette.border),
-      borderRadius: BorderRadius.circular(11),
+      border: Border.all(color: _palette.panelBorder, width: _style.frameWidth),
+      borderRadius: _style.controlCorners,
     ),
     child: Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -1228,7 +1228,6 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
           maxLines: 6,
           onChanged: (value) => code = value,
           decoration: InputDecoration(
-            border: OutlineInputBorder(),
             labelText: context.tr('Code from another device'),
             alignLabelWithHint: true,
           ),
@@ -1295,58 +1294,65 @@ class _ResultTile extends StatelessWidget {
   final VoidCallback onOpen;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: 6),
-    child: Material(
-      color: selected ? palette.tint : palette.surface,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-        side: BorderSide(color: palette.border),
-      ),
-      child: InkWell(
-        key: ValueKey('open-${method.id}'),
-        borderRadius: BorderRadius.circular(12),
-        onTap: onOpen,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(13, 10, 12, 11),
-          child: Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      method.qualifiedName,
-                      textDirection: TextDirection.ltr,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: palette.mono(size: 15, weight: FontWeight.w700),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      method.summary,
-                      textDirection: context.documentationDirection,
-                      style: TextStyle(color: palette.muted, fontSize: 13),
-                    ),
-                    if (method.language == Language.java) ...[
-                      const SizedBox(height: 4),
+  Widget build(BuildContext context) {
+    final appearance = ReadingAppearance.of(context).style;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 6),
+      child: Material(
+        color: selected ? palette.tint : palette.surface,
+        elevation: appearance.elevation,
+        shape: RoundedRectangleBorder(
+          borderRadius: appearance.panelCorners,
+          side: BorderSide(
+            color: palette.panelBorder,
+            width: appearance.frameWidth,
+          ),
+        ),
+        child: InkWell(
+          key: ValueKey('open-${method.id}'),
+          borderRadius: appearance.panelCorners,
+          onTap: onOpen,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(13, 10, 12, 11),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
                       Text(
-                        method.signature,
+                        method.qualifiedName,
                         textDirection: TextDirection.ltr,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: palette.mono(size: 11, color: palette.muted),
+                        style: palette.mono(size: 15, weight: FontWeight.w700),
                       ),
+                      const SizedBox(height: 4),
+                      Text(
+                        method.summary,
+                        textDirection: context.documentationDirection,
+                        style: TextStyle(color: palette.muted, fontSize: 13),
+                      ),
+                      if (method.language == Language.java) ...[
+                        const SizedBox(height: 4),
+                        Text(
+                          method.signature,
+                          textDirection: TextDirection.ltr,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: palette.mono(size: 11, color: palette.muted),
+                        ),
+                      ],
                     ],
-                  ],
+                  ),
                 ),
-              ),
-              const SizedBox(width: 8),
-              Icon(Icons.chevron_right, color: palette.accent),
-            ],
+                const SizedBox(width: 8),
+                Icon(Icons.chevron_right, color: palette.accent),
+              ],
+            ),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }

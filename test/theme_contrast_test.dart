@@ -39,6 +39,43 @@ void main() {
           contrast(palette.codeBorder, palette.codeSurface),
           greaterThanOrEqualTo(3),
         );
+        for (final style in ReadingStyle.values) {
+          final material = palette.materialTheme(style);
+          final shape = material.cardTheme.shape! as RoundedRectangleBorder;
+          expect(shape.borderRadius, style.panelCorners);
+          expect(shape.side.width, style.frameWidth);
+          for (final background in [
+            palette.background,
+            palette.surface,
+            palette.tint,
+          ]) {
+            expect(
+              contrast(shape.side.color, background),
+              greaterThanOrEqualTo(3),
+              reason: '${style.name}: ${shape.side.color} on $background',
+            );
+          }
+          final appearance = material.extension<ReadingAppearance>()!;
+          final codeBorder =
+              appearance.codeBlock(palette.codeSurface).border! as Border;
+          expect(
+            contrast(codeBorder.top.color, palette.surface),
+            greaterThanOrEqualTo(3),
+          );
+          expect(
+            contrast(codeBorder.top.color, palette.codeSurface),
+            greaterThanOrEqualTo(3),
+          );
+          final button = material.filledButtonTheme.style!.shape!.resolve({})!;
+          expect(button, style.controlShape);
+          expect(
+            contrast(
+              material.colorScheme.onPrimary,
+              material.colorScheme.primary,
+            ),
+            greaterThanOrEqualTo(4.5),
+          );
+        }
         for (final (ink, paper) in pairs) {
           expect(
             contrast(ink, paper),

@@ -20,6 +20,7 @@ void main() {
       );
       addTearDown(profile.dispose);
       expect(profile.value.homeTabs, defaultHomeTabs);
+      expect(profile.value.style, ReadingStyle.classic);
       await Future.wait([
         for (final id in defaultHomeTabs) profile.setHomeTab(id, false),
         profile.setHomeTab('javascript', true),
@@ -74,11 +75,13 @@ void main() {
     await Future.wait([
       controller.toggleFavorite('py.str.split'),
       controller.changeTheme(ReadingTheme.evening),
+      controller.changeStyle(ReadingStyle.outline),
     ]);
-    expect(written, hasLength(2));
+    expect(written, hasLength(3));
     final restored = LibraryProfile.fromStorage(written.last.toStorage());
     expect(restored.favorites, {'py.str.split'});
     expect(restored.theme, ReadingTheme.evening);
+    expect(restored.style, ReadingStyle.outline);
   });
 
   test(

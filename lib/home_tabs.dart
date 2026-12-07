@@ -20,6 +20,7 @@ class HomeTabs extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final appearance = ReadingAppearance.of(context).style;
     const style = TextStyle(fontSize: 12, fontWeight: FontWeight.w600);
     double widthOf(String label, double padding) {
       final painter = TextPainter(
@@ -47,7 +48,7 @@ class HomeTabs extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: palette.tint,
-        borderRadius: BorderRadius.circular(11),
+        borderRadius: appearance.controlCorners,
       ),
       child: Padding(
         padding: const EdgeInsets.all(3),
@@ -81,12 +82,10 @@ class HomeTabs extends StatelessWidget {
                         ),
                         onPressed: () => onSelected(tabs[index].source),
                         style: TextButton.styleFrom(
-                          minimumSize: const Size(0, 40),
+                          minimumSize: Size(0, appearance.buttonHeight),
                           padding: const EdgeInsets.symmetric(horizontal: 3),
                           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(8),
-                          ),
+                          shape: appearance.controlShape,
                           backgroundColor: tabs[index].source == selected
                               ? palette.surface
                               : null,
@@ -117,10 +116,10 @@ class HomeTabs extends StatelessWidget {
                     ],
                     child: Container(
                       width: moreWidth,
-                      height: 40,
+                      height: appearance.buttonHeight,
                       decoration: BoxDecoration(
                         color: selectedInMenu ? palette.surface : null,
-                        borderRadius: BorderRadius.circular(8),
+                        borderRadius: appearance.controlCorners,
                       ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,

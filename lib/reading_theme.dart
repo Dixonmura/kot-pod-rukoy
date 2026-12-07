@@ -25,6 +25,71 @@ enum ReadingAccent {
   final Color dayInk;
 }
 
+enum ReadingStyle {
+  classic('Classic', Icons.view_agenda_outlined, 12, 9, 10, 1, 0, 40),
+  soft('Soft', Icons.rounded_corner, 20, 22, 16, 1, 2, 44),
+  outline('Outline', Icons.crop_square, 5, 4, 5, 1.6, 0, 40);
+
+  const ReadingStyle(
+    this.label,
+    this.icon,
+    this.panelRadius,
+    this.controlRadius,
+    this.codeRadius,
+    this.frameWidth,
+    this.elevation,
+    this.buttonHeight,
+  );
+
+  final String label;
+  final IconData icon;
+  final double panelRadius;
+  final double controlRadius;
+  final double codeRadius;
+  final double frameWidth;
+  final double elevation;
+  final double buttonHeight;
+
+  BorderRadius get panelCorners => BorderRadius.circular(panelRadius);
+  BorderRadius get controlCorners => BorderRadius.circular(controlRadius);
+  BorderRadius get codeCorners => BorderRadius.circular(codeRadius);
+
+  RoundedRectangleBorder get controlShape =>
+      RoundedRectangleBorder(borderRadius: controlCorners);
+}
+
+class ReadingAppearance extends ThemeExtension<ReadingAppearance> {
+  const ReadingAppearance(this.style, this.codeBorder);
+
+  final ReadingStyle style;
+  final Color codeBorder;
+
+  static ReadingAppearance of(BuildContext context) {
+    final theme = Theme.of(context);
+    return theme.extension<ReadingAppearance>() ??
+        ReadingAppearance(ReadingStyle.classic, theme.colorScheme.outline);
+  }
+
+  BoxDecoration codeBlock(Color surface) => BoxDecoration(
+    color: surface,
+    borderRadius: style.codeCorners,
+    border: Border.all(color: codeBorder, width: style.frameWidth + .2),
+  );
+
+  @override
+  ReadingAppearance copyWith({ReadingStyle? style, Color? codeBorder}) =>
+      ReadingAppearance(style ?? this.style, codeBorder ?? this.codeBorder);
+
+  @override
+  ReadingAppearance lerp(ReadingAppearance? other, double t) {
+    if (other == null) return this;
+    return ReadingAppearance(
+      t < .5 ? style : other.style,
+      Color.lerp(codeBorder, other.codeBorder, t)!,
+    );
+  }
+}
+
 class ReadingColors {
   const ReadingColors({
     required this.brightness,
@@ -123,9 +188,11 @@ class ReadingColors {
 
   Color get border => Color.lerp(baseBorder, accent, .09)!;
 
+  Color get panelBorder => Color.lerp(tint, accent, .72)!;
+
   Color get codeSurface => Color.lerp(surface, accent, .14)!;
 
-  Color get codeBorder => Color.lerp(codeSurface, accent, .84)!;
+  Color get codeBorder => Color.lerp(codeSurface, accent, .87)!;
 
   LinearGradient get gradient => LinearGradient(
     colors: [glow, tint, glowEnd],
@@ -133,7 +200,20 @@ class ReadingColors {
     end: Alignment.bottomRight,
   );
 
-  ThemeData materialTheme() {
+  ThemeData materialTheme([ReadingStyle style = ReadingStyle.classic]) {
+    final frame = BorderSide(color: panelBorder, width: style.frameWidth);
+    final panel = RoundedRectangleBorder(
+      borderRadius: style.panelCorners,
+      side: frame,
+    );
+    final button = ButtonStyle(
+      shape: WidgetStatePropertyAll(style.controlShape),
+      minimumSize: WidgetStatePropertyAll(Size(64, style.buttonHeight)),
+    );
+    final field = OutlineInputBorder(
+      borderRadius: style.controlCorners,
+      borderSide: frame,
+    );
     final colors =
         ColorScheme.fromSeed(
           seedColor: accent,
@@ -148,17 +228,56 @@ class ReadingColors {
           surfaceContainerHighest: codeSurface,
           secondaryContainer: tint,
           onSecondaryContainer: accent,
-          outline: border,
+          outline: panelBorder,
           outlineVariant: border,
         );
     return ThemeData(
       colorScheme: colors,
       scaffoldBackgroundColor: background,
       dividerColor: border,
+      extensions: [ReadingAppearance(style, codeBorder)],
       cardTheme: CardThemeData(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-          side: BorderSide(color: border),
+        shape: panel,
+        color: surface,
+        surfaceTintColor: Colors.transparent,
+        elevation: style.elevation,
+      ),
+      dialogTheme: DialogThemeData(
+        shape: panel,
+        backgroundColor: surface,
+        surfaceTintColor: Colors.transparent,
+      ),
+      popupMenuTheme: PopupMenuThemeData(
+        shape: panel,
+        color: surface,
+        surfaceTintColor: Colors.transparent,
+      ),
+      filledButtonTheme: FilledButtonThemeData(style: button),
+      textButtonTheme: TextButtonThemeData(style: button),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: button.copyWith(
+          side: WidgetStateProperty.resolveWith(
+            (states) => states.contains(WidgetState.disabled)
+                ? frame.copyWith(color: border)
+                : frame,
+          ),
+        ),
+      ),
+      iconButtonTheme: IconButtonThemeData(
+        style: ButtonStyle(shape: WidgetStatePropertyAll(style.controlShape)),
+      ),
+      chipTheme: ChipThemeData(shape: style.controlShape, side: frame),
+      navigationBarTheme: NavigationBarThemeData(
+        indicatorShape: style.controlShape,
+      ),
+      navigationRailTheme: NavigationRailThemeData(
+        indicatorShape: style.controlShape,
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        border: field,
+        enabledBorder: field,
+        focusedBorder: field.copyWith(
+          borderSide: BorderSide(color: accent, width: style.frameWidth + .6),
         ),
       ),
       fontFamily: defaultTargetPlatform == TargetPlatform.windows

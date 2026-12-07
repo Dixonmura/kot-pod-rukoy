@@ -13,6 +13,7 @@ import 'package:path/path.dart' as p;
 import '../catalog.dart';
 import '../copy_text_button.dart';
 import '../languages/packs.dart';
+import '../reading_theme.dart';
 import 'search.dart';
 import 'sources.dart';
 import 'storage.dart';
@@ -209,6 +210,7 @@ class _DocumentationReaderState extends State<DocumentationReader> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final appearance = ReadingAppearance.of(context);
     final source = widget.document.source;
     final showLanguage =
         !_embedded &&
@@ -325,8 +327,8 @@ class _DocumentationReaderState extends State<DocumentationReader> {
                             'padding': '12px',
                             'white-space': 'pre',
                             'border':
-                                '1px solid ${_cssColor(_articleCodeBorder(theme.colorScheme))}',
-                            'border-radius': '8px',
+                                '${appearance.style.frameWidth + .2}px solid ${_cssColor(appearance.codeBorder)}',
+                            'border-radius': '${appearance.style.codeRadius}px',
                             'background-color': _cssColor(
                               theme.colorScheme.surfaceContainerHighest,
                             ),
@@ -404,11 +406,8 @@ class _ArticleCode extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8),
       child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: colors.surfaceContainerHighest,
-          border: Border.all(color: _articleCodeBorder(colors), width: 1.15),
-          borderRadius: BorderRadius.circular(8),
-        ),
+        decoration: ReadingAppearance.of(context)
+            .codeBlock(colors.surfaceContainerHighest),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -436,9 +435,6 @@ class _ArticleCode extends StatelessWidget {
     );
   }
 }
-
-Color _articleCodeBorder(ColorScheme colors) =>
-    Color.lerp(colors.primary, colors.onSurface, .24)!;
 
 String _cssColor(Color color) =>
     '#${(color.toARGB32() & 0xffffff).toRadixString(16).padLeft(6, '0')}';

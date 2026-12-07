@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../downloads.dart';
 import '../profile.dart';
+import '../reading_theme.dart';
 import 'library.dart';
 import 'reader.dart';
 import 'search.dart';
@@ -385,7 +386,9 @@ class _LibraryCard extends StatelessWidget {
                     onTap: installed == null
                         ? null
                         : () => openContents(installed),
-                    borderRadius: BorderRadius.circular(6),
+                    borderRadius: ReadingAppearance.of(context)
+                        .style
+                        .controlCorners,
                     child: Padding(
                       padding: const EdgeInsets.symmetric(vertical: 5),
                       child: Column(

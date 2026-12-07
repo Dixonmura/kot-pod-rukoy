@@ -111,8 +111,15 @@ void main() {
     expect(find.text('Разбить строку на части'), findsOneWidget);
     await tester.tap(find.byTooltip('Ajustes'));
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Idiomas'));
-    await tester.tap(find.text('Idiomas'));
+    final languagesLink = find.text('Idiomas');
+    await tester.scrollUntilVisible(languagesLink, 120);
+    await Scrollable.ensureVisible(
+      tester.element(languagesLink),
+      alignment: .45,
+    );
+    await tester.pumpAndSettle();
+    expect(languagesLink.hitTestable(), findsOneWidget);
+    await tester.tap(languagesLink);
     await tester.pumpAndSettle();
 
     final menu = find.byKey(const ValueKey('interface-language'));

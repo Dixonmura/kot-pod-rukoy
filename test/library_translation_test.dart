@@ -216,8 +216,15 @@ void main() {
 
     await tester.tap(find.byTooltip('Настройки'));
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Языки'));
-    await tester.tap(find.text('Языки'));
+    final languagesLink = find.text('Языки');
+    await tester.scrollUntilVisible(languagesLink, 120);
+    await Scrollable.ensureVisible(
+      tester.element(languagesLink),
+      alignment: .45,
+    );
+    await tester.pumpAndSettle();
+    expect(languagesLink.hitTestable(), findsOneWidget);
+    await tester.tap(languagesLink);
     await tester.pumpAndSettle();
     final picker = find.byKey(const ValueKey('documentation-language'));
     tester.widget<DropdownButton<AppLanguage>>(picker).onChanged!(
