@@ -43,6 +43,12 @@ class DocumentationSource {
   Uri get uri => Uri.parse(download);
   Uri get official => Uri.parse(website);
 
+  Language? get catalogLanguage => switch (id) {
+    'python' => Language.python,
+    'java' => Language.java,
+    _ => null,
+  };
+
   bool allows(Uri target) =>
       isHttpsSource(target) &&
       target.host == uri.host &&

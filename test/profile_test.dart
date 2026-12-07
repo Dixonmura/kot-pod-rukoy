@@ -10,6 +10,31 @@ void main() {
     Language.values.map((language) => File(language.asset).readAsStringSync()),
   );
 
+  test(
+    'existing profiles get default tabs and explicit hiding is saved',
+    () async {
+      final profile = ProfileController(
+        LibraryProfile.fromStorage(
+          '{"theme":"night","favorites":["py.str.split"]}',
+        ),
+      );
+      addTearDown(profile.dispose);
+      expect(profile.value.homeTabs, defaultHomeTabs);
+      await Future.wait([
+        for (final id in defaultHomeTabs) profile.setHomeTab(id, false),
+        profile.setHomeTab('javascript', true),
+      ]);
+      final restored = LibraryProfile.fromStorage(profile.value.toStorage());
+      expect(restored.homeTabs, {'javascript'});
+      expect(restored.favorites, {'py.str.split'});
+      await profile.setHomeTab('javascript', false);
+      expect(
+        LibraryProfile.fromStorage(profile.value.toStorage()).homeTabs,
+        isEmpty,
+      );
+    },
+  );
+
   test('favorite code survives transfer between devices', () async {
     final sender = LibraryProfile(favorites: ['py.str.split', 'py.str.strip']);
     final receiver = ProfileController(

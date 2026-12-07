@@ -52,7 +52,7 @@ class LibrarySearchScreen extends StatefulWidget {
 }
 
 class _LibrarySearchScreenState extends State<LibrarySearchScreen> {
-  final _indexes = <InstalledDocumentation, Future<List<DocumentationEntry>>>{};
+  final _searcher = LibrarySearch();
   late final _query = TextEditingController(text: widget.query);
   late DocumentationSource? _selection = widget.selected;
   Timer? _debounce;
@@ -70,21 +70,8 @@ class _LibrarySearchScreenState extends State<LibrarySearchScreen> {
     final documents = widget.library.installed
         .where((doc) => _selection == null || doc.source == _selection)
         .toList();
-    return _find(query, documents);
-  }
-
-  Future<List<DocumentationMatch>> _find(
-    String query,
-    List<InstalledDocumentation> documents,
-  ) async {
-    final indexes = <InstalledDocumentation, List<DocumentationEntry>>{};
-    for (final document in documents) {
-      indexes[document] = await _indexes.putIfAbsent(
-        document,
-        () => readDocumentationIndex(document),
-      );
-    }
-    return searchDocumentation(indexes, query);
+    _searcher.retain(widget.library.installed);
+    return _searcher.find(documents, query);
   }
 
   void _submit() {
@@ -194,10 +181,7 @@ class _LibrarySearchScreenState extends State<LibrarySearchScreen> {
                           if (snapshot.hasError) {
                             return Center(
                               child: TextButton(
-                                onPressed: () {
-                                  _indexes.clear();
-                                  _submit();
-                                },
+                                onPressed: _submit,
                                 child: Text(
                                   context.tr('Could not read the index. Retry'),
                                 ),
@@ -218,18 +202,9 @@ class _LibrarySearchScreenState extends State<LibrarySearchScreen> {
                             itemCount: matches.length,
                             itemBuilder: (context, index) {
                               final hit = matches[index];
-                              return ListTile(
-                                title: Text(
-                                  hit.entry.title,
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                                subtitle: Text(
-                                  '${hit.document.source.label} · ${context.tr(hit.entry.context)}',
-                                ),
-                                trailing: const Icon(Icons.chevron_right),
-                                onTap: () =>
-                                    _openPage(hit.document, hit.entry.location),
+                              return DocumentationMatchTile(
+                                hit: hit,
+                                open: _openPage,
                               );
                             },
                           );
@@ -241,5 +216,26 @@ class _LibrarySearchScreenState extends State<LibrarySearchScreen> {
         ),
       ),
     ),
+  );
+}
+
+class DocumentationMatchTile extends StatelessWidget {
+  const DocumentationMatchTile({
+    super.key,
+    required this.hit,
+    required this.open,
+  });
+
+  final DocumentationMatch hit;
+  final DocumentationPageOpener open;
+
+  @override
+  Widget build(BuildContext context) => ListTile(
+    title: Text(hit.entry.title, maxLines: 2, overflow: TextOverflow.ellipsis),
+    subtitle: Text(
+      '${hit.document.source.label} · ${context.tr(hit.entry.context)}',
+    ),
+    trailing: const Icon(Icons.chevron_right),
+    onTap: () => open(hit.document, hit.entry.location),
   );
 }

@@ -4,6 +4,7 @@ import 'package:file_selector/file_selector.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../downloads.dart';
+import '../profile.dart';
 import 'library.dart';
 import 'reader.dart';
 import 'search.dart';
@@ -15,11 +16,13 @@ class LibraryPanel extends StatefulWidget {
   const LibraryPanel({
     super.key,
     required this.library,
+    required this.profile,
     required this.openLink,
     this.wide = false,
   });
 
   final DocumentationLibrary? library;
+  final ProfileController profile;
   final void Function(Uri) openLink;
   final bool wide;
 
@@ -61,7 +64,7 @@ class _LibraryPanelState extends State<LibraryPanel> {
   Widget build(BuildContext context) {
     final storage = widget.library;
     return ListenableBuilder(
-      listenable: storage ?? const AlwaysStoppedAnimation(false),
+      listenable: Listenable.merge([storage, widget.profile]),
       builder: (context, child) {
         final page = _page;
         final active =
@@ -85,16 +88,11 @@ class _LibraryPanelState extends State<LibraryPanel> {
                   ? Center(
                       child: Text(context.tr('Select a library from the list')),
                     )
-                  : Navigator(
+                  : DocumentationPane(
                       key: ValueKey(_readerRevision),
-                      onGenerateRoute: (settings) => MaterialPageRoute<void>(
-                        settings: settings,
-                        builder: (context) => DocumentationReader(
-                          document: active.document,
-                          location: active.location,
-                          openLink: widget.openLink,
-                        ),
-                      ),
+                      document: active.document,
+                      location: active.location,
+                      openLink: widget.openLink,
                     ),
             ),
           ],
@@ -131,6 +129,7 @@ class _LibraryPanelState extends State<LibraryPanel> {
             key: ValueKey(source.id),
             source: source,
             library: storage,
+            profile: widget.profile,
             selected: source == selected,
             openContents: _openContents,
             searchDocument: _search,
@@ -195,6 +194,7 @@ class _LibraryCard extends StatelessWidget {
     super.key,
     required this.source,
     required this.library,
+    required this.profile,
     required this.selected,
     required this.openContents,
     required this.searchDocument,
@@ -203,6 +203,7 @@ class _LibraryCard extends StatelessWidget {
 
   final DocumentationSource source;
   final DocumentationLibrary? library;
+  final ProfileController profile;
   final bool selected;
   final ValueChanged<InstalledDocumentation> openContents;
   final ValueChanged<DocumentationSource> searchDocument;
@@ -431,7 +432,17 @@ class _LibraryCard extends StatelessWidget {
                         : context.tr('Documentation on the website'),
                   ),
                 ),
-                if (source == javaDocs || source == pythonDocs)
+                if (installed != null || source.catalogLanguage != null)
+                  FilterChip(
+                    key: ValueKey('home-tab-${source.id}'),
+                    label: Text(context.tr('Show on home')),
+                    selected: profile.value.homeTabs.contains(source.id),
+                    onSelected: (visible) => _run(
+                      context,
+                      () => profile.setHomeTab(source.id, visible),
+                    ),
+                  ),
+                if (source.catalogLanguage != null)
                   TextButton(
                     onPressed: ready ? () => _import(context) : null,
                     child: Text(context.tr('Import ZIP')),

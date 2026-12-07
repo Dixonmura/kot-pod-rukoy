@@ -8,6 +8,8 @@ import 'languages/packs.dart';
 import 'reading_theme.dart';
 import 'search_layout.dart';
 
+const defaultHomeTabs = {'python', 'java', 'git', 'bash', 'powershell'};
+
 class LibraryProfile {
   LibraryProfile({
     this.theme = ReadingTheme.day,
@@ -16,7 +18,9 @@ class LibraryProfile {
     this.interfaceLanguage = AppLanguage.en,
     this.documentationLanguage = AppLanguage.en,
     Iterable<String> favorites = const [],
-  }) : favorites = Set.unmodifiable(favorites);
+    Iterable<String> homeTabs = defaultHomeTabs,
+  }) : favorites = Set.unmodifiable(favorites),
+       homeTabs = Set.unmodifiable(homeTabs);
 
   final ReadingTheme theme;
   final ReadingAccent accent;
@@ -24,6 +28,7 @@ class LibraryProfile {
   final AppLanguage interfaceLanguage;
   final AppLanguage documentationLanguage;
   final Set<String> favorites;
+  final Set<String> homeTabs;
 
   LibraryProfile copyWith({
     ReadingTheme? theme,
@@ -32,6 +37,7 @@ class LibraryProfile {
     AppLanguage? interfaceLanguage,
     AppLanguage? documentationLanguage,
     Iterable<String>? favorites,
+    Iterable<String>? homeTabs,
   }) => LibraryProfile(
     theme: theme ?? this.theme,
     accent: accent ?? this.accent,
@@ -39,6 +45,7 @@ class LibraryProfile {
     interfaceLanguage: interfaceLanguage ?? this.interfaceLanguage,
     documentationLanguage: documentationLanguage ?? this.documentationLanguage,
     favorites: favorites ?? this.favorites,
+    homeTabs: homeTabs ?? this.homeTabs,
   );
 
   static LibraryProfile fromStorage(String? text) {
@@ -70,6 +77,10 @@ class LibraryProfile {
             data['documentationLanguage'],
           ),
           favorites: ids.whereType<String>(),
+          homeTabs: switch (data['homeTabs']) {
+            List values => values.whereType<String>(),
+            _ => defaultHomeTabs,
+          },
         );
       }
     } on FormatException {
@@ -85,6 +96,7 @@ class LibraryProfile {
     'interfaceLanguage': interfaceLanguage.name,
     'documentationLanguage': documentationLanguage.name,
     'favorites': favorites.toList()..sort(),
+    'homeTabs': homeTabs.toList()..sort(),
   });
 
   String exportFavorites() => jsonEncode({
@@ -172,6 +184,16 @@ class ProfileController extends ValueNotifier<LibraryProfile> {
           : null,
     ),
   );
+
+  Future<void> setHomeTab(String id, bool visible) => _change((profile) {
+    final tabs = {...profile.homeTabs};
+    if (visible) {
+      tabs.add(id);
+    } else {
+      tabs.remove(id);
+    }
+    return profile.copyWith(homeTabs: tabs);
+  });
 
   Future<void> toggleFavorite(String id) => _change((profile) {
     final favorites = {...profile.favorites};

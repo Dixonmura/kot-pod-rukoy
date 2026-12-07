@@ -40,6 +40,31 @@ void openLocalPage(
   );
 }
 
+class DocumentationPane extends StatelessWidget {
+  const DocumentationPane({
+    super.key,
+    required this.document,
+    required this.location,
+    required this.openLink,
+  });
+
+  final InstalledDocumentation document;
+  final DocumentationLocation location;
+  final void Function(Uri) openLink;
+
+  @override
+  Widget build(BuildContext context) => Navigator(
+    onGenerateRoute: (settings) => MaterialPageRoute<void>(
+      settings: settings,
+      builder: (context) => DocumentationReader(
+        document: document,
+        location: location,
+        openLink: openLink,
+      ),
+    ),
+  );
+}
+
 class DocumentationReader extends StatefulWidget {
   const DocumentationReader({
     super.key,

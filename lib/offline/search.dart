@@ -102,6 +102,40 @@ List<DocumentationMatch> searchDocumentation(
   return ranked.expand((bucket) => bucket).take(limit).toList();
 }
 
+class LibrarySearch {
+  final _indexes = <InstalledDocumentation, Future<List<DocumentationEntry>>>{};
+
+  void retain(Iterable<InstalledDocumentation> installed) =>
+      _indexes.removeWhere((document, _) => !installed.contains(document));
+
+  Future<List<DocumentationMatch>> find(
+    Iterable<InstalledDocumentation> documents,
+    String query,
+  ) async {
+    final indexes = <InstalledDocumentation, List<DocumentationEntry>>{};
+    Exception? failure;
+    for (final document in documents) {
+      try {
+        indexes[document] = await _indexes.putIfAbsent(
+          document,
+          () => readDocumentationIndex(document),
+        );
+      } on Exception catch (error) {
+        _indexes.remove(document);
+        failure = error;
+      }
+    }
+    if (indexes.isEmpty && failure != null) throw failure;
+    if (query.trim().isEmpty) {
+      return [
+        for (final index in indexes.entries)
+          for (final entry in index.value) DocumentationMatch(index.key, entry),
+      ];
+    }
+    return searchDocumentation(indexes, query);
+  }
+}
+
 Future<List<DocumentationEntry>> readDocumentationIndex(
   InstalledDocumentation document,
 ) => Isolate.run(() => _loadIndex(document));

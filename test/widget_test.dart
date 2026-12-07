@@ -247,7 +247,7 @@ void main() {
     final search = find.byKey(const ValueKey('catalog-search'));
     await tester.enterText(search, 'String.split');
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Search all languages and classes'));
+    await tester.tap(find.text('Search all sources'));
     await tester.pumpAndSettle();
     expect(find.text('String.split'), findsWidgets);
 
@@ -398,6 +398,16 @@ void main() {
             'bytes': 48,
           }),
         );
+        if (source == gitDocs) {
+          for (final entry in {
+            'index.json': '{"entries":[{"name":"git-merge","path":"git-merge","type":"Commands"}]}',
+            'git-merge.html': '<main><p>Git merge reference</p></main>',
+          }.entries) {
+            final file = documentationFile(target, entry.key);
+            await file.parent.create(recursive: true);
+            await file.writeAsString(entry.value);
+          }
+        }
       }
       await library.initialize();
     });
@@ -465,6 +475,42 @@ void main() {
       tester.getRect(reader).left,
       greaterThanOrEqualTo(tester.getRect(_libraryList).right),
     );
+
+    await tester.tap(find.text('Reference'));
+    await tester.pumpAndSettle();
+    final gitTab = find.byKey(const ValueKey('reference-tab-git'));
+    await tester.tap(gitTab);
+    await _waitForTopic(tester, 'git-merge');
+    await tester.tap(find.text('git-merge'));
+    await tester.pump();
+    expect(tester.widget<DocumentationReader>(reader).document.source, gitDocs);
+
+    await tester.tap(find.text('Offline'));
+    await tester.pump();
+    final showGit = find.byKey(const ValueKey('home-tab-git'));
+    await tester.scrollUntilVisible(showGit, -160, scrollable: _libraryScroll);
+    await Scrollable.ensureVisible(tester.element(showGit), alignment: .45);
+    await tester.pumpAndSettle();
+    expect(showGit.hitTestable(), findsOneWidget);
+    await tester.tap(showGit);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Reference'));
+    await tester.pumpAndSettle();
+    expect(gitTab, findsNothing);
+    await tester.enterText(
+      find.byKey(const ValueKey('catalog-search')),
+      'merge',
+    );
+    await _waitForTopic(tester, 'git-merge');
+
+    await tester.binding.setSurfaceSize(const Size(315, 810));
+    await tester.pumpAndSettle();
+    final more = find.byKey(const ValueKey('reference-tabs-more'));
+    await tester.tap(more);
+    await tester.pumpAndSettle();
+    expect(find.text('PowerShell 7.6'), findsOneWidget);
+    expect(find.text('Git'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 }
@@ -474,3 +520,14 @@ final _libraryScroll = find.descendant(
   of: _libraryList,
   matching: find.byType(Scrollable),
 );
+
+Future<void> _waitForTopic(WidgetTester tester, String name) async {
+  final topic = find.text(name);
+  for (var attempt = 0; attempt < 35 && topic.evaluate().isEmpty; attempt++) {
+    await tester.pump(const Duration(milliseconds: 180));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 20)),
+    );
+  }
+  expect(topic, findsOneWidget);
+}

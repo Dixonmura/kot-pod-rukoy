@@ -1,11 +1,13 @@
 import 'languages/localization.dart';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'brand.dart';
 import 'catalog.dart';
 import 'copy_text_button.dart';
+import 'home_tabs.dart';
 import 'languages/packs.dart';
 import 'method_details.dart';
 import 'native_docs.dart';
@@ -15,6 +17,7 @@ import 'offline/reader.dart';
 import 'offline/search.dart';
 import 'offline/search_screen.dart';
 import 'offline/sources.dart';
+import 'offline/storage.dart';
 import 'profile.dart';
 import 'reading_theme.dart';
 import 'search_layout.dart';
@@ -58,9 +61,36 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
   final _searchFocus = FocusNode();
   bool _searchOpen = false;
   _Section _section = _Section.reference;
-  Language? _language = Language.python;
-  String? _type = 'str';
+  DocumentationSource? _source = pythonDocs;
+  String? _selectedType = 'str';
   String? _selection;
+  ({InstalledDocumentation document, DocumentationLocation location})?
+  _openedPage;
+  int _readerRevision = 0;
+  final _librarySearch = LibrarySearch();
+  List<InstalledDocumentation> _searchedDocuments = const [];
+  String? _libraryQuery;
+  Future<List<DocumentationMatch>>? _libraryResults;
+
+  bool _showTab(DocumentationSource source) =>
+      widget.profile.value.homeTabs.contains(source.id) &&
+      (source.catalogLanguage != null || widget.library?[source] != null);
+
+  DocumentationSource? get _activeSource {
+    final source = _source;
+    return source != null && _showTab(source) ? source : null;
+  }
+
+  Language? get _language => _activeSource?.catalogLanguage;
+  String? get _type => _activeSource == _source ? _selectedType : null;
+
+  InstalledDocumentation? get _selectedLibrary {
+    final source = _activeSource;
+    return source == null || source.catalogLanguage != null
+        ? null
+        : widget.library?[source];
+  }
+
   ({
     Catalog catalog,
     String query,
@@ -112,17 +142,19 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
     });
   }
 
-  void _selectLanguage(Language? language) => setState(() {
-    if (_language != language || language == null) {
-      _language = language;
-      _type = null;
+  void _selectSource(DocumentationSource? source) => setState(() {
+    if (_source != source || source == null) {
+      _source = source;
+      _selectedType = null;
       _selection = null;
+      _openedPage = null;
     }
   });
 
   void _selectType(String? type) => setState(() {
-    _type = type == '' ? null : type;
+    _selectedType = type == '' ? null : type;
     _selection = null;
+    _openedPage = null;
   });
 
   void _focusSearch() {
@@ -156,11 +188,12 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
   void _clearSearch() => setState(() {
     _query.clear();
     _selection = null;
+    _openedPage = null;
   });
 
   void _submitSearch({required bool wide}) {
     final query = _query.text.trim();
-    if (query.isEmpty) return;
+    if (query.isEmpty || _selectedLibrary != null) return;
     final matches = widget.catalog.search(
       query: query,
       language: _language,
@@ -203,7 +236,10 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
 
   void _openMethod(MethodCard method, {required bool wide}) {
     if (wide) {
-      setState(() => _selection = method.id);
+      setState(() {
+        _selection = method.id;
+        _openedPage = null;
+      });
       return;
     }
     _selection = method.id;
@@ -231,8 +267,32 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
     );
   }
 
+  void _openLibraryPage(
+    InstalledDocumentation document,
+    DocumentationLocation location, {
+    required bool wide,
+  }) {
+    if (wide) {
+      _searchFocus.unfocus();
+      setState(() {
+        _openedPage = (document: document, location: location);
+        _readerRevision++;
+      });
+      return;
+    }
+    if (_searchOpen) {
+      _hideSearch();
+    } else {
+      _searchFocus.unfocus();
+    }
+    openLocalPage(context, document, location, _openLink);
+  }
+
   List<MethodCard> _resultsForCurrentFilters() {
-    if (_section == _Section.offline) return const [];
+    if (_section == _Section.offline ||
+        (_section == _Section.reference && _selectedLibrary != null)) {
+      return const [];
+    }
     final browsing = _section == _Section.reference;
     final search = (
       catalog: widget.catalog,
@@ -254,7 +314,12 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: widget.library ?? const AlwaysStoppedAnimation(false),
+    builder: (context, child) => _buildReference(context),
+  );
+
+  Widget _buildReference(BuildContext context) {
     final matches = _resultsForCurrentFilters();
     final selection = matches
         .where((method) => method.id == _selection)
@@ -306,6 +371,11 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
   Widget _wide(List<MethodCard> matches, MethodCard? selection) => Column(
     children: [
       _header(wide: true),
+      if (_section == _Section.reference)
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+          child: _homeTabs(),
+        ),
       Divider(height: 1, color: _palette.border),
       Expanded(
         child: Row(
@@ -321,31 +391,49 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
                 child: _results(matches, wide: true, selection: selection),
               ),
               VerticalDivider(width: 1, color: _palette.border),
-              Expanded(
-                flex: 11,
-                child: ColoredBox(
-                  color: _palette.surface,
-                  child: selection == null
-                      ? Center(
-                          child: Text(
-                            context.tr('Select a method from the list'),
-                          ),
-                        )
-                      : MethodDetails(
-                          method: selection,
-                          palette: _palette,
-                          openDocs: () => _openLink(selection.documentation),
-                          openOffline: _offlineMethod(selection),
-                          trailing: _bookmark(selection),
-                        ),
-                ),
-              ),
+              Expanded(flex: 11, child: _detailsPane(selection)),
             ],
           ],
         ),
       ),
     ],
   );
+
+  Widget _detailsPane(MethodCard? method) {
+    final page = _openedPage;
+    final library = _selectedLibrary;
+    if (_section == _Section.reference &&
+        _source == _activeSource &&
+        page != null &&
+        identical(widget.library?[page.document.source], page.document)) {
+      return DocumentationPane(
+        key: ValueKey(_readerRevision),
+        document: page.document,
+        location: page.location,
+        openLink: _openLink,
+      );
+    }
+    return ColoredBox(
+      color: _palette.surface,
+      child: method != null
+          ? MethodDetails(
+              method: method,
+              palette: _palette,
+              openDocs: () => _openLink(method.documentation),
+              openOffline: _offlineMethod(method),
+              trailing: _bookmark(method),
+            )
+          : Center(
+              child: Text(
+                context.tr(
+                  library == null
+                      ? 'Select a method from the list'
+                      : 'Select a topic from the list',
+                ),
+              ),
+            ),
+    );
+  }
 
   Widget _compact(
     List<MethodCard> matches,
@@ -364,9 +452,11 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
                 if (_inlineSearch) _activeSearch(wide: false),
                 if (height > 325) ...[
                   if (_inlineSearch) const SizedBox(height: 8),
-                  _languagePicker(),
-                  const SizedBox(height: 7),
-                  _classPicker(),
+                  _homeTabs(),
+                  if (_selectedLibrary == null) ...[
+                    const SizedBox(height: 7),
+                    _classPicker(),
+                  ],
                 ],
               ],
             ),
@@ -513,13 +603,20 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
     key: const ValueKey('catalog-search'),
     controller: _query,
     focusNode: _searchFocus,
-    onChanged: (_) => setState(() => _selection = null),
+    onChanged: (_) => setState(() {
+      _selection = null;
+      _openedPage = null;
+    }),
     onSubmitted: (_) => _submitSearch(wide: wide),
     textInputAction: TextInputAction.search,
     decoration: InputDecoration(
       filled: true,
       fillColor: _palette.surface,
-      hintText: context.tr('Method, class, or task'),
+      hintText: context.tr(
+        _selectedLibrary == null
+            ? 'Method, class, or task'
+            : 'Command or topic',
+      ),
       hintStyle: TextStyle(color: _palette.muted, fontSize: 14),
       prefixIcon: const Icon(Icons.search, size: 20),
       suffixIcon: _query.text.isNotEmpty
@@ -553,19 +650,8 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
             padding: const EdgeInsets.only(bottom: 4),
             child: _navigationItem(section),
           ),
-        if (_section == _Section.reference) ...[
+        if (_section == _Section.reference && _selectedLibrary == null) ...[
           const SizedBox(height: 16),
-          _railLabel(context.tr('Language')),
-          for (final language in [null, ...Language.values])
-            Padding(
-              padding: const EdgeInsets.only(bottom: 2),
-              child: _choice(
-                language?.label ?? context.tr('All languages'),
-                selected: language == _language,
-                onTap: () => _selectLanguage(language),
-              ),
-            ),
-          const SizedBox(height: 11),
           _railLabel(context.tr('Classes')),
           for (final type in [null, ...widget.catalog.types(_language)])
             Padding(
@@ -627,44 +713,15 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
     ),
   );
 
-  Widget _languagePicker() => Container(
-    decoration: BoxDecoration(
-      color: _palette.tint,
-      borderRadius: BorderRadius.circular(11),
-    ),
-    padding: const EdgeInsets.all(3),
-    child: Row(
-      children: [
-        for (final language in [null, ...Language.values])
-          Expanded(
-            child: Semantics(
-              selected: language == _language,
-              child: TextButton(
-                onPressed: () => _selectLanguage(language),
-                style: TextButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(horizontal: 3),
-                  minimumSize: const Size(0, 39),
-                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  backgroundColor: language == _language
-                      ? _palette.surface
-                      : null,
-                  foregroundColor: language == _language
-                      ? _palette.accent
-                      : _palette.muted,
-                ),
-                child: Text(
-                  language?.label ?? context.tr('All languages'),
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(fontSize: 12),
-                ),
-              ),
-            ),
-          ),
-      ],
-    ),
+  Widget _homeTabs() => HomeTabs(
+    sources: [
+      pythonDocs,
+      javaDocs,
+      ...documentationSources.where((source) => source.catalogLanguage == null),
+    ].where(_showTab).toList(),
+    selected: _activeSource,
+    onSelected: _selectSource,
+    palette: _palette,
   );
 
   Widget _classPicker() => DecoratedBox(
@@ -715,12 +772,76 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
     required bool wide,
     MethodCard? selection,
   }) {
+    final library = widget.library;
+    final selected = _selectedLibrary;
+    final query = _query.text.trim();
+    if (_section != _Section.reference ||
+        library == null ||
+        _type != null ||
+        (selected == null && query.isEmpty)) {
+      return _resultList(matches, wide: wide, selection: selection);
+    }
+    final source = _activeSource;
+    final documents = library.installed
+        .where((document) => source == null || source == document.source)
+        .toList();
+    if (documents.isEmpty) {
+      return _resultList(matches, wide: wide, selection: selection);
+    }
+    if (_libraryResults == null ||
+        _libraryQuery != query ||
+        !listEquals(_searchedDocuments, documents)) {
+      _libraryQuery = query;
+      _searchedDocuments = documents;
+      _librarySearch.retain(library.installed);
+      final request = Future<List<DocumentationMatch>>.delayed(
+        Duration(milliseconds: query.isEmpty ? 0 : 160),
+        () {
+          if (!mounted ||
+              _libraryQuery != query ||
+              _searchedDocuments != documents) {
+            return const <DocumentationMatch>[];
+          }
+          return _librarySearch.find(documents, query);
+        },
+      );
+      _libraryResults = request;
+    }
+    return FutureBuilder<List<DocumentationMatch>>(
+      future: _libraryResults,
+      builder: (context, snapshot) => _resultList(
+        matches,
+        wide: wide,
+        selection: selection,
+        libraryMatches: snapshot.connectionState == ConnectionState.done
+            ? snapshot.data ?? const []
+            : const [],
+        searchingLibraries: snapshot.connectionState != ConnectionState.done,
+        libraryError:
+            snapshot.connectionState == ConnectionState.done &&
+            snapshot.hasError,
+      ),
+    );
+  }
+
+  Widget _resultList(
+    List<MethodCard> matches, {
+    required bool wide,
+    MethodCard? selection,
+    List<DocumentationMatch> libraryMatches = const [],
+    bool searchingLibraries = false,
+    bool libraryError = false,
+  }) {
     final favorites = _section == _Section.favorites;
     final palette = _palette;
+    final selected = favorites ? null : _selectedLibrary;
+    final count = matches.length + libraryMatches.length;
     final title = favorites
         ? context.tr('Favorites')
         : _query.text.trim().isNotEmpty
         ? context.tr('Results')
+        : selected != null
+        ? selected.source.label
         : _type == null
         ? context.tr('Methods')
         : context.tr('{type} methods', {'type': _type!});
@@ -746,29 +867,63 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
                 ),
               ),
               Text(
-                '${matches.length}',
-                semanticsLabel: context.tr('{count} cards', {
-                  'count': matches.length,
-                }),
+                '$count',
+                semanticsLabel: context.tr(
+                  selected != null || libraryMatches.isNotEmpty
+                      ? '{count} results'
+                      : '{count} cards',
+                  {'count': count},
+                ),
                 style: _palette.mono(size: 13, color: _palette.muted),
               ),
             ],
           ),
         ),
-        if (favorites) _transferActions() else _librarySearchAction(),
+        if (favorites) _transferActions(),
+        if (selected != null)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                onPressed: () => _openLibraryPage(
+                  selected,
+                  DocumentationLocation(selected.home),
+                  wide: wide,
+                ),
+                icon: const Icon(Icons.menu_book_outlined),
+                label: Text(context.tr('Table of contents')),
+              ),
+            ),
+          ),
+        if (searchingLibraries) const LinearProgressIndicator(minHeight: 2),
+        if (libraryError)
+          TextButton(
+            onPressed: () => setState(() => _libraryResults = null),
+            child: Text(context.tr('Could not read the index. Retry')),
+          ),
         Expanded(
-          child: matches.isEmpty
-              ? _emptyResults(favorites: favorites)
+          child: count == 0
+              ? searchingLibraries || libraryError
+                    ? const SizedBox.shrink()
+                    : _emptyResults(favorites: favorites)
               : ListView.builder(
                   key: PageStorageKey((
                     _section,
-                    _language,
+                    _activeSource?.id,
                     _type,
                     _query.text,
                   )),
                   padding: const EdgeInsets.fromLTRB(16, 1, 16, 16),
-                  itemCount: matches.length,
+                  itemCount: count,
                   itemBuilder: (context, index) {
+                    if (index >= matches.length) {
+                      return DocumentationMatchTile(
+                        hit: libraryMatches[index - matches.length],
+                        open: (document, location) =>
+                            _openLibraryPage(document, location, wide: wide),
+                      );
+                    }
                     final method = matches[index];
                     return _ResultTile(
                       key: ValueKey(method.id),
@@ -795,15 +950,19 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
           Text(
             favorites
                 ? context.tr('Bookmark a method from its details')
-                : context.tr('No methods match these filters'),
+                : context.tr(
+                    _activeSource?.catalogLanguage == null
+                        ? 'No results match these filters'
+                        : 'No methods match these filters',
+                  ),
             textAlign: TextAlign.center,
           ),
           if (!favorites &&
               _query.text.trim().isNotEmpty &&
-              (_language != null || _type != null))
+              (_activeSource != null || _type != null))
             TextButton(
-              onPressed: () => _selectLanguage(null),
-              child: Text(context.tr('Search all languages and classes')),
+              onPressed: () => _selectSource(null),
+              child: Text(context.tr('Search all sources')),
             ),
         ],
       ),
@@ -930,8 +1089,12 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
     }
   }
 
-  Widget _offline({bool wide = false}) =>
-      LibraryPanel(library: widget.library, openLink: _openLink, wide: wide);
+  Widget _offline({bool wide = false}) => LibraryPanel(
+    library: widget.library,
+    profile: widget.profile,
+    openLink: _openLink,
+    wide: wide,
+  );
 
   VoidCallback? _offlineMethod(MethodCard method) {
     final source = DocumentationSource.forLanguage(method.language);
@@ -945,43 +1108,6 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
       location,
       _openLink,
       note: context.documentationLanguage == AppLanguage.en ? null : method,
-    );
-  }
-
-  Widget _librarySearchAction() {
-    final library = widget.library;
-    if (library == null) return const SizedBox.shrink();
-    return ListenableBuilder(
-      listenable: library,
-      builder: (context, child) {
-        if (library.installed.isEmpty) return const SizedBox.shrink();
-        return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Align(
-            alignment: Alignment.centerLeft,
-            child: TextButton.icon(
-              icon: const Icon(Icons.manage_search_outlined, size: 20),
-              label: Text(context.tr('Search offline libraries')),
-              onPressed: () {
-                final language = _language;
-                final source = language == null || _query.text.trim().isEmpty
-                    ? null
-                    : DocumentationSource.forLanguage(language);
-                _searchFocus.unfocus();
-                openLibrarySearch(
-                  context,
-                  library,
-                  _openLink,
-                  query: _query.text,
-                  selected: source != null && library[source] != null
-                      ? source
-                      : null,
-                );
-              },
-            ),
-          ),
-        );
-      },
     );
   }
 }
