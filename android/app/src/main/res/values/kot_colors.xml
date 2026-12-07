@@ -1,3 +1,4 @@
 <resources>
+    <color name="kot_launch_background">#02050E</color>
     <color name="kot_icon_bg">#E5D6F5</color>
 </resources>

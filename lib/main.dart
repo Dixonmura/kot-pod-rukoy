@@ -11,23 +11,18 @@ import 'offline/library.dart';
 import 'profile.dart';
 import 'reading_theme.dart';
 import 'reference_screen.dart';
+import 'studio_splash.dart';
 
-Future<void> main() async {
+void main() {
   WidgetsFlutterBinding.ensureInitialized();
   final device = DeviceProfile();
-  LibraryProfile initialProfile;
-  try {
-    initialProfile = await device.read();
-  } on Exception {
-    initialProfile = LibraryProfile();
-  }
   runApp(
     App(
       catalog: Catalog.load(),
       library: DocumentationLibrary(bundledAssets: rootBundle),
       languages: LanguagePacks(),
       openDocs: openDocumentation,
-      initialProfile: initialProfile,
+      loadProfile: device.read(),
       saveProfile: device.write,
     ),
   );
@@ -41,6 +36,7 @@ class App extends StatefulWidget {
     this.library,
     this.languages,
     this.initialProfile,
+    this.loadProfile,
     this.saveProfile,
   });
 
@@ -49,6 +45,7 @@ class App extends StatefulWidget {
   final DocumentationLibrary? library;
   final LanguagePacks? languages;
   final LibraryProfile? initialProfile;
+  final Future<LibraryProfile>? loadProfile;
   final Future<void> Function(LibraryProfile)? saveProfile;
 
   @override
@@ -60,6 +57,25 @@ class _AppState extends State<App> {
     widget.initialProfile ?? LibraryProfile(),
     save: widget.saveProfile,
   );
+
+  late final _readyCatalog = widget.loadProfile == null
+      ? widget.catalog
+      : _restoreStartupState();
+
+  Future<Catalog> _restoreStartupState() async {
+    // Let the catalog and saved settings load while the launch scene is visible.
+    await Future.wait([widget.catalog, _restoreProfile()]);
+    return widget.catalog;
+  }
+
+  Future<void> _restoreProfile() async {
+    try {
+      final saved = await widget.loadProfile!;
+      if (mounted) _profile.value = saved;
+    } on Exception {
+      // The default profile can still open the reference when storage fails.
+    }
+  }
 
   Catalog? _sourceCatalog;
   Catalog? _localizedCatalog;
@@ -124,7 +140,7 @@ class _AppState extends State<App> {
               ? SystemUiOverlayStyle.light
               : SystemUiOverlayStyle.dark,
           child: FutureBuilder<Catalog>(
-            future: widget.catalog,
+            future: _readyCatalog,
             builder: (context, snapshot) {
               if (snapshot.hasError) {
                 return Scaffold(
@@ -135,8 +151,9 @@ class _AppState extends State<App> {
               }
               final catalog = snapshot.data;
               if (catalog == null) {
-                return const Scaffold(
-                  body: Center(child: CircularProgressIndicator()),
+                return StudioSplash(
+                  title: appDisplayName(profile.interfaceLanguage),
+                  palette: palette,
                 );
               }
               return ReferenceScreen(

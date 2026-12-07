@@ -33,3 +33,4 @@ flutter:
   assets:
     - assets/catalog/
     - assets/offline/
+    - assets/splash/
