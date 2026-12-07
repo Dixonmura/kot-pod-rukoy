@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'about_screen.dart';
 import 'profile.dart';
 import 'languages/language_screen.dart';
 import 'languages/localization.dart';
@@ -210,6 +211,21 @@ class SettingsScreen extends StatelessWidget {
                       MaterialPageRoute<void>(
                         builder: (context) =>
                             UpdateScreen(libraryIdle: libraryIdle),
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Card(
+                  child: ListTile(
+                    leading: const Icon(Icons.info_outline),
+                    title: Text(context.tr('About')),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (context) => AboutScreen(
+                          palette: ReadingColors.of(value.theme, value.accent),
+                        ),
                       ),
                     ),
                   ),

@@ -5,6 +5,7 @@ import '../offline/sources.dart';
 import '../offline/translations.dart';
 import 'library_labels.dart';
 import 'packs.dart';
+import 'studio_labels.dart';
 
 String appDisplayName(AppLanguage language) =>
     language == AppLanguage.ru ? 'Кот под рукой' : 'Code at Paw';
@@ -74,6 +75,7 @@ extension KotText on BuildContext {
     final text =
         pack?.interface[source] ??
         bundledLibraryLabels[pack?.language]?[source] ??
+        studioLabels[pack?.language]?[source] ??
         source;
     if (values.isEmpty) return text;
     return text.replaceAllMapped(_placeholder, (match) {

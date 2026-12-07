@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'about_screen.dart';
 import 'catalog.dart';
 import 'languages/localization.dart';
 import 'languages/packs.dart';
@@ -15,6 +16,7 @@ import 'studio_splash.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  registerReferenceLicenses();
   final device = DeviceProfile();
   runApp(
     App(
